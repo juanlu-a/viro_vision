@@ -126,6 +126,7 @@ class Core:
         hush: Optional[Hush] = None,
         restart_camera: Optional[Callable[[], None]] = None,
         set_volume: Optional[SetVolume] = None,
+        camera_active: Optional[Callable[[bool], None]] = None,
     ) -> None:
         self._loop = loop
         self._read_status = read_status
@@ -139,6 +140,8 @@ class Core:
         self._hush = hush
         self._restart_camera = restart_camera
         self._set_volume = set_volume
+        # Streams the camera in a mode and stops it in idle (2026-11-07, `Camera.set_active`).
+        self._camera_active = camera_active
         self.audio_target = DEFAULT_AUDIO_TARGET
         """Where the user wants to hear ViroVision, as last written by the app (`cmd: 'audio'`).
 
@@ -169,6 +172,11 @@ class Core:
         without them having to press again."""
         if self.modes.current is Mode.BUS:
             self._apply_bus_mode(Mode.BUS)
+
+    def sync_camera(self) -> None:
+        """Streams the camera or pauses it to match the current mode. For `__main__`, once the camera
+        is up: it starts streaming and, at boot, the board is idle."""
+        self._in_executor(self._sync_camera)
 
     def emit_event(self, obj: dict) -> None:
         """Send an event from ANY thread. Bus mode announces from its own frame thread, and
@@ -471,16 +479,32 @@ class Core:
 
     def _apply_bus_mode(self, current: Mode) -> None:
         """Bus mode is the only one that keeps the camera busy, so entering and leaving it starts and
-        stops the watcher. In an executor: starting it touches the camera and the OCR, and neither
-        belongs on the event loop."""
-        if self._bus is None:
-            return
-        if current is Mode.BUS:
+        stops the watcher; and the camera streams in any mode and stops in idle. In an executor:
+        both touch the camera and the OCR, and neither belongs on the event loop."""
+        if current is Mode.BUS and self._bus is not None:
             self._in_executor(self._start_bus)
         else:
             # Always, not only when it is running: a start still building (a cold OCR, up to minutes)
             # is not running yet, and only `stop` tells it the user already left (2026-10-06).
-            self._in_executor(self._bus.stop)
+            self._in_executor(self._leave_bus)
+
+    def _leave_bus(self) -> None:
+        """Stops the watcher BEFORE pausing the camera: a frame loop left waiting on a stopped stream
+        would only notice through the watchdog."""
+        if self._bus is not None:
+            self._bus.stop()
+        self._sync_camera()
+
+    def _sync_camera(self) -> None:
+        """Runs on a worker thread. Reads the mode NOW, not when it was scheduled: two mode changes
+        in a row run on two executor threads in no guaranteed order, and whichever finishes last has
+        to leave the camera as the current mode wants it, not as an older one did."""
+        if self._camera_active is None:
+            return
+        try:
+            self._camera_active(self.modes.current is not Mode.IDLE)
+        except Exception as exc:  # noqa: BLE001 — a camera that will not pause is logged, not fatal
+            log.error("camera: could not follow the mode (%s)", exc)
 
     def _start_bus(self) -> None:
         """Runs on a worker thread. A start that cannot watch says why (2026-10-06).
@@ -493,6 +517,8 @@ class Core:
         # after the user already left (or that finishes after the stop) must not leave the watcher on.
         if self.modes.current is not Mode.BUS:
             return
+        # Streaming before the watcher asks it for frames.
+        self._sync_camera()
         if self._bus.start():
             if self.modes.current is not Mode.BUS:
                 self._bus.stop()
