@@ -5271,3 +5271,7 @@ tanda, 0 operaciones pendientes después).
   lunes 30 de noviembre y de la prueba en la calle; el título y la probabilidad e impacto de los riesgos los decide
   el equipo; la partición de la v7 la consigue Magalí. Los dos «punto y seguido» quedaron como no ubicables (su texto
   se reescribió).
+- Tabla 9 (sec. 6.7): 7 riesgos nuevos que fueron apareciendo (acceso a la placa, medidas de la carcasa, resolución a
+  distancia, volumen del audio, credencial en las versiones distribuidas, partición de la v7 y umbral de relación de
+  aspecto), y las columnas de probabilidad e impacto, que el equipo aprobó el 29 de noviembre. La entrada de la Tabla 9
+  en la lista de tablas del Doc se actualizó con el título nuevo.
