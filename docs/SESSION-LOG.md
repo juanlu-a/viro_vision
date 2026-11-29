@@ -5250,3 +5250,20 @@ tanda, 0 operaciones pendientes después).
   las tres habilidades (contexto, manual de marca, publicación del Doc) y la herramienta tackle-ticket (5.3); la carcasa
   es diseño propio del equipo, no de terceros, con la colaboración de Fernando y Eduardo (laboratorio) y de Gian (7.2.8).
   Todo publicado en el Doc. Peso medido: 96,6 g (7.2.8 y 11.1). Siguen pendientes la partición de la v7 (Magalí) y las conclusiones.
+
+## 2026-11-29: listas de tablas y figuras, OrCam, ley de datos y el censo en la introducción
+
+- **Listas en el Doc.** La lista de tablas (58) y la de figuras (30), de `build/lists.md`, quedaron después del índice,
+  cada una en su página. Viven sólo en el Doc, como el índice. `img_insert.py` ahora busca los epígrafes recién desde
+  «1. Introducción»: antes habría tomado las líneas de la lista como epígrafes y metido las figuras ahí.
+- **OrCam (sec. 4.2).** El MyEye 3 Pro cuesta 4.490 USD de lista (4.250 con descuento) en la tienda oficial de Estados
+  Unidos, unas veinte veces los 211,12 USD del prototipo. La misma página da 1,5 a 2 horas de uso activo, igual que la
+  estimación del prototipo.
+- **Ley de datos (RNF-10).** Declarado que no hubo análisis formal; para una versión pública quedan la base legal y,
+  si corresponde, la inscripción ante la URCDP.
+- **Introducción (1.1).** El dato del Censo 2023 reemplazó el último `[PENDIENTE]` de la motivación.
+
+### Pendientes
+
+- Del equipo: la partición de la v7 (Magalí), las conclusiones, confirmar que el cuestionario no pedía datos
+  personales, elegir título, validar probabilidad e impacto de los riesgos y ubicar los dos «punto y seguido».
