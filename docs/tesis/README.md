@@ -153,6 +153,14 @@ La actualización mezcla fuentes (las líneas nuevas quedan en Arial 11 y el res
 3. Mandar `batch.json` con `update_doc`, con su `writeControl`. Si el script informa `ops=0`, el
    índice ya está uniforme.
 
+### La lista de tablas y la de figuras
+
+Desde el 2026-11-29 el Doc tiene, después del índice y antes de «1. Introducción», una lista de tablas y una de
+figuras, cada una en su página. Igual que el índice, viven sólo en el Doc: `sync_doc.py` empieza en el capítulo 1 y no
+las toca, e `img_insert.py` también busca los epígrafes recién desde ahí, para no confundirlos con las líneas de la
+lista. No se actualizan solas: si se agrega, se saca o se renombra una tabla o una figura, hay que reemplazar esos
+párrafos con el contenido nuevo de `build/lists.md`.
+
 ### Traer el Doc al repo cuando el equipo editó mucho
 
 Si el equipo reescribió secciones enteras en el Doc, conviene importar el Doc completo antes de

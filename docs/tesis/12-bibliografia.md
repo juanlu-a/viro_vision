@@ -115,6 +115,7 @@
 1. Shafique, S., Bailo, G. L., Gori, M., Sciortino, G. y Del Bue, A. (2025). *Enhancing Mobility for the Blind: An AI-Powered Bus Route Recognition System*. Algorithms, 18(10), 616. [https://doi.org/10.3390/a18100616](https://doi.org/10.3390/a18100616)
 1. Vishnu, M. R., Pallavi, K. V., Arunkumar, A., Manideep, V. S. y Kavya, B. R. (2026). *Real-Time Smart Bus Number Recognition and Audio Output System for the Visually Impaired*. En *Proceedings of 5th International Conference on Frontiers in Computing and Systems*, Lecture Notes in Networks and Systems, 1488, 279-292. Springer. [https://doi.org/10.1007/978-981-96-8309-3_19](https://doi.org/10.1007/978-981-96-8309-3_19)
 1. NVIDIA. (s. f.). *Jetson Orin Nano Super Developer Kit*. [https://www.nvidia.com/es-la/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/](https://www.nvidia.com/es-la/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/)
+1. OrCam. (s. f.). *OrCam MyEye store*. Consultado el 29 de noviembre de 2026. [https://www.orcam.com/en-us/myeye-store](https://www.orcam.com/en-us/myeye-store)
 
 Además de las fuentes anteriores, los siguientes documentos del repositorio del proyecto constituyen las fuentes primarias de los capítulos 5 a 9. Los archivos de las campañas de medición, que contienen los datos crudos, se enumeran también en el anexo (anexo 13.9):
 

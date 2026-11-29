@@ -277,7 +277,7 @@ Tabla 44: Estado de los requisitos al cierre del informe.
 | RNF-07 | Cumplido | Unos USD 0,0003 por lectura (sec. 7.4.2) |
 | RNF-08 | Cumplido | sec. 7.5.4 y 7.6.3 |
 | RNF-09 | Cumplido; autonomía no medida | sec. 7.2.4 y 7.2.8 |
-| RNF-10 | Parcial | La evidencia se guarda en un almacenamiento privado, restringido al equipo, y debe retirarse antes de una versión pública (sec. 8.6.3 y 5.7); no se hizo un análisis formal de cumplimiento de la ley [PENDIENTE: base legal y registro de la base de datos, si corresponde] |
+| RNF-10 | Parcial | La evidencia se guarda en un almacenamiento privado, restringido al equipo, y debe retirarse antes de una versión pública (sec. 8.6.3 y 5.7); no se hizo un análisis formal de cumplimiento de la ley. Para una versión pública queda definir la base legal del tratamiento y, si corresponde, inscribir la base de datos ante la Unidad Reguladora y de Control de Datos Personales |
 | RNF-11 | Cumplido | Costo de reproducción de 211,12 USD (sec. 7.2.9); la comparación con los productos comerciales se presenta en el cap. 10 |
 
 

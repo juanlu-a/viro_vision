@@ -17,7 +17,7 @@ ubicar** (la API no da la posición del comentario y hay que verlo en el Doc) y 
 | Reordenar el cap. 7 de la arquitectura a los componentes con sus decisiones | resuelto | Cap. 7, «Diseño y desarrollo» |
 | Traer los requisitos del anexo al cuerpo, después del relevamiento, con trazabilidad | resuelto | Sec. 2.3, Tablas 1 y 2 con columnas de origen y desarrollo |
 | Reordenar el cap. 2: contexto y relevamiento, requisitos, objetivos y alcance; integrar 2.5 | resuelto | Cap. 2 |
-| Numerar y titular todas las tablas, referirlas desde el texto y agregar la lista de tablas | pendiente del equipo | Hecho en el repo (build/lists.md); falta insertar la lista de tablas en el Doc junto al índice |
+| Numerar y titular todas las tablas, referirlas desde el texto y agregar la lista de tablas | resuelto | Lista de tablas y de figuras insertadas en el Doc después del índice (29 de noviembre de 2026) |
 
 ## Comentarios en el Doc (19 al 22 de noviembre de 2026)
 
