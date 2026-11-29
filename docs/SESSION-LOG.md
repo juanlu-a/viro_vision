@@ -5267,3 +5267,7 @@ tanda, 0 operaciones pendientes después).
 
 - Del equipo: la partición de la v7 (Magalí), las conclusiones, confirmar que el cuestionario no pedía datos
   personales, elegir título, validar probabilidad e impacto de los riesgos y ubicar los dos «punto y seguido».
+- Plan del equipo (29 de noviembre): las conclusiones (cap. 10) se redactan después del encuentro con Luciano del
+  lunes 30 de noviembre y de la prueba en la calle; el título y la probabilidad e impacto de los riesgos los decide
+  el equipo; la partición de la v7 la consigue Magalí. Los dos «punto y seguido» quedaron como no ubicables (su texto
+  se reescribió).
