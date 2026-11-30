@@ -15,9 +15,9 @@ Como criterio general, el proyecto prioriza la precisión de lo que se anuncia f
 
 La evaluación usa cuatro conjuntos de datos, cada uno con un alcance distinto.
 
-El primero es la partición de validación del conjunto de entrenamiento del detector, sobre la que se calculan las métricas de detección. Pertenece a la versión 7 del conjunto find-bus-sign, de 395 fotografías, cuya partición no quedó registrada en el repositorio, y es además la partición con la que se eligió la mejor época del entrenamiento (sec. 7.3.3 y 7.3.4). La versión anterior del detector se evaluó sobre la partición de prueba de la versión 6, de 14 imágenes con 24 carteles.
+El primero son las particiones del conjunto de entrenamiento del detector, sobre las que se calculan las métricas de detección. La versión 7 del conjunto find-bus-sign, de 395 fotografías, se divide en 297 de entrenamiento, 66 de validación y 32 de prueba. La de validación es además la que se usó para elegir la mejor época del entrenamiento (sec. 7.3.3 y 7.3.4), por lo que la comparación entre detectores se hace sobre la de prueba. La versión 7 conservó la partición de la versión 6, y la partición de prueba de esa versión, de 14 imágenes con 24 carteles, es aquella en la que se había evaluado la primera versión del detector.
 
-El segundo es el conjunto propio que se construyó para evaluar el pipeline completo de ómnibus, anotado con lo que el sistema debe decir, cuya composición se resume en la Tabla 36 y en el anexo 13.11. Es independiente de las imágenes de entrenamiento, salvo por las 14 imágenes tomadas de Roboflow: pertenecen a la partición de prueba de la versión 6 y no se usaron para entrenar los detectores de esa versión, pero como la partición de la versión 7 no quedó registrada, no puede asegurarse lo mismo para el detector reentrenado.
+El segundo es el conjunto propio que se construyó para evaluar el pipeline completo de ómnibus, anotado con lo que el sistema debe decir, cuya composición se resume en la Tabla 36 y en el anexo 13.11. Es independiente de las imágenes de entrenamiento, salvo por las 14 imágenes tomadas de Roboflow: pertenecen a la partición de prueba de la versión 6, que la versión 7 conservó como prueba, de modo que no se usaron para entrenar ninguno de los detectores.
 
 Tabla 36: Composición del conjunto de evaluación del pipeline de ómnibus.
 
@@ -28,7 +28,7 @@ Tabla 36: Composición del conjunto de evaluación del pipeline de ómnibus.
 | Con cartel legible | 68 |
 | Con número esperado | 48 |
 | Con destino esperado | 56 |
-| Procedencia | tres videos (45 / 32 / 26 imágenes) y el conjunto de prueba de Roboflow (14) |
+| Procedencia | tres videos (32 / 45 / 26 imágenes) y el conjunto de prueba de Roboflow (14) |
 
 Cada fila registra la imagen, el número y el destino esperados, la presencia de ómnibus y de cartel, y una nota con el texto literal del cartel cuando difiere de la denominación oficial.
 
@@ -67,21 +67,27 @@ Esta sección presenta los resultados del modo ómnibus en tres niveles: el dete
 
 ### 9.4.1 El detector y el costo de la cuantización
 
-La primera versión del detector, entrenada en CPU, se evaluó en precisión flotante de 32 bits sobre la partición de prueba de su conjunto (14 imágenes, 24 carteles). Su precisión era aceptable, 0,838, pero la exhaustividad de 0,667 indicaba que no encontraba uno de cada tres carteles, y el mAP@0,5:0,95 de 0,391 mostraba que, aun cuando los encontraba, las cajas se ajustaban mal a ellos. En el modo vigilancia, un cartel que no se detecta es un ómnibus que no se anuncia, y una caja mal ajustada es un recorte que puede dejar afuera el primer dígito del número (sec. 7.3.6). Esos dos problemas, junto con la evidencia de que 40 épocas no alcanzaban para que el entrenamiento terminara de mejorar, fueron los que justificaron el reentrenamiento en la V100 (sec. 7.3.4).
+La primera versión del detector, de una sola clase (el cartel) y entrenada en CPU, se evaluó en precisión flotante de 32 bits sobre la partición de prueba de su conjunto (14 imágenes, 24 carteles). Su precisión era aceptable, 0,838, pero la exhaustividad de 0,667 indicaba que no encontraba uno de cada tres carteles, y el mAP@0,5:0,95 de 0,391 mostraba que, aun cuando los encontraba, las cajas se ajustaban mal a ellos. En el modo vigilancia, un cartel que no se detecta es un ómnibus que no se anuncia, y una caja mal ajustada es un recorte que puede dejar afuera el primer dígito del número (sec. 7.3.6). Esos dos problemas, junto con la evidencia de que 40 épocas no alcanzaban para que el entrenamiento terminara de mejorar, fueron los que justificaron el reentrenamiento en la V100 (sec. 7.3.4).
 
-La Tabla 38 compara las dos versiones.
+La Tabla 38 compara, sobre la clase cartel, los tres detectores que tuvo el proyecto: el de una clase y el de dos clases entrenados en CPU, y el de dos clases reentrenado en la V100. Como la versión 7 del conjunto conservó la partición de la versión 6 (sec. 7.3.3), sus 32 imágenes de prueba, las 14 de la versión 6 más 18 nuevas, no se usaron para entrenar ninguno de los tres ni para elegir su época. Es el conjunto sobre el que la comparación es justa.
 
-Tabla 38: Métricas del detector antes y después del reentrenamiento en la V100.
+Tabla 38: Métricas de los tres detectores sobre la clase cartel, en las particiones de prueba de las versiones 6 y 7 y en la de validación de la versión 7.
 
-| **Versión** | **Datos y entrenamiento** | **Evaluación** | **Precisión** | **Exhaustividad** | **mAP@0,5** | **mAP@0,5:0,95** |
+| **Detector** | **Entrenamiento** | **Evaluación** | **Precisión** | **Exhaustividad** | **mAP@0,5** | **mAP@0,5:0,95** |
 |---|---|---|---|---|---|---|
-| CPU, septiembre de 2026 | 140 imágenes, 40 épocas | Prueba (14 imágenes) | 0,838 | 0,667 | 0,781 | 0,391 |
-| V100, 15 de octubre de 2026 | 395 imágenes, 120 épocas | Validación, época 105 | 0,940 | 0,926 | 0,967 | 0,739 |
-| V100, 15 de octubre de 2026 | 395 imágenes, 120 épocas | Validación, época 120 | 0,938 | 0,936 | 0,952 | 0,730 |
+| Una clase, CPU | 140 imágenes, 40 épocas | Prueba v6 (14 imágenes) | 0,838 | 0,667 | 0,781 | 0,391 |
+| Dos clases, CPU | 140 imágenes, 40 épocas | Prueba v6 (14 imágenes) | 0,857 | 0,542 | 0,662 | 0,386 |
+| Dos clases, V100 | 395 imágenes, 120 épocas | Prueba v6 (14 imágenes) | 0,903 | 0,760 | 0,786 | 0,390 |
+| Una clase, CPU | 140 imágenes, 40 épocas | Prueba v7 (32 imágenes) | 0,665 | 0,568 | 0,577 | 0,236 |
+| Dos clases, CPU | 140 imágenes, 40 épocas | Prueba v7 (32 imágenes) | 0,610 | 0,427 | 0,446 | 0,201 |
+| Dos clases, V100 | 395 imágenes, 120 épocas | Prueba v7 (32 imágenes) | 0,935 | 0,773 | 0,793 | 0,462 |
+| Dos clases, V100 | 395 imágenes, 120 épocas | Validación v7 (66 imágenes), época 105 | 0,908 | 0,887 | 0,955 | 0,594 |
 
-Fuente: registros de entrenamiento de Ultralytics de cada corrida (docs/mediciones/2026-10-15-reentreno-v100/results.csv para la V100).
+Fuente: elaboración propia; mediciones del 30 de noviembre de 2026 con los pesos de cada corrida sobre las particiones descargadas de Roboflow (docs/mediciones/2026-11-30-detector-prueba-v7/).
 
-La mejora alcanza a todas las métricas. La exhaustividad pasa de 0,667 a 0,926 y el mAP@0,5:0,95 casi se duplica, de 0,391 a 0,739, lo que sugiere cajas mejor ajustadas al cartel. La comparación es, sin embargo, indicativa y no exacta, porque las dos versiones no se evaluaron sobre las mismas imágenes: la primera sobre la partición de prueba de su conjunto, y la segunda sobre la partición de validación del conjunto ampliado, que es además la que se usó para elegir la mejor época. Esa elección no explica la diferencia: en la última época, que no se eligió por su resultado, las métricas son prácticamente las mismas.
+Sobre las 32 imágenes de prueba, el detector reentrenado encuentra el 77% de los carteles, frente al 57% del detector de una clase y al 43% del de dos clases entrenado en CPU, y su mAP@0,5:0,95 en el cartel duplica el del detector de una clase (0,462 frente a 0,236). Contando las dos clases, el mAP@0,5:0,95 del detector de dos clases pasa de 0,407 a 0,644. Sobre las 14 imágenes de la versión 6, en cambio, la ganancia está en la exhaustividad, de 0,667 a 0,760, y no en el ajuste de las cajas, que queda igual (0,391 y 0,390). El reentrenamiento mejoró, por lo tanto, sobre todo la capacidad de encontrar carteles en fotografías distintas de las del primer conjunto, y no la precisión con que la caja se ajusta a los carteles que ya se encontraban.
+
+Las cifras de validación son más altas que las de prueba: un mAP@0,5:0,95 de 0,594 en el cartel y de 0,739 contando las dos clases, que es la cifra que registró el entrenamiento. Esa partición se usó para elegir la época, y con 66 y 32 imágenes las diferencias entre particiones pesan mucho, por lo que la cifra de referencia del detector es la de prueba. Las mediciones de la Tabla 38 se repitieron en CPU con los pesos de cada corrida; la de validación reproduce la del entrenamiento (0,736 frente a 0,739).
 
 Por clase, el ómnibus se detecta algo mejor que el cartel (Figura 23), con un mAP@0,5 de 0,979 frente a 0,955, lo que es esperable porque el cartel es un objeto más pequeño y su aspecto cambia con el brillo de los LED. La matriz de confusión (Figura 24) confirma que el detector casi no confunde una clase con la otra: detecta con la clase correcta el 99% de los ómnibus y el 91% de los carteles de validación. Sus errores son, sobre todo, detecciones donde no hay nada: de los falsos positivos, el 62% son carteles y el 38% ómnibus. Un cartel falso no llega por sí solo a un anuncio, porque su lectura tiene que coincidir con el catálogo de líneas (sec. 7.3.8).
 
@@ -265,7 +271,7 @@ Tabla 44: Estado de los requisitos al cierre del informe.
 | RF-05 | Cumplido | Treinta gestos sin errores (sec. 9.6); calibrado con personas videntes |
 | RF-06 | Cumplido | sec. 7.1.2 |
 | RF-07 | Cumplido | sec. 7.2.4 y 7.5.5 |
-| RF-08 | Cumplido con iPhone | sec. 7.5.5 y 7.5.10; no verificado con Android |
+| RF-08 | Cumplido | sec. 7.5.5 y 7.5.10; verificado con iPhone y con Android |
 | RF-09 | Cumplido | sec. 7.5.4 y 7.5.6 |
 | RF-10 | No cumplido en el modo producto | La imagen sólo se muestra en el modo desarrollo, como herramienta del equipo (sec. 7.6.4) |
 | RNF-01 | Cumplido | Detección en el sensor y OCR en la placa, sin conexión (sec. 7.3.2 y 7.2.6) |
@@ -277,7 +283,7 @@ Tabla 44: Estado de los requisitos al cierre del informe.
 | RNF-07 | Cumplido | Unos USD 0,0003 por lectura (sec. 7.4.2) |
 | RNF-08 | Cumplido | sec. 7.5.4 y 7.6.3 |
 | RNF-09 | Cumplido; autonomía no medida | sec. 7.2.4 y 7.2.8 |
-| RNF-10 | Parcial | La evidencia se guarda en un almacenamiento privado, restringido al equipo, y debe retirarse antes de una versión pública (sec. 8.6.3 y 5.7); no se hizo un análisis formal de cumplimiento de la ley [PENDIENTE: base legal y registro de la base de datos, si corresponde] |
+| RNF-10 | Parcial | La evidencia se guarda en un almacenamiento privado, restringido al equipo, y debe retirarse antes de una versión pública (sec. 8.6.3 y 5.7); no se hizo un análisis formal de cumplimiento de la ley. Para una versión pública queda definir la base legal del tratamiento y, si corresponde, inscribir la base de datos ante la Unidad Reguladora y de Control de Datos Personales |
 | RNF-11 | Cumplido | Costo de reproducción de 211,12 USD (sec. 7.2.9); la comparación con los productos comerciales se presenta en el cap. 10 |
 
 
@@ -295,9 +301,9 @@ El modo supermercado tiene la misma limitación de forma más marcada: su precis
 
 ### 9.9.2 Validez interna: cómo se construyeron los conjuntos
 
-El conjunto de evaluación del modo ómnibus tiene 117 imágenes, pero 103 provienen de sólo tres videos (45, 32 y 26 imágenes). Los cuadros de un mismo video son muy parecidos entre sí, porque muestran los mismos ómnibus, con la misma luz y desde el mismo lugar, de modo que el tamaño efectivo de la muestra es mucho menor que 117 y los porcentajes tienen una incertidumbre mayor que la que sugiere ese número. Con 48 imágenes con número esperado, además, cada imagen vale 2,1 puntos porcentuales.
+El conjunto de evaluación del modo ómnibus tiene 117 imágenes, pero 103 provienen de sólo tres videos (32, 45 y 26 imágenes). Los cuadros de un mismo video son muy parecidos entre sí, porque muestran los mismos ómnibus, con la misma luz y desde el mismo lugar, de modo que el tamaño efectivo de la muestra es mucho menor que 117 y los porcentajes tienen una incertidumbre mayor que la que sugiere ese número. Con 48 imágenes con número esperado, además, cada imagen vale 2,1 puntos porcentuales.
 
-La partición de la versión 7 del conjunto de entrenamiento no quedó registrada en el repositorio. En consecuencia, las 14 imágenes del conjunto de evaluación tomadas de Roboflow podrían haberse usado para entrenar el detector reentrenado, y las métricas del detector antes y después del reentrenamiento no son comparables en sentido estricto: se calcularon sobre particiones distintas, que incluso podrían solaparse con las imágenes de entrenamiento (sec. 9.4.1). La mejora de 0,391 a 0,739 en el mAP@0,5:0,95 indica una tendencia, no una magnitud exacta. Las métricas del detector reentrenado se calcularon además sobre la partición con la que se eligió la mejor época, aunque la última época, que no se eligió por su resultado, da cifras prácticamente iguales.
+La versión 7 del conjunto de entrenamiento conservó la partición de la versión 6: ninguna fotografía cambió de partición, y las 255 nuevas se repartieron en 199 de entrenamiento, 38 de validación y 18 de prueba. Las 14 imágenes del conjunto de evaluación tomadas de Roboflow, que forman la partición de prueba de la versión 6, tampoco se usaron, por lo tanto, para entrenar el detector reentrenado. Las métricas de validación de ese detector están sesgadas a favor, porque con esa partición se eligió la mejor época; por eso los detectores se compararon sobre la partición de prueba de la versión 7, que ninguno usó (sec. 9.4.1). Esa partición es chica, 32 imágenes con 31 carteles, de modo que cada cartel vale algo más de 3 puntos de exhaustividad.
 
 La sec. 3.1.1 advierte que una decisión tomada mirando el resultado sobre la partición de prueba sesga esa medición. El proyecto lo respetó sólo en parte. El margen vertical del recorte se eligió sobre el propio conjunto de evaluación, por lo que su efecto está sesgado a favor, aunque es pequeño (0,7 puntos, sec. 7.3.6); los márgenes laterales y los umbrales de la lógica de anuncio, en cambio, deliberadamente no se ajustaron contra ese conjunto (sec. 7.3.6 y 7.3.9). Las reglas del catálogo se desarrollaron mirando errores observados en la placa y en el conjunto, por lo que su mejora sobre el destino, de 76,8% a 89,3%, también puede estar sobreestimada.
 

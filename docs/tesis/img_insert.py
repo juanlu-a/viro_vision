@@ -25,13 +25,17 @@ def main():
     doc = json.load(open(doc_path))
     figs = repo_figures()
     body = doc["tabs"][0]["documentTab"]["body"]["content"]
-    found, prev = {}, None
+    found, prev, started = {}, None, False
     for el in body:
         p = el.get("paragraph")
         if not p:
             prev = None
             continue
         text = para_text(p)
+        # the lists of tables and figures next to the TOC repeat every caption: start at chapter 1
+        if not started:
+            started = text.strip() == "1. Introducción" and p["paragraphStyle"].get("namedStyleType") == "HEADING_1"
+            continue
         for n in figs:
             if text.startswith(f"Figura {n}:"):
                 has_img = prev is not None and any("inlineObjectElement" in e for e in prev["elements"])

@@ -5178,3 +5178,107 @@ atendido. Quedó en `.claude/skills/doc_update_google/SKILL.md`.
 - Primera corrida de `/doc_update_google`. La puesta al día con el PR #149 suma unas 230 operaciones y cerca
   de 1 MB de solicitudes: son muchas tandas. Hay que mover a mano, o confirmar, la imagen de la vieja 7.4.5,
   y revisar las cuatro secciones del anexo que el equipo editó en el Doc (13.2.2, 13.2.3, 13.2.5 y 13.11).
+
+## 2026-11-25 (cont.): primera corrida de `/doc_update_google`
+
+Se publicó en el Doc oficial todo lo que estaba en el repo y no en el Doc: la revisión del director (PR #149) y lo
+mergeado desde el 19 de noviembre. Antes de tocar nada se hizo una copia de respaldo del Doc en el Drive
+(“RESPALDO 2026-11-25 antes de doc_update_google”), que además conserva el historial de versiones.
+
+- **Lo nuevo de `main`.** Sólo faltaba en la tesis la actualización del código del dispositivo desde la tarjeta sin
+  red (PR #136): quedó en 8.7.2 y en el anexo 13.13.3, que todavía decía que había que instalar por acceso remoto.
+- **Ediciones del equipo en el Doc.** Contra lo último publicado (`681f1aa`) el Doc tenía cuatro diferencias en el
+  anexo: los números de pregunta de 13.2 como texto (en el Markdown eran una lista que se reiniciaba en 1) y las
+  imágenes por video de 13.11 corregidas a 32 / 45 / 26, que coinciden con `gt.csv` del repositorio de visión. Se
+  llevaron al repo, y la misma corrección se aplicó a las dos menciones del capítulo 9.
+- **Comentarios del director.** Los 64 comentarios del Doc y los 5 pedidos por mensaje quedaron en
+  `docs/tesis/revision-director.md`: 45 resueltos (ahora 46, con el salto de página antes de la tabla de costos), 17
+  pendientes del equipo y 2 «punto y seguido» anclados en un signo «:» cuya posición la API no da. En la revisión
+  apareció además una referencia equivocada en 5.3 («punto d)» por «punto f)»), corregida.
+- **Publicación.** 24 tandas por la API, de abajo hacia arriba, cada una verificada contra el conteo de imágenes y
+  tablas, y después la reinserción de 18 figuras desde GitHub. Para que entrara se mejoró `sync_doc.py`: diff por
+  párrafo dentro de cada sección (los párrafos iguales no se tocan y conservan sus comentarios), inserción agrupada,
+  continuación de listas (la bibliografía siguió en una sola lista de 110) y huecos junto a tablas sin borrar el
+  párrafo previo, que la API rechaza. El total bajó de 1 MB a unos 530 KB. Se probó antes sobre dos copias del Doc.
+- **Saltos de página.** Una corrida así borró los saltos antes de los capítulos 3, 4, 10 y 11, porque eran el
+  último párrafo de secciones reescritas o movidas. Se repusieron y el script ahora nunca toca esos párrafos.
+- **Resultado.** El Doc coincide con el repo (0 operaciones pendientes, 13.2.3 incluida), con 56 imágenes, las 58
+  tablas con su título, 30 figuras numeradas y el salto de página antes de la tabla de costos.
+
+### Pendientes
+
+- Actualizar el índice desde Chrome (perfil jlabreu24) y uniformarlo con `toc_style.py`: la API no lo refresca.
+- Insertar en el Doc la lista de tablas y la de figuras (`docs/tesis/build/lists.md`), junto al índice.
+- Ubicar en el Doc los dos «punto y seguido» del director y corregirlos.
+- Acortar el título y corregir el año en la carátula (viven sólo en el Doc).
+- Los 17 comentarios pendientes del equipo (ver `revision-director.md`).
+
+## 2026-11-27: comentarios del director que se podían cerrar sin el equipo, e índice
+
+Segunda pasada de `/doc_update_google`. De los 17 comentarios pendientes del equipo se resolvieron los que se podían
+cerrar con datos del repo, del repositorio de visión o de fuentes públicas, y se publicaron en el Doc (6 secciones, una
+tanda, 0 operaciones pendientes después).
+
+- **Censo (sec. 2.1.1).** El 15,9% del Censo 2011 era “alguna discapacidad” de cualquier tipo. Se agregó el dato del
+  Censo 2023 del informe de UNICEF, UNFPA y MIDES (Cabrera, 2025): 92.300 personas de 5 años y más con discapacidad
+  visual, el 3,1%, con el umbral del Grupo de Washington (mucha dificultad o no puede).
+- **Encuesta (sec. 2.1.1).** La gráfica de la pregunta 1, que estaba sólo en el Doc, da la composición: de 25
+  respuestas, 7 personas ciegas, 14 con baja visión, 3 que trabajan con el colectivo y 1 familiar.
+- **Relación de aspecto (sec. 7.3.1 y 11.3).** Medida sobre las 201 cajas de cartel del conjunto v6 de Roboflow:
+  mediana 2,56 y el 28% por debajo del umbral de 2,0. Revisadas a mano, no son sólo carteles de número o laterales:
+  también hay frentes en ángulo, destinos en dos renglones y carteles de cartón. El umbral es más estricto de lo que
+  el conjunto justifica; queda como trabajo futuro, sin tocar el código.
+- **Estado del arte (sec. 4.2).** Los tres trabajos que sugirió el director: Guida et al. (2011), Shafique et al.
+  (2025, Génova, YOLOv8 + ESRGAN + EasyOCR + lista de líneas, 95% sobre 120 imágenes) y Vishnu et al. (2026, Raspberry
+  Pi). El de Génova es casi el mismo pipeline, a pedido y no en vigilancia. Los dos de Springer se leyeron sólo por su
+  resumen.
+- **Tabla 6 (sec. 4.1.1).** Precios en Uruguay: la ESP32 entre 514 y 700 pesos en Mercado Libre; la Jetson sin oferta
+  local (la Orin Nano Super, 249 USD de lista).
+- **Carátula.** El “2026” caía en la página del índice: se sacaron dos renglones vacíos y el índice empieza en página
+  nueva (sólo en el Doc).
+- **Índice.** Actualizado desde Chrome y uniformado con `toc_style.py`.
+
+### Pendientes
+
+- Siguen pendientes del equipo: probar en Android, la probabilidad y el impacto de los riesgos, la partición de la v7
+  (necesita la clave de Roboflow), el consentimiento de Luciano, el peso del dispositivo, confirmar el párrafo del
+  asistente, el autor y la licencia del modelo base de la carcasa, el título y las conclusiones (cap. 10).
+- Ubicar los dos «punto y seguido».
+- Insertar en el Doc la lista de tablas y la de figuras (`build/lists.md`).
+- **Más tarde, el mismo día, con respuestas del equipo:** Android verificado (7.1.4, RF-08 cumplido); Luciano consintió
+  publicar la entrevista con su nombre (5.7); el reparto del trabajo con el asistente quedó confirmado y ampliado con
+  las tres habilidades (contexto, manual de marca, publicación del Doc) y la herramienta tackle-ticket (5.3); la carcasa
+  es diseño propio del equipo, no de terceros, con la colaboración de Fernando y Eduardo (laboratorio) y de Gian (7.2.8).
+  Todo publicado en el Doc. Peso medido: 96,6 g (7.2.8 y 11.1). Siguen pendientes la partición de la v7 (Magalí) y las conclusiones.
+
+## 2026-11-29: listas de tablas y figuras, OrCam, ley de datos y el censo en la introducción
+
+- **Listas en el Doc.** La lista de tablas (58) y la de figuras (30), de `build/lists.md`, quedaron después del índice,
+  cada una en su página. Viven sólo en el Doc, como el índice. `img_insert.py` ahora busca los epígrafes recién desde
+  «1. Introducción»: antes habría tomado las líneas de la lista como epígrafes y metido las figuras ahí.
+- **OrCam (sec. 4.2).** El MyEye 3 Pro cuesta 4.490 USD de lista (4.250 con descuento) en la tienda oficial de Estados
+  Unidos, unas veinte veces los 211,12 USD del prototipo. La misma página da 1,5 a 2 horas de uso activo, igual que la
+  estimación del prototipo.
+- **Ley de datos (RNF-10).** Declarado que no hubo análisis formal; para una versión pública quedan la base legal y,
+  si corresponde, la inscripción ante la URCDP.
+- **Introducción (1.1).** El dato del Censo 2023 reemplazó el último `[PENDIENTE]` de la motivación.
+
+### Pendientes
+
+- Del equipo: la partición de la v7 (Magalí), las conclusiones, confirmar que el cuestionario no pedía datos
+  personales, elegir título, validar probabilidad e impacto de los riesgos y ubicar los dos «punto y seguido».
+- Plan del equipo (29 de noviembre): las conclusiones (cap. 10) se redactan después del encuentro con Luciano del
+  lunes 30 de noviembre y de la prueba en la calle; el título y la probabilidad e impacto de los riesgos los decide
+  el equipo; la partición de la v7 la consigue Magalí. Los dos «punto y seguido» quedaron como no ubicables (su texto
+  se reescribió).
+- Tabla 9 (sec. 6.7): 7 riesgos nuevos que fueron apareciendo (acceso a la placa, medidas de la carcasa, resolución a
+  distancia, volumen del audio, credencial en las versiones distribuidas, partición de la v7 y umbral de relación de
+  aspecto), y las columnas de probabilidad e impacto, que el equipo aprobó el 29 de noviembre. La entrada de la Tabla 9
+  en la lista de tablas del Doc se actualizó con el título nuevo.
+
+## 2026-11-30: partición de la versión 7 y prueba en la calle
+
+- Magalí pasó la partición de la versión 7 de find-bus-sign desde Roboflow: 297 imágenes de entrenamiento, 66 de validación y 32 de prueba (suman las 395). Va en la tesis (sec. 7.3.3, 9.2 y 9.9.2, Tabla 9 con el riesgo mitigado) y se publicó en el Doc. El comentario del director DEciEf queda resuelto: se sigue sin saber qué fotografías cayeron en cada partición, y el texto declara indicativa la comparación de mAP (0,391 contra 0,739). La partición de prueba de 32 imágenes no se usó; medir el detector reentrenado sobre ella requiere el `best.pt` de la V100, que no está en esta Mac.
+- Con el `best.pt` de la V100 (lo pasó Magalí) y la versión 7 descargada de Roboflow se midieron los tres detectores sobre la partición de prueba de la versión 7, que ninguno usó (`docs/mediciones/2026-11-30-detector-prueba-v7/`). Hallazgos: la versión 7 **conserva la partición de la 6** (las 14 de prueba de la v6 están en la prueba de la v7, así que no contaminan la evaluación del pipeline); el 0,391 de la tesis era del detector **de una clase**; sobre las 32 de prueba el cartel pasa de 0,236 a 0,462 de mAP@0,5:0,95 y la exhaustividad de 0,568 a 0,773, pero sobre las 14 originales el ajuste de cajas no cambia (0,391 → 0,390). Tabla 38 rehecha (sec. 9.4.1), más 6.6, 6.7, 7.3.3, 9.2 y 9.9.2; publicado en el Doc (ops=0, 58 tablas, 56 imágenes).
+- La clave de Roboflow pasó por el chat: hay que rotarla.
+- El 29 de noviembre el equipo probó el modo ómnibus en la calle y funcionó: detecta el ómnibus a unos 20 m (estimados a simple vista) y avisa con tiempo, sobre todo cuando el ómnibus para porque hay gente en la parada. El 30 de noviembre se prueba con personas ciegas; después se consulta la telemetría de las dos pruebas y se redactan las conclusiones y el trabajo futuro. La Tabla 9 todavía tiene el riesgo «evaluación sobre video y no sobre la calle» como vigente: se actualiza con esos datos.

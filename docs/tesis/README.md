@@ -137,6 +137,8 @@ regla de abajo: traer primero al repo lo que se haya editado directo en el Doc. 
 atiende los comentarios del director (registro en `revision-director.md`), revisa la coherencia y
 publica. Su estado queda en `doc-sync.json`.
 
+Los saltos de página antes de cada capítulo son párrafos vacíos con estilo de título 1 al final de la sección anterior. El script nunca los borra: al reescribir o eliminar una sección se detiene antes de ellos (desde el 2026-11-25, cuando una corrida grande borró cuatro y hubo que reponerlos).
+
 ### Actualizar el índice
 
 La API de Docs no puede actualizar el índice. Se actualiza desde Chrome, con el perfil jlabreu24:
@@ -150,6 +152,14 @@ La actualización mezcla fuentes (las líneas nuevas quedan en Arial 11 y el res
    tamaño, y vuelve a poner la negrita donde estaba, porque el cambio de fuente la borra.
 3. Mandar `batch.json` con `update_doc`, con su `writeControl`. Si el script informa `ops=0`, el
    índice ya está uniforme.
+
+### La lista de tablas y la de figuras
+
+Desde el 2026-11-29 el Doc tiene, después del índice y antes de «1. Introducción», una lista de tablas y una de
+figuras, cada una en su página. Igual que el índice, viven sólo en el Doc: `sync_doc.py` empieza en el capítulo 1 y no
+las toca, e `img_insert.py` también busca los epígrafes recién desde ahí, para no confundirlos con las líneas de la
+lista. No se actualizan solas: si se agrega, se saca o se renombra una tabla o una figura, hay que reemplazar esos
+párrafos con el contenido nuevo de `build/lists.md`.
 
 ### Traer el Doc al repo cuando el equipo editó mucho
 
