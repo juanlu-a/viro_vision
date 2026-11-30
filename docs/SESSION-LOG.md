@@ -5275,3 +5275,9 @@ tanda, 0 operaciones pendientes después).
   distancia, volumen del audio, credencial en las versiones distribuidas, partición de la v7 y umbral de relación de
   aspecto), y las columnas de probabilidad e impacto, que el equipo aprobó el 29 de noviembre. La entrada de la Tabla 9
   en la lista de tablas del Doc se actualizó con el título nuevo.
+
+## 2026-11-30: partición de la versión 7 y prueba en la calle
+
+- Magalí pasó la partición de la versión 7 de find-bus-sign desde Roboflow: 297 imágenes de entrenamiento, 66 de validación y 32 de prueba (suman las 395). Va en la tesis (sec. 7.3.3, 9.2 y 9.9.2, Tabla 9 con el riesgo mitigado) y se publicó en el Doc. El comentario del director DEciEf queda resuelto: se sigue sin saber qué fotografías cayeron en cada partición, y el texto declara indicativa la comparación de mAP (0,391 contra 0,739). La partición de prueba de 32 imágenes no se usó; medir el detector reentrenado sobre ella requiere el `best.pt` de la V100, que no está en esta Mac.
+- La clave de Roboflow pasó por el chat: hay que rotarla.
+- El 29 de noviembre el equipo probó el modo ómnibus en la calle y funcionó: detecta el ómnibus a unos 20 m (estimados a simple vista) y avisa con tiempo, sobre todo cuando el ómnibus para porque hay gente en la parada. El 1 de diciembre se prueba con personas ciegas, se consulta la telemetría de las dos pruebas y se redactan las conclusiones y el trabajo futuro. La Tabla 9 todavía tiene el riesgo «evaluación sobre video y no sobre la calle» como vigente: se actualiza con esos datos.
