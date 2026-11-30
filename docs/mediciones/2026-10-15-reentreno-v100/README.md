@@ -40,8 +40,8 @@ Salvo los reflejos, que se desactivaron, la corrida usa los valores por defecto 
   - Falsos positivos sobre el fondo: 62% como cartel, 38% como ómnibus.
 
 Para comparar, el detector entrenado en CPU (140 imágenes, 40 épocas) daba sobre su partición de prueba de
-14 imágenes: P 0,838, R 0,667, mAP@0,5 0,781 y mAP@0,5:0,95 0,391. Las particiones son distintas, así que la
-comparación es indicativa (tesis, sec. 7.4.5).
+14 imágenes: P 0,838, R 0,667, mAP@0,5 0,781 y mAP@0,5:0,95 0,391. Esa cifra era del detector de una clase y
+sobre otra partición: la comparación sobre las mismas imágenes está en `../2026-11-30-detector-prueba-v7/`.
 
 Con este detector **no** se repitió la evaluación del pipeline completo sobre las 117 imágenes de evaluación. La
 última medición de ese conjunto es la del 12 de octubre, con el modelo entrenado en CPU.
