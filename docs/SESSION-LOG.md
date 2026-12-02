@@ -5346,3 +5346,13 @@ tanda, 0 operaciones pendientes después).
 - Verificar los 20 anuncios con las fotos de evidencia.
 - Arreglar el «null» hablado en la app (rama aparte).
 - Escribir las conclusiones (cap. 10) y pasar todo al Doc con `/doc_update_google`.
+
+## 2026-12-02: tercera pasada de `/doc_update_google`
+
+- Desde la última publicación (`7b6a25f`) entraron a `main` la prueba con usuarios (#158), el arreglo del «null»
+  (#159) y la carcasa v0.33 (#157). En el Doc no había ediciones del equipo ni comentarios nuevos del director (los 64
+  suyos ya estaban en `revision-director.md`).
+- Agregado en la rama: la Tabla 19 suma las filas v0.30 a v0.33 (sin cambiar la numeración de tablas), la 7.2 y la
+  2.6 dicen que el cuerpo definitivo es el de la v0.29 y la versión vigente la v0.33; la 9.8.3 da el «null» por
+  corregido (PR #159) y el cap. 11 ya no lo pide; la 7.3.10 cuenta la prueba del 29 de noviembre con zoom. El registro
+  de la prueba ya no dice «carcasa v0.33», porque la v0.33 se imprimió el 2 de diciembre, después de la prueba.

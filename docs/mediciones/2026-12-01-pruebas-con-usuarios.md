@@ -11,7 +11,7 @@ de la telemetría (consultas al final), con la hora de Montevideo (UTC−3).
 - **Luciano**, el usuario ciego entrevistado al inicio del proyecto (anexo 13.4).
 - **Lugar**: la parada de 8 de Octubre y Pan de Azúcar (Montevideo), concurrida y con varias
   líneas, a partir de las 17 horas. Después, con Luciano, un supermercado.
-- **Equipo**: un único dispositivo (carcasa v0.33) y un iPhone con la salida de audio por el
+- **Equipo**: un único dispositivo y un iPhone con la salida de audio por el
   teléfono. Por un problema de disponibilidad se usó un auricular que no era el óptimo y que ya se
   sabía que se oía con dificultad.
 
@@ -86,8 +86,8 @@ ningún cartel («No pude leer el cartel»).
 | 18:05 a 18:11 (supermercado) | `gpt-5.6-luna` | 14 | 12 con un producto (golosinas Takis, galletitas Porteñitas, Oreo, gaseosa Pritty, arroz Gallo, cereal Río, aceite Cocinero, aceite Cañuelas, pan Bimbo, entre otros) y **2 en que la aplicación dijo «null»** |
 
 - **Defecto**: dos veces el modelo devolvió el texto `"null"` (entre comillas) en lugar del valor
-  nulo, y la aplicación lo pronunció como si fuera el producto. Se corrige en la aplicación,
-  tratando ese texto como un campo vacío.
+  nulo, y la aplicación lo pronunció como si fuera el producto. Se corrigió en la aplicación
+  (PR #159), que trata ese texto como un campo vacío.
 - En el vino, el modelo puso «Rosado» como marca y «Vudú» como detalle, al revés.
 - Con `gpt-5.6-luna`, la consulta al modelo tuvo una mediana de 2.142 ms (14 lecturas).
 - Las lecturas de la parada con Qwen no tienen un producto delante y no cuentan como errores; sí

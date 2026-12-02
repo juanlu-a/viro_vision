@@ -219,10 +219,9 @@ En orden de prioridad, ver [`ROADMAP.md`](ROADMAP.md):
 1. Escribir las conclusiones (cap. 10) con la prueba en la calle y la de usuarios.
 2. Verificar con las fotografías de evidencia los 20 anuncios de línea de la prueba con usuarios
    (`docs/mediciones/2026-12-01-pruebas-con-usuarios.md`).
-3. Que la app no pronuncie «null» cuando el modelo devuelve ese texto (visto en la prueba).
-4. Medir el consumo de la placa con un medidor en serie (la batería duró unos 75 minutos en la prueba).
-5. La corrida de evaluación del supermercado.
-6. Antes de la entrega, sacar la evidencia del ómnibus.
+3. Medir el consumo de la placa con un medidor en serie (la batería duró unos 75 minutos en la prueba).
+4. La corrida de evaluación del supermercado.
+5. Antes de la entrega, sacar la evidencia del ómnibus.
 
 ## Cómo continuar en una sesión nueva
 
