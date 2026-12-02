@@ -46,7 +46,7 @@ La cobertura debe extenderse a las zonas donde el procesamiento local es más ne
 
 La relación de aspecto mínima que se exige al cartel frontal (2,0) descarta el 28% de los carteles etiquetados en el conjunto de entrenamiento, entre ellos carteles frontales fotografiados en ángulo o con el destino en dos renglones (sec. 7.3.1). Queda por medir en el conjunto de evaluación cuántas lecturas se ganan al bajarlo y cuántos carteles laterales se cuelan.
 
-La distancia del aviso debería poder ajustarse: en la prueba con usuarios, una participante prefirió que el sistema avisara con el ómnibus más cerca (sec. 9.8.2), y otra persona puede preferir lo contrario. El ajuste podría ofrecerse en la aplicación, como un umbral del tamaño del ómnibus en la imagen a partir del cual se anuncia.
+La distancia del aviso debería poder ajustarse: en la prueba con usuarios, Gabriela prefirió que el sistema avisara con el ómnibus más cerca (sec. 9.8.2), y otra persona puede preferir lo contrario. El ajuste podría ofrecerse en la aplicación, como un umbral del tamaño del ómnibus en la imagen a partir del cual se anuncia.
 
 Si la prueba en la calle muestra que el límite está en el detector, que desde lejos no encuentra el cartel, el zoom puede extenderse a la zona de entrada del detector, para que el sensor también analice el ómnibus detectado con mayor resolución (sec. 7.3.10).
 
@@ -68,7 +68,7 @@ La segunda es la lectura de etiquetas mediante OCR, para obtener información co
 
 ## 11.6 Preparación para el uso real
 
-La prueba exploratoria con dos personas ciegas (sec. 9.8) confirmó la utilidad del modo ómnibus y que el esquema de gestos se aprende con facilidad. Antes de ampliar el uso del sistema, deben realizarse pruebas de usabilidad sistemáticas con más personas ciegas o con baja visión, con tareas definidas y registrando la línea o el producto reales, que permitan medir la exactitud de los anuncios en la calle y ajustar los tiempos del botón, el contenido y el orden de los anuncios y el volumen (sec. 7.2.7). Las instrucciones de uso deben ofrecerse en un formato accesible, por ejemplo como un audio embebido en la aplicación.
+La prueba exploratoria con dos personas ciegas (sec. 9.8) confirmó la utilidad del modo ómnibus, con los 20 anuncios de línea correctos, y que el esquema de gestos se aprende con facilidad. Antes de ampliar el uso del sistema, deben realizarse pruebas de usabilidad sistemáticas con más personas ciegas o con baja visión, con tareas definidas, en distintas paradas y condiciones de luz y registrando el producto real en el supermercado, que permitan medir la exhaustividad y la distancia de los anuncios y ajustar los tiempos del botón, el contenido y el orden de los anuncios y el volumen (sec. 7.2.7). Las instrucciones de uso deben ofrecerse en un formato accesible, por ejemplo como un audio embebido en la aplicación.
 
 En cuanto a la seguridad, una versión distribuible necesita una clave de red distinta para cada unidad, un *token* por sesión en el servidor HTTP del dispositivo y autenticación en la característica de control BLE (sec. 7.2.3), y deben rotarse las credenciales que circularon durante el desarrollo (sec. 8.7.5). Por último, la distribución en Android requiere activar la cuenta de Google Play, cuyo flujo de publicación ya está configurado (sec. 8.5), y la tarjeta de memoria del dispositivo debe poder reconstruirse desde una imagen reproducible (sec. 8.7.5).
 

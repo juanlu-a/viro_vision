@@ -6,8 +6,8 @@ de la telemetría (consultas al final), con la hora de Montevideo (UTC−3).
 
 ## Participantes y lugar
 
-- **Una persona ciega adulta**, que se ofreció a colaborar y fue contactada por el equipo. En la
-  tesis se la menciona sin nombre.
+- **Gabriela**, una persona ciega adulta que se ofreció a colaborar y fue contactada por el equipo.
+  Aceptó que su nombre figure en la tesis.
 - **Luciano**, el usuario ciego entrevistado al inicio del proyecto (anexo 13.4).
 - **Lugar**: la parada de 8 de Octubre y Pan de Azúcar (Montevideo), concurrida y con varias
   líneas, a partir de las 17 horas. Después, con Luciano, un supermercado.
@@ -19,7 +19,7 @@ de la telemetría (consultas al final), con la hora de Montevideo (UTC−3).
 
 1. Se explicó a cada participante el uso del dispositivo: los gestos del botón, dónde va la
    patilla del lente y cómo se apoya el auricular, y se les preguntó por la comodidad.
-2. La primera participante usó el modo ómnibus en la parada; después lo hizo Luciano.
+2. Gabriela usó el modo ómnibus en la parada; después lo hizo Luciano.
 3. Con Luciano se probó además el modo supermercado frente a las góndolas.
 
 ## Observaciones
@@ -39,7 +39,7 @@ de la telemetría (consultas al final), con la hora de Montevideo (UTC−3).
 ### Modo ómnibus
 
 - Los dos participantes consideraron que detectó bien los ómnibus.
-- La primera participante dudó al principio entre que el aviso llegara con el ómnibus lejos o
+- Gabriela dudó al principio entre que el aviso llegara con el ómnibus lejos o
   cerca, y terminó prefiriendo que fuera más cerca.
 - Su práctica actual, sobre todo cuando está sola o es de noche, es frenar todos los ómnibus que
   llegan y preguntar la línea; saber de antemano cuál es le simplifica la espera. Con más gente en
@@ -69,10 +69,11 @@ participantes, en particular de 17:42 a 17:50 y de 17:56 a 18:01). En ese lapso:
 | Ómnibus seguidos entre 17:42 y 18:01 (`what = bus`) | 48 identificadores de seguimiento |
 
 Los 48 identificadores no equivalen a 48 vehículos distintos, porque el seguidor puede asignar más
-de uno al mismo ómnibus cuando la persona gira la cabeza (sec. 7.3.9). **Nadie anotó en el momento
-qué línea era cada ómnibus**, de modo que la exactitud de los 20 anuncios no está medida; las
-fotografías de evidencia de cada lectura quedaron en el almacenamiento privado y permiten
-verificarla después.
+de uno al mismo ómnibus cuando la persona gira la cabeza (sec. 7.3.9). **El equipo verificó cada anuncio en el momento** contra el cartel del ómnibus: **los 20 fueron
+correctos** (el destino sin número incluido). El único ómnibus del que no se anunció la línea fue un
+servicio expreso, del que el sistema sólo avisó que se acercaba; es lo adecuado, porque ese servicio
+no para en esa parada. No se contó cuántos ómnibus pasaron en total, así que la exhaustividad no se
+puede calcular.
 
 A las 17:37 y 17:38 se pidieron cuatro lecturas manuales en el modo ómnibus que no encontraron
 ningún cartel («No pude leer el cartel»).

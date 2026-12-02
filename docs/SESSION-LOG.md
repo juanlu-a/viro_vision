@@ -5359,3 +5359,14 @@ tanda, 0 operaciones pendientes después).
 - Publicado en el Doc en tres tandas más una chica (`ops=0` al final, sin huérfanas; las figuras siguieron en su lugar).
   Índice actualizado desde Chrome (perfil jlabreu24) y uniformado con `toc_style.py`. Las listas de tablas y figuras
   no cambiaron (la Tabla 19 sólo sumó filas). No se corrió `tackle-review` sobre esta pasada.
+
+## 2026-12-02: los 20 anuncios fueron correctos, y Gabriela con nombre
+
+- El usuario aclaró que el equipo verificó cada anuncio en el momento, en la parada: **los 20 fueron correctos**. El
+  único ómnibus sin línea anunciada fue un expreso, del que el sistema sólo avisó que se acercaba (correcto: el expreso
+  no para ahí). La tesis decía, por suposición mía, que nadie había anotado la línea: se corrigió en 9.4.4, 9.8.2,
+  9.8.4, 9.9 (RF-02 pasa a «Cumplido»), 9.10.1, 9.10.4, 6.6, la Tabla 9 (el riesgo de evaluar sobre video pasa a
+  «Mitigado»), el cap. 11 y el PENDIENTE del cap. 10. La exhaustividad sigue sin calcularse (no se contaron los
+  ómnibus que pasaron).
+- Gabriela aceptó figurar con su nombre: va en 5.7, 9.8 y 11.3.
+- Propuesta de conclusiones (cap. 10) enviada al usuario para revisar antes de escribirla en el repo.
