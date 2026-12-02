@@ -6,7 +6,7 @@ Actualmente existen diversas herramientas de asistencia para personas con discap
 
 El proyecto contó con una entrevista inicial con un usuario ciego, con el apoyo de la empresa Arnaldo Castro S.A. y con la colaboración de la Unión Nacional de Ciegos del Uruguay (UNCU).
 
-El resultado del proyecto es un prototipo que identifica líneas de ómnibus y productos alimenticios y comunica el resultado al usuario mediante audio. Su validación en condiciones reales de uso y con usuarios ciegos queda pendiente (sec. 9.9).
+El resultado del proyecto es un prototipo que identifica líneas de ómnibus y productos alimenticios y comunica el resultado al usuario mediante audio. Se probó en la calle y, de forma exploratoria, con dos personas ciegas, que valoraron su utilidad en la parada de ómnibus (sec. 9.8); su validación sistemática en condiciones reales de uso queda pendiente (sec. 9.10).
 
 ## 1.1 Motivación
 

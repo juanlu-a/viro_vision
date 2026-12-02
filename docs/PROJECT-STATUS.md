@@ -1,6 +1,6 @@
 # ViroVision: estado del proyecto y traspaso entre sesiones
 
-_Documento vivo del estado vigente. Última actualización: 2026-11-12._
+_Documento vivo del estado vigente. Última actualización: 2026-12-02._
 
 Resume dónde está el proyecto para que cualquiera (una persona nueva o una sesión nueva con la skill
 `virovision`) pueda continuar. Describe el presente; la historia, con el porqué de cada cambio, vive
@@ -199,7 +199,8 @@ es «Evaluación», nuevo (datos, métricas con unidad y denominador, resultados
 validez); conclusiones pasa al 10, trabajo futuro al 11, bibliografía al 12 y anexo al 13. Las 58 tablas
 llevan número, título y cita, y `build.py` lo exige. Falta el capítulo 10 (conclusiones, un marcador de
 lugar) y los `PENDIENTE` declarados: datos que sólo tiene el equipo (censo, peso, licencias,
-consentimiento), prueba en la calle y pruebas con usuarios. La bibliografía es una sola lista numerada
+consentimiento). La prueba en la calle (29 de noviembre) y la prueba exploratoria con dos usuarios ciegos
+(1 de diciembre, sec. 9.8 nueva; la vieja 9.8 pasó a 9.9 y la 9.9 a 9.10) ya están en la tesis. La bibliografía es una sola lista numerada
 (1 a 110).
 
 ## Pendientes de cuentas y configuración (sólo los puede hacer el equipo)
@@ -215,12 +216,13 @@ consentimiento), prueba en la calle y pruebas con usuarios. La bibliografía es 
 
 En orden de prioridad, ver [`ROADMAP.md`](ROADMAP.md):
 
-1. Probar el modo ómnibus en la calle, con y sin zoom.
-2. Documentar las métricas del detector reentrenado.
-3. Medir la corriente del audio y el consumo general de la placa (el audio quedó cerrado sin
-   amplificador, ADR 0012).
-4. Hacer las pruebas con usuarios y la corrida de evaluación del supermercado.
-5. Antes de la entrega, sacar la evidencia del ómnibus.
+1. Escribir las conclusiones (cap. 10) con la prueba en la calle y la de usuarios.
+2. Verificar con las fotografías de evidencia los 20 anuncios de línea de la prueba con usuarios
+   (`docs/mediciones/2026-12-01-pruebas-con-usuarios.md`).
+3. Que la app no pronuncie «null» cuando el modelo devuelve ese texto (visto en la prueba).
+4. Medir el consumo de la placa con un medidor en serie (la batería duró unos 75 minutos en la prueba).
+5. La corrida de evaluación del supermercado.
+6. Antes de la entrega, sacar la evidencia del ómnibus.
 
 ## Cómo continuar en una sesión nueva
 
