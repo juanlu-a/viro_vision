@@ -70,10 +70,15 @@ participantes, en particular de 17:42 a 17:50 y de 17:56 a 18:01). En ese lapso:
 
 Los 48 identificadores no equivalen a 48 vehículos distintos, porque el seguidor puede asignar más
 de uno al mismo ómnibus cuando la persona gira la cabeza (sec. 7.3.9). **El equipo verificó cada anuncio en el momento** contra el cartel del ómnibus: **los 20 fueron
-correctos** (el destino sin número incluido). El único ómnibus del que no se anunció la línea fue un
-servicio expreso, del que el sistema sólo avisó que se acercaba; es lo adecuado, porque ese servicio
-no para en esa parada. No se contó cuántos ómnibus pasaron en total, así que la exhaustividad no se
-puede calcular.
+correctos** (el destino sin número incluido). Según el equipo, **todos los ómnibus que pasaron se
+detectaron** y todos los del sistema metropolitano tuvieron su línea anunciada. Quedaron sin línea:
+
+- un **expreso**, que no para en esa parada: sólo el aviso de que se acercaba un ómnibus (correcto);
+- un ómnibus con destino **«7A»**, al parecer privado y fuera del catálogo: sin línea, porque sólo se
+  anuncia lo que el catálogo confirma (correcto);
+- un **camión** que el detector tomó por un ómnibus: el único error, un aviso de presencia falso.
+
+La exhaustividad sale de la observación del equipo, no de un conteo registrado.
 
 A las 17:37 y 17:38 se pidieron cuatro lecturas manuales en el modo ómnibus que no encontraron
 ningún cartel («No pude leer el cartel»).

@@ -5370,3 +5370,7 @@ tanda, 0 operaciones pendientes después).
   ómnibus que pasaron).
 - Gabriela aceptó figurar con su nombre: va en 5.7, 9.8 y 11.3.
 - Propuesta de conclusiones (cap. 10) enviada al usuario para revisar antes de escribirla en el repo.
+- Exhaustividad, según el usuario: se detectaron todos los ómnibus que pasaron y todos los del STM tuvieron su línea.
+  Sin línea quedaron un expreso (sólo aviso de presencia, correcto), un «7A» al parecer privado y fuera del catálogo
+  (correcto, RNF-03) y un camión que el detector tomó por ómnibus (el único error, presencia falsa). En 9.8.2, 9.8.4,
+  9.4.4, 9.10.1, la Tabla 44 (RF-01 pasa a «Cumplido») y el registro de la prueba.
