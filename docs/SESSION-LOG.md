@@ -5391,3 +5391,7 @@ tanda, 0 operaciones pendientes después).
 - Subtítulo en la carátula (sólo en el Doc), debajo del título, en cursiva 14 pt: «Dispositivo portátil para la
   identificación de líneas de ómnibus y productos de supermercado mediante visión por computadora y aprendizaje
   automático». La carátula sigue entrando en una página, con el año.
+- Comentarios del director en el Doc: los 61 que el registro tenía como «resuelto» se respondieron con «ok» y se
+  marcaron como resueltos desde Chrome (perfil jlabreu24), a pedido del usuario; verificado por la API (61 RESOLVED,
+  una sola respuesta cada uno). En `revision-director.md` su estado en el Doc pasa a `resolved`. Quedan abiertos los
+  dos «punto y seguido» del director (texto ya reescrito) y seis del equipo.
