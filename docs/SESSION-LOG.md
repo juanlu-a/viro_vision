@@ -5314,3 +5314,35 @@ tanda, 0 operaciones pendientes después).
 ### Pendientes
 
 - Ninguno de la carcasa. Falta pasar estos cambios al Doc oficial de la tesis con `/doc_update_google`.
+
+## 2026-12-02: la prueba con usuarios ciegos (1 de diciembre)
+
+- El 1 de diciembre, desde las 17 horas, el equipo probó el prototipo con dos personas ciegas en la parada de 8 de
+  Octubre y Pan de Azúcar: Gabriela, una persona ciega adulta que se ofreció a colaborar (contactada por el equipo), y
+  Luciano. Después, con Luciano, en un supermercado. El relato del equipo y la telemetría de esa tarde quedaron en
+  `docs/mediciones/2026-12-01-pruebas-con-usuarios.md`.
+- **Lo que dijeron**: el modo ómnibus detecta bien y les resulta útil (Gabriela frena todos los ómnibus y pregunta,
+  sobre todo sola o de noche; saber la línea antes le simplifica la espera); prefirió que el aviso llegue con el ómnibus
+  más cerca. El botón afuera y el esquema de gestos (1 clic ómnibus, 2 supermercado, mantener espera) les resultaron
+  fáciles. Críticas: el brazo del auricular roza la parte de arriba de la oreja derecha; el audio se oía con dificultad
+  (se usó un auricular de reemplazo); el peso. En el supermercado: hubo que aprender a sostener el producto, y con la
+  góndola de fondo a veces anunciaba un producto de la góndola; lo resolvieron sosteniéndolo con el piso de fondo.
+- **La telemetría**: 20 anuncios de línea entre 17:29 y 18:00 (103 ×5, 404 ×3, 110 ×3, 100 ×2, 546 ×2, 102, 105, 115,
+  300 y un destino sin número), mediana de 3 lecturas de OCR por anuncio. Nadie anotó la línea real: la exactitud se
+  puede verificar con las fotos de evidencia. Supermercado: 14 lecturas con gpt-5.6-luna (12 con producto, mediana
+  2.142 ms) y **2 en que la app dijo «null»** (el modelo devolvió el texto `"null"`); en la parada, Qwen/Groq llegó al
+  límite de cuota 5 veces. Batería 65 % → 6 % en 45 minutos (≈75 min con carga completa, por debajo de la estimación de
+  1,5 a 2 h); la placa llegó a 60,1 °C.
+- **Tesis**: sección nueva 9.8 «Pruebas con usuarios» (la 9.8 vieja pasó a 9.9 y la 9.9 a 9.10, con todas las
+  referencias corregidas, también en `revision-director.md`). En 9.4.4 se sumó la prueba del equipo del 29 de
+  noviembre (anuncio a unos 20 m) y en 9.1, 9.9 (Tabla 44: RF-02, RF-05, RNF-09) y 9.10 lo que cambió. Se corrigieron
+  las frases que decían que no hubo pruebas con usuarios (caps. 1, 2, 3, 5, 6 y 7, incluida la ética en 5.7), la Tabla 9
+  (resolución a distancia pasa a «Mitigado») y el cap. 11 (brazo del auricular, peso, autonomía, distancia del aviso
+  ajustable, producto del fondo, encuadre, el «null»). En la tesis la participante va sin nombre.
+
+### Pendientes
+
+- Confirmar si Gabriela acepta aparecer con su nombre en la tesis (hoy va anónima, sec. 5.7 y 9.8).
+- Verificar los 20 anuncios con las fotos de evidencia.
+- Arreglar el «null» hablado en la app (rama aparte).
+- Escribir las conclusiones (cap. 10) y pasar todo al Doc con `/doc_update_google`.
