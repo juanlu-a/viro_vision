@@ -216,10 +216,9 @@ consentimiento). La prueba en la calle (29 de noviembre) y la prueba exploratori
 
 En orden de prioridad, ver [`ROADMAP.md`](ROADMAP.md):
 
-1. Escribir las conclusiones (cap. 10) con la prueba en la calle y la de usuarios.
-2. Medir el consumo de la placa con un medidor en serie (la batería duró unos 75 minutos en la prueba).
-3. La corrida de evaluación del supermercado.
-4. Antes de la entrega, sacar la evidencia del ómnibus.
+1. Medir el consumo de la placa con un medidor en serie (la batería duró unos 75 minutos en la prueba).
+2. La corrida de evaluación del supermercado.
+3. Antes de la entrega, sacar la evidencia del ómnibus.
 
 ## Cómo continuar en una sesión nueva
 

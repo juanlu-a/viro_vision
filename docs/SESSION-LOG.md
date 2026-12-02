@@ -5374,3 +5374,12 @@ tanda, 0 operaciones pendientes después).
   Sin línea quedaron un expreso (sólo aviso de presencia, correcto), un «7A» al parecer privado y fuera del catálogo
   (correcto, RNF-03) y un camión que el detector tomó por ómnibus (el único error, presencia falsa). En 9.8.2, 9.8.4,
   9.4.4, 9.10.1, la Tabla 44 (RF-01 pasa a «Cumplido») y el registro de la prueba.
+- Más observaciones del usuario sobre la prueba: el prototipo resultó fácil de usar (un botón y el interruptor); los
+  usuarios valoraron vincularlo una sola vez en la casa y que se conecte solo al encenderlo (no sacar el teléfono en
+  la calle, por seguridad) y que el auricular no sea in-ear; Luciano valoró poder elegir entre el modelo rápido y el
+  preciso. Van en 9.8.1 y 9.8.3.
+- Latencia del supermercado medida con la telemetría (de `reading.requested` a `reading.ok`, 1 de diciembre de 18:03 a
+  18:11): mediana 2,4 s con gpt-5.6-luna (14, de 1,8 a 3,8 s) y 1,6 s con Qwen (3, de 1,5 a 3,3 s). El usuario la
+  recordaba en menos de 1,5 s; la tesis usa la medición. RNF-02 pasa a «Cumplido con salida por el teléfono».
+- Conclusiones (cap. 10) escritas a partir de la propuesta, con la latencia, el funcionamiento sin conexión y la
+  facilidad de uso. Los dos comentarios del director que esperaban las conclusiones pasan a «resuelto».
