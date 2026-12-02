@@ -5356,3 +5356,6 @@ tanda, 0 operaciones pendientes después).
   2.6 dicen que el cuerpo definitivo es el de la v0.29 y la versión vigente la v0.33; la 9.8.3 da el «null» por
   corregido (PR #159) y el cap. 11 ya no lo pide; la 7.3.10 cuenta la prueba del 29 de noviembre con zoom. El registro
   de la prueba ya no dice «carcasa v0.33», porque la v0.33 se imprimió el 2 de diciembre, después de la prueba.
+- Publicado en el Doc en tres tandas más una chica (`ops=0` al final, sin huérfanas; las figuras siguieron en su lugar).
+  Índice actualizado desde Chrome (perfil jlabreu24) y uniformado con `toc_style.py`. Las listas de tablas y figuras
+  no cambiaron (la Tabla 19 sólo sumó filas). No se corrió `tackle-review` sobre esta pasada.

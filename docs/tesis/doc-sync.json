@@ -1,6 +1,6 @@
 {
   "main_sha": "a65f98a",
-  "published_sha": "7b6a25fad2897e35a3b5c1dd62253769b8a34824",
+  "published_sha": "13084f184ae96737c1a829abb5e350b2c9d2f899",
   "date": "2026-12-02",
   "note": "Third pass of /doc_update_google (2026-12-02): user tests with blind participants (new 9.8, old 9.8/9.9 renumbered to 9.9/9.10), November 29 street test, case v0.33 and the spoken-null fix. No team edits in the Doc and no new director comments. Backup of the Doc before the first run: 'RESPALDO 2026-11-25 antes de doc_update_google' in the owner's Drive. Updated by /doc_update_google."
 }
