@@ -5383,3 +5383,5 @@ tanda, 0 operaciones pendientes después).
   recordaba en menos de 1,5 s; la tesis usa la medición. RNF-02 pasa a «Cumplido con salida por el teléfono».
 - Conclusiones (cap. 10) escritas a partir de la propuesta, con la latencia, el funcionamiento sin conexión y la
   facilidad de uso. Los dos comentarios del director que esperaban las conclusiones pasan a «resuelto».
+- Título elegido por el equipo: «ViroVision: asistencia auditiva para personas con discapacidad visual». Resuelve el
+  comentario del director sobre el título largo; se cambia en la carátula del Doc al publicar.
