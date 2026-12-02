@@ -5385,3 +5385,6 @@ tanda, 0 operaciones pendientes después).
   facilidad de uso. Los dos comentarios del director que esperaban las conclusiones pasan a «resuelto».
 - Título elegido por el equipo: «ViroVision: asistencia auditiva para personas con discapacidad visual». Resuelve el
   comentario del director sobre el título largo; se cambia en la carátula del Doc al publicar.
+- Publicado en el Doc (dos tandas, `ops=0` al final): conclusiones, correcciones de 9.x, 5.7, 6.6, Tabla 9 y cap. 11.
+  Título de la carátula cambiado con `replaceAllText` a «ViroVision: asistencia auditiva para personas con discapacidad
+  visual» (mantuvo negrita y 16 pt). Índice actualizado desde Chrome y uniformado con `toc_style.py`.
