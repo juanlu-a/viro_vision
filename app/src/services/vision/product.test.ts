@@ -39,6 +39,19 @@ describe('parseProductReading', () => {
     });
   });
 
+  it('treats the text "null" (and blanks) as an unread field, so the phone never says "null"', () => {
+    expect(parseProductReading('{"kind": "null", "brand": null, "detail": null}')).toEqual({
+      kind: null,
+      brand: null,
+      detail: null,
+    });
+    expect(parseProductReading('{"kind": "aceite", "brand": " NULL ", "detail": "  "}')).toEqual({
+      kind: 'aceite',
+      brand: null,
+      detail: null,
+    });
+  });
+
   it('tolerates a code-block wrapper', () => {
     expect(parseProductReading('```json\n{"kind": "yerba", "brand": "Canarias", "detail": null}\n```')).toEqual({
       kind: 'yerba',

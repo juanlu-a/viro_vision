@@ -55,6 +55,19 @@ function isStringOrNull(value: unknown): value is string | null {
   return value === null || typeof value === 'string';
 }
 
+/**
+ * Some models write the null as text (`"kind": "null"`) instead of the JSON value. Left as is, the
+ * phone says "null" out loud as if it were the product: it happened twice in the test with blind
+ * users on 2026-12-01. Placeholder text and blanks count as an unread field.
+ */
+const NULL_PLACEHOLDERS = new Set(['null', 'none', 'undefined', 'n/a']);
+
+function cleanField(value: string | null): string | null {
+  const trimmed = value?.trim() ?? '';
+  if (!trimmed || NULL_PLACEHOLDERS.has(trimmed.toLowerCase())) return null;
+  return trimmed;
+}
+
 /** Parses and validates the model's answer; null on invalid JSON or an unexpected shape. */
 export function parseProductReading(text: string): ProductReading | null {
   const candidate = parseJsonRecord(text);
@@ -64,7 +77,7 @@ export function parseProductReading(text: string): ProductReading | null {
   if (!isStringOrNull(candidate.brand)) return null;
   if (!isStringOrNull(candidate.detail)) return null;
 
-  return { kind: candidate.kind, brand: candidate.brand, detail: candidate.detail };
+  return { kind: cleanField(candidate.kind), brand: cleanField(candidate.brand), detail: cleanField(candidate.detail) };
 }
 
 /**
