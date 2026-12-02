@@ -5282,3 +5282,35 @@ tanda, 0 operaciones pendientes después).
 - Con el `best.pt` de la V100 (lo pasó Magalí) y la versión 7 descargada de Roboflow se midieron los tres detectores sobre la partición de prueba de la versión 7, que ninguno usó (`docs/mediciones/2026-11-30-detector-prueba-v7/`). Hallazgos: la versión 7 **conserva la partición de la 6** (las 14 de prueba de la v6 están en la prueba de la v7, así que no contaminan la evaluación del pipeline); el 0,391 de la tesis era del detector **de una clase**; sobre las 32 de prueba el cartel pasa de 0,236 a 0,462 de mAP@0,5:0,95 y la exhaustividad de 0,568 a 0,773, pero sobre las 14 originales el ajuste de cajas no cambia (0,391 → 0,390). Tabla 38 rehecha (sec. 9.4.1), más 6.6, 6.7, 7.3.3, 9.2 y 9.9.2; publicado en el Doc (ops=0, 58 tablas, 56 imágenes).
 - La clave de Roboflow pasó por el chat: hay que rotarla.
 - El 29 de noviembre el equipo probó el modo ómnibus en la calle y funcionó: detecta el ómnibus a unos 20 m (estimados a simple vista) y avisa con tiempo, sobre todo cuando el ómnibus para porque hay gente en la parada. El 30 de noviembre se prueba con personas ciegas; después se consulta la telemetría de las dos pruebas y se redactan las conclusiones y el trabajo futuro. La Tabla 9 todavía tiene el riesgo «evaluación sobre video y no sobre la calle» como vigente: se actualiza con esos datos.
+
+## 2026-12-01: carcasa v0.30, la tapa del auricular con agujeros
+
+- El usuario pidió reimprimir la tapa del auricular (07) con varios agujeros, para que el sonido salga mejor. La v0.30
+  cambia la ranura de 1,6 × 8 por 19 agujeros redondos de Ø 1,8 en panal, a 2,8 mm entre centros (1 mm de plástico
+  entre agujeros) y con los centros a no más de 7,2 mm del eje, así que todos caen sobre la boca de la copa (radio
+  8,5). Quedan unos 48 mm² abiertos, contra 13 de la ranura. Se imprime igual: el disco sobre la cama y sin soportes.
+- Las demás piezas dan el mismo volumen que en la v0.29. `export.sh`: 40 ok. STL en
+  `~/Desktop/Modelos 3D/VIA_CLARA_v0_30/` y `versions/v0_30/`.
+
+- Antes de imprimirla, el usuario pidió más agujeros, «que casi no tenga bordes». La **v0.31** hace de la tapa un panal:
+  37 agujeros hexagonales de 2,1 mm entre caras, a 2,8 entre centros (almas de 0,7) y con los centros hasta 9,0 del
+  eje. Queda un borde macizo de 1,5 para los dedos y unos 141 mm² abiertos. Los agujeros que caen sobre el borde de la
+  copa respiran igual, porque el disco está 1,5 mm por encima. `export.sh`: 40 ok; el resto de las piezas es idéntico
+  a la v0.29. STL en `VIA_CLARA_v0_31/` y `versions/v0_31/`.
+
+- **v0.32**, con urgencia: la perilla que trae la cámara para ajustar el foco no llega al lente a través de la nariz.
+  La pieza nueva 09 la copia con las medidas del usuario: 4 patitas de 1,5 de ancho, repartidas alrededor de un cubo
+  de Ø 7 y con 9,8 por fuera, pero de 4 mm de largo. El cubo es un tubo (hueco de 5) para no apretar el vidrio, y el
+  mango es de Ø 16 con estrías. Como el agujero del lente en la carcasa mide 8,4, la perilla de 9,8 no entra con la
+  carcasa cerrada; se agrega `test_focus_tool_thin`, con 8,2 por fuera de las patitas. El botón baja de Ø 5,0 a 4,8
+  porque entraba muy justo y no se puede lijar. `export.sh`: 44 ok. STL en `VIA_CLARA_v0_32/` y `versions/v0_32/`.
+- **v0.33**: el usuario aclaró que en la original las patitas van solas, sin un cilindro que las sujete. Se sacó el
+  cubo: cada patita es un tramo de anillo entre Ø 7 y Ø 9,8 (1,4 de grueso), de 1,5 de ancho y 4 de largo. La
+  variante fina (8,2 por fuera) queda con patitas de 0,6, frágiles. `export.sh`: 44 ok. STL en `VIA_CLARA_v0_33/`.
+
+- 2026-12-02: el usuario imprimió la v0.33 y confirmó que todo funciona (la tapa en panal, el botón de 4,8 y la
+  perilla del foco). La v0.33 queda como la carcasa vigente.
+
+### Pendientes
+
+- Ninguno de la carcasa. Falta pasar estos cambios al Doc oficial de la tesis con `/doc_update_google`.

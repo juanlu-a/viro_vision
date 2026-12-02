@@ -38,7 +38,7 @@ app/          aplicación React Native (Expo)
 hardware/     Raspberry Pi Zero 2 W + AI Camera (IMX500) + Waveshare UPS HAT (C)
   raspi/        daemon Python: periférico BLE, cámara, modos, ómnibus, AP, batería (ADR 0003)
   raspi/boot/   scripts de arranque de la microSD
-  case-via-clara/  carcasa en OpenSCAD (v0.29 final, en staging; STL de la v0.9 a la v0.29)
+  case-via-clara/  carcasa en OpenSCAD (v0.33 vigente: la v0.29 final con la tapa del auricular en panal, el botón más fino y la perilla del foco; STL de la v0.9 a la v0.33)
 ml/           sólo un README: el pipeline de ómnibus vive en bus-banner-recognizer
 supabase/     funciones vision (proxy de claves), telemetry y evidence
 docs/         tesis, arquitectura, ADRs, mediciones, guías de QA y operación
@@ -154,7 +154,10 @@ Dependencias clave: `react-native-ble-plx`, `expo-speech`, `expo-audio`, `@supab
   - La AI Camera va con el conector hacia abajo, para que la foto salga derecha con el equipo puesto.
   - Un solo botón: un pulsador SMD de 4×4×1 mm con un cilindro pegado.
 - **Final: v0.29** (#131, 2026-11-12, en `staging`), impresa y armada; el equipo confirmó que no queda
-  nada por probar. Es la v0.26 con la copa del auricular como pieza aparte (08), encastrada en el brazo
+  nada por probar. La **v0.30** y la **v0.31** (2026-12-01) sólo cambian la tapa del auricular (07),
+  para que el sonido salga mejor: la v0.31 es un panal de 37 agujeros hexagonales sobre casi todo el disco. La **v0.32**
+  afina el botón a 4,8 mm y suma la perilla del foco de la cámara (09), con patitas de 4 mm, sueltas desde la v0.33. **La v0.33 se imprimió y todo
+  funciona** (2026-12-02): es la carcasa vigente. Es la v0.26 con la copa del auricular como pieza aparte (08), encastrada en el brazo
   con un enchufe de 6,0 mm (la v0.28 lo había achicado por error y la v0.27 quedaba floja), y un canal del
   cable más ancho y sin curvas de 90°.
 - **Camino hasta ahí**: v0.9 (#120), v0.20 (#124, impresa y armada el 2026-10-30; puesta, la foto salía
@@ -168,7 +171,7 @@ Dependencias clave: `react-native-ble-plx`, `expo-speech`, `expo-audio`, `@supab
 - Con piezas de prueba se ajustaron la cámara, los zócalos hexagonales (5,0 entre caras, 5,5 de
   profundidad), la copa del auricular y los pernos del switch (Ø 2,3 a 14,8).
 - **Verificación**: `export.sh` corre 18 verificaciones de interferencia contra maquetas.
-- **Archivos**: los STL de todas las versiones, de la v0.9 a la v0.29, están en
+- **Archivos**: los STL de todas las versiones, de la v0.9 a la v0.33, están en
   `hardware/case-via-clara/versions/`.
 
 ### Nube (`supabase/`)

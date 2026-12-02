@@ -1,0 +1,18 @@
+VIA Clara v0.33 (2026-12-01): la perilla del foco con las patitas sueltas
+
+Es la v0.32 con un solo cambio en la perilla del foco (09): ya no tiene el cilindro del centro. Las
+4 patitas salen solas del mango, como en la original: miden 1,5 mm de ancho, 4 mm de largo y 1,4 mm de
+grueso (van de los 7 mm a los 9,8 mm de diámetro).
+
+Ojo: el agujero de la carcasa para el lente mide 8,4 mm, así que con 9,8 por fuera la perilla no
+entra con la carcasa cerrada. pruebas/test_focus_tool_thin es la misma perilla con 8,2 por fuera:
+esa sí pasa, pero las patitas quedan de 0,6 mm de grueso y son frágiles, así que hay que girarla con
+cuidado.
+
+Las demás piezas son iguales a la v0.32 (botón de 4,8 y tapa en panal).
+
+  09_focus_tool_v0_33.stl         la perilla, con las patitas sueltas
+  pruebas/test_focus_tool_thin    la variante que pasa por el agujero de la carcasa
+  perilla_v0_33.png               cómo queda
+
+modelo/: el .scad, la guía y export.sh.

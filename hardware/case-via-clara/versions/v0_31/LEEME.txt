@@ -1,0 +1,17 @@
+VIA Clara v0.31 (2026-12-01): la tapa del auricular casi toda agujeros
+
+La tapa (07) pasa a ser un panal: 37 agujeros hexagonales de 2,1 mm (de lado plano a lado plano), con
+0,7 mm de plástico entre uno y otro, sobre casi todo el disco. Sólo queda un borde macizo de 1,5 mm donde
+se apoyan los dedos. Hay unos 141 mm² abiertos: unas tres veces más que en la v0.30 (48) y diez veces
+más que con la ranura de la v0.29 (13).
+
+Los agujeros de afuera quedan sobre el borde de la copa, pero respiran igual, porque el disco está
+1,5 mm por encima del borde.
+
+Sólo cambia la tapa, que se imprime igual que antes: el disco sobre la cama, los dedos para arriba y sin
+soportes. Las demás piezas son idénticas a la v0.29, que es la que ya está impresa.
+
+  07_transducer_cover_v0_31.stl   la tapa nueva: es lo único que hay que imprimir
+  tapa_v0_31.png                  cómo queda
+
+modelo/: el .scad, la guía y export.sh.
