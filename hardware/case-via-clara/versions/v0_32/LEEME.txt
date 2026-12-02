@@ -1,0 +1,24 @@
+VIA Clara v0.32 (2026-12-01): la perilla del foco y el botón más fino
+
+1. Perilla para el foco de la cámara (09, nueva). Copia la que trae la cámara, con las medidas que
+   pasó el usuario: 4 patitas de 1,5 mm de ancho, repartidas parejo alrededor de un cilindro de 7 mm,
+   y 9,8 mm de lado a lado por fuera. Las patitas miden 4 mm de largo, para que lleguen al lente a
+   través de la nariz. El cilindro del centro es un tubo (hueco de 5 mm), para no apretar el vidrio.
+   El mango es de 16 mm, con estrías para agarrar.
+   Se imprime con el mango sobre la cama y las patitas para arriba, sin soportes.
+
+   Ojo: el agujero de la carcasa para el lente mide 8,4 mm, y la perilla mide 9,8 por fuera de las
+   patitas, así que con la carcasa cerrada no entra. Para eso está pruebas/test_focus_tool_thin:
+   la misma perilla, pero con 8,2 mm por fuera de las patitas, que pasan por el agujero. Las
+   patitas quedan más finas (0,6 mm), así que hay que girarla con cuidado.
+
+2. Botón (04): 4,8 mm de diámetro en lugar de 5,0, porque el anterior entraba muy justo.
+
+Las demás piezas son iguales a la v0.31 (tapa en panal).
+
+  09_focus_tool_v0_32.stl         la perilla del foco
+  04_mode_button_v0_32.stl        el botón, más fino
+  pruebas/test_focus_tool_thin    la perilla con patitas que pasan por el agujero de la carcasa
+  perilla_v0_32.png               cómo queda la perilla
+
+modelo/: el .scad, la guía y export.sh.

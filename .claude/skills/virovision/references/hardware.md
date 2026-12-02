@@ -130,8 +130,8 @@ Pi, del lado de los pogo pins), AI Camera y transductor óseo de 14 mm. Parte de
 llegó por mail y se versionó sin tocar (`hardware/case-via-clara/via_clara_v0_8.scad`).
 
 **Dónde está cada versión (2026-11-12):** todo en `staging`. `hardware/case-via-clara/` trae el modelo
-vigente (`via_clara_v0_29.scad` y su guía), `export.sh`, el README de la v0.29 y `versions/` con los STL
-de **todas** las versiones, de la v0.9 a la v0.29 (la v0.8 se conserva como referencia). Hitos:
+vigente (`via_clara_v0_33.scad` y su guía), `export.sh`, el README de la v0.33 y `versions/` con los STL
+de **todas** las versiones, de la v0.9 a la v0.33 (la v0.8 se conserva como referencia). Hitos:
 **#120** (v0.9), **#124** (v0.20, impresa y armada el 2026-10-30), **#129** (v0.26, cámara girada) y
 **#131** (v0.29, **final**, impresa y armada). Las ramas remotas `feat/case-v0-9-snap-fit`, `feat/case-v0-10-slim`,
 `feat/case-v0-26` y `feat/case-v0-27` quedan como historia (el modelo vigente está en `staging`).
@@ -155,6 +155,10 @@ Max** (bordes más definidos, mejor terminación y soportes que se retiran con m
 | v0.27 | | La copa del auricular pasa a ser una pieza aparte (08), encastrada en el brazo; canal del cable más ancho y sin curvas de 90°. Impresa: todo bien salvo el encastre de la copa, que quedaba flojo |
 | v0.28 | | Achicó el enchufe del brazo a 5,1 por un error de diagnóstico (el problema era que quedaba flojo, no que no entraba) |
 | **v0.29 (#131, final)** | **89,2 × 39,8** (sin el brazo) | Enchufe de 6,0 × 6,0 con 0,15 mm de luz por lado. Impresa y armada, **calzó perfecto**; el equipo confirmó el 2026-11-12 que no queda nada por probar |
+| v0.30 | igual | Sólo cambia la tapa del auricular (07): 19 agujeros de Ø 1,8 en panal en lugar de la ranura, para que el sonido salga mejor |
+| v0.31 | igual | La tapa en panal: 37 agujeros hexagonales de 2,1 con almas de 0,7, sobre casi todo el disco |
+| v0.32 | igual | Botón de 4,8 mm (entraba muy justo) y pieza 09: perilla del foco de la cámara con 4 patitas de 4 mm (copia de la original, que no llega al lente por la nariz) |
+| **v0.33 (vigente)** | igual | Las patitas de la perilla van sueltas, sin cilindro central, como en la original. Impresa y probada el 2026-12-02: la tapa en panal, el botón y la perilla funcionan |
 
 Las medidas de la v0.9 a la v0.11 son del `.scad` de cada una (largo de la nariz a la cola, ancho,
 alto); las de la v0.29 son las del README de la carcasa y no cuentan el brazo del auricular.
@@ -170,7 +174,7 @@ los tornillos bajo la HAT, lo que asoma la microSD, el disipador, la palanca del
 El conjunto armado encajó con la v0.29, pero esos valores siguen siendo supuestos.
 
 **Cómo se verifica**: `./export.sh` regenera los STL (en `stl/`, que git ignora) y las imágenes
-(`img/` y la guía con flechas `img/guide/`, desde `via_clara_v0_29_guide.scad`), comprueba que cada
+(`img/` y la guía con flechas `img/guide/`, desde `via_clara_v0_33_guide.scad`), comprueba que cada
 pieza imprimible sea **un solo sólido** apoyado en la cama, y corre **18 verificaciones de
 interferencia** (lista `checks` de `export.sh`) con OpenSCAD (backend manifold): las mitades entre sí; cada mitad contra placas,
 batería, llave, cámara, pulsador, cabezas de tornillos y separadores; postes contra hexágonos; botón;
@@ -190,7 +194,7 @@ modelo_3d`, tenía sólo la v0.9; la copia del repo es la vigente.
 Lo que encontró se corrigió con verificaciones nuevas (por ejemplo `cam_insert`, cuando el lente de
 Ø 8 no pasaba por la junta).
 
-**Pendiente de la carcasa**: nada de diseño; la v0.29 es la final. Queda, si se desea, medir con calibre
+**Pendiente de la carcasa**: nada de diseño; la v0.33 (la v0.29 con la tapa en panal, el botón de 4,8 y la perilla del foco) está impresa y funciona. Queda, si se desea, medir con calibre
 lo marcado `MEASURE` y probar el equipo puesto en la calle junto con el resto del sistema.
 
 ## Estado (2026-11-12)
