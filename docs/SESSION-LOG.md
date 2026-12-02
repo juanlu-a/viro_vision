@@ -5388,3 +5388,6 @@ tanda, 0 operaciones pendientes después).
 - Publicado en el Doc (dos tandas, `ops=0` al final): conclusiones, correcciones de 9.x, 5.7, 6.6, Tabla 9 y cap. 11.
   Título de la carátula cambiado con `replaceAllText` a «ViroVision: asistencia auditiva para personas con discapacidad
   visual» (mantuvo negrita y 16 pt). Índice actualizado desde Chrome y uniformado con `toc_style.py`.
+- Subtítulo en la carátula (sólo en el Doc), debajo del título, en cursiva 14 pt: «Dispositivo portátil para la
+  identificación de líneas de ómnibus y productos de supermercado mediante visión por computadora y aprendizaje
+  automático». La carátula sigue entrando en una página, con el año.
