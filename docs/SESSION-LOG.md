@@ -5143,3 +5143,206 @@ todo lo que se arregla redactando, sólo en el repo (el Doc lo arma el equipo co
 - `sync_doc.py` no maneja secciones movidas: pegar capítulos enteros.
 - Medir el ciclo completo del modo supermercado (doble clic a audio).
 
+
+## 2026-11-25: la skill `/doc_update_google` y `sync_doc.py` para secciones movidas
+
+El usuario pidió una skill que, cada vez que se invoque, lea lo que entró a `main`, lo pase a la tesis y lo
+publique en el Doc oficial respetando el estilo (tercera persona, sin raya larga, prosa narrativa, sin tono
+de robot), cuidando la coherencia del documento entero y verificando que cada comentario del director quede
+atendido. Quedó en `.claude/skills/doc_update_google/SKILL.md`.
+
+- **Recorrido de la skill.** Rama en un worktree desde `staging` (o desde el PR abierto de la corrida
+  anterior); lectura de PRs, bitácora, mediciones y ADRs desde el último `main` revisado; las ediciones que el
+  equipo hizo directo en el Doc se detectan comparando el Doc con lo último publicado (`published_sha`) y se
+  traen al repo; los comentarios del director (`Sebastian Garcia` en el Doc, 63 abiertos al 2026-11-25) se
+  atienden en el texto y se registran en `docs/tesis/revision-director.md` antes de publicar, porque
+  reemplazar una sección pierde el anclaje de sus comentarios; revisión de estilo y coherencia; PR; publicación
+  con `sync_doc.py` e `img_insert.py`; índice desde Chrome. El estado queda en `docs/tesis/doc-sync.json`
+  (última publicación: `681f1aa`, 2026-11-19).
+- **`sync_doc.py` empareja por alineación global.** La búsqueda hacia adelante del primer título igual, ante
+  la reestructura del PR #149, saltaba de 2.3 a los requisitos del anexo y daba 164 secciones por movidas.
+  Ahora una subsecuencia común de peso máximo deja en su lugar lo que no se movió: lo movido sale como `NEW`
+  más `ORPHAN`, y `--delete-orphans` borra la copia vieja. También se aplican las secciones nuevas y las
+  huérfanas del final del documento, y en las secciones con diagramas del equipo se reescribe sólo el texto
+  entre imagen e imagen. `SKIP` mira el título del Doc y el del Markdown.
+- **Figuras desde el repo.** `--reinsert auto` toma las figuras marcadas con ruta
+  (`<!-- imagen del Doc: figuras/x.png -->`) y las reconoce por el texto del epígrafe, no por el número.
+  `img_insert.py` (antes un script del scratchpad que se perdió) las vuelve a poner desde el raw de GitHub. Las
+  figuras del reentreno de la V100 (21, 23, 24 y 27 a 29) ahora apuntan a `docs/mediciones/`.
+- **Prueba.** Sobre una copia del Doc (ya en la papelera) se aplicó una tanda con los casos nuevos: secciones
+  al final, huérfanas al final, cambio de título y reescritura alrededor de un diagrama. El reporte posterior
+  confirmó que esas operaciones desaparecieron sin tocar las secciones vecinas.
+
+### Pendientes
+
+- Primera corrida de `/doc_update_google`. La puesta al día con el PR #149 suma unas 230 operaciones y cerca
+  de 1 MB de solicitudes: son muchas tandas. Hay que mover a mano, o confirmar, la imagen de la vieja 7.4.5,
+  y revisar las cuatro secciones del anexo que el equipo editó en el Doc (13.2.2, 13.2.3, 13.2.5 y 13.11).
+
+## 2026-11-25 (cont.): primera corrida de `/doc_update_google`
+
+Se publicó en el Doc oficial todo lo que estaba en el repo y no en el Doc: la revisión del director (PR #149) y lo
+mergeado desde el 19 de noviembre. Antes de tocar nada se hizo una copia de respaldo del Doc en el Drive
+(“RESPALDO 2026-11-25 antes de doc_update_google”), que además conserva el historial de versiones.
+
+- **Lo nuevo de `main`.** Sólo faltaba en la tesis la actualización del código del dispositivo desde la tarjeta sin
+  red (PR #136): quedó en 8.7.2 y en el anexo 13.13.3, que todavía decía que había que instalar por acceso remoto.
+- **Ediciones del equipo en el Doc.** Contra lo último publicado (`681f1aa`) el Doc tenía cuatro diferencias en el
+  anexo: los números de pregunta de 13.2 como texto (en el Markdown eran una lista que se reiniciaba en 1) y las
+  imágenes por video de 13.11 corregidas a 32 / 45 / 26, que coinciden con `gt.csv` del repositorio de visión. Se
+  llevaron al repo, y la misma corrección se aplicó a las dos menciones del capítulo 9.
+- **Comentarios del director.** Los 64 comentarios del Doc y los 5 pedidos por mensaje quedaron en
+  `docs/tesis/revision-director.md`: 45 resueltos (ahora 46, con el salto de página antes de la tabla de costos), 17
+  pendientes del equipo y 2 «punto y seguido» anclados en un signo «:» cuya posición la API no da. En la revisión
+  apareció además una referencia equivocada en 5.3 («punto d)» por «punto f)»), corregida.
+- **Publicación.** 24 tandas por la API, de abajo hacia arriba, cada una verificada contra el conteo de imágenes y
+  tablas, y después la reinserción de 18 figuras desde GitHub. Para que entrara se mejoró `sync_doc.py`: diff por
+  párrafo dentro de cada sección (los párrafos iguales no se tocan y conservan sus comentarios), inserción agrupada,
+  continuación de listas (la bibliografía siguió en una sola lista de 110) y huecos junto a tablas sin borrar el
+  párrafo previo, que la API rechaza. El total bajó de 1 MB a unos 530 KB. Se probó antes sobre dos copias del Doc.
+- **Saltos de página.** Una corrida así borró los saltos antes de los capítulos 3, 4, 10 y 11, porque eran el
+  último párrafo de secciones reescritas o movidas. Se repusieron y el script ahora nunca toca esos párrafos.
+- **Resultado.** El Doc coincide con el repo (0 operaciones pendientes, 13.2.3 incluida), con 56 imágenes, las 58
+  tablas con su título, 30 figuras numeradas y el salto de página antes de la tabla de costos.
+
+### Pendientes
+
+- Actualizar el índice desde Chrome (perfil jlabreu24) y uniformarlo con `toc_style.py`: la API no lo refresca.
+- Insertar en el Doc la lista de tablas y la de figuras (`docs/tesis/build/lists.md`), junto al índice.
+- Ubicar en el Doc los dos «punto y seguido» del director y corregirlos.
+- Acortar el título y corregir el año en la carátula (viven sólo en el Doc).
+- Los 17 comentarios pendientes del equipo (ver `revision-director.md`).
+
+## 2026-11-27: comentarios del director que se podían cerrar sin el equipo, e índice
+
+Segunda pasada de `/doc_update_google`. De los 17 comentarios pendientes del equipo se resolvieron los que se podían
+cerrar con datos del repo, del repositorio de visión o de fuentes públicas, y se publicaron en el Doc (6 secciones, una
+tanda, 0 operaciones pendientes después).
+
+- **Censo (sec. 2.1.1).** El 15,9% del Censo 2011 era “alguna discapacidad” de cualquier tipo. Se agregó el dato del
+  Censo 2023 del informe de UNICEF, UNFPA y MIDES (Cabrera, 2025): 92.300 personas de 5 años y más con discapacidad
+  visual, el 3,1%, con el umbral del Grupo de Washington (mucha dificultad o no puede).
+- **Encuesta (sec. 2.1.1).** La gráfica de la pregunta 1, que estaba sólo en el Doc, da la composición: de 25
+  respuestas, 7 personas ciegas, 14 con baja visión, 3 que trabajan con el colectivo y 1 familiar.
+- **Relación de aspecto (sec. 7.3.1 y 11.3).** Medida sobre las 201 cajas de cartel del conjunto v6 de Roboflow:
+  mediana 2,56 y el 28% por debajo del umbral de 2,0. Revisadas a mano, no son sólo carteles de número o laterales:
+  también hay frentes en ángulo, destinos en dos renglones y carteles de cartón. El umbral es más estricto de lo que
+  el conjunto justifica; queda como trabajo futuro, sin tocar el código.
+- **Estado del arte (sec. 4.2).** Los tres trabajos que sugirió el director: Guida et al. (2011), Shafique et al.
+  (2025, Génova, YOLOv8 + ESRGAN + EasyOCR + lista de líneas, 95% sobre 120 imágenes) y Vishnu et al. (2026, Raspberry
+  Pi). El de Génova es casi el mismo pipeline, a pedido y no en vigilancia. Los dos de Springer se leyeron sólo por su
+  resumen.
+- **Tabla 6 (sec. 4.1.1).** Precios en Uruguay: la ESP32 entre 514 y 700 pesos en Mercado Libre; la Jetson sin oferta
+  local (la Orin Nano Super, 249 USD de lista).
+- **Carátula.** El “2026” caía en la página del índice: se sacaron dos renglones vacíos y el índice empieza en página
+  nueva (sólo en el Doc).
+- **Índice.** Actualizado desde Chrome y uniformado con `toc_style.py`.
+
+### Pendientes
+
+- Siguen pendientes del equipo: probar en Android, la probabilidad y el impacto de los riesgos, la partición de la v7
+  (necesita la clave de Roboflow), el consentimiento de Luciano, el peso del dispositivo, confirmar el párrafo del
+  asistente, el autor y la licencia del modelo base de la carcasa, el título y las conclusiones (cap. 10).
+- Ubicar los dos «punto y seguido».
+- Insertar en el Doc la lista de tablas y la de figuras (`build/lists.md`).
+- **Más tarde, el mismo día, con respuestas del equipo:** Android verificado (7.1.4, RF-08 cumplido); Luciano consintió
+  publicar la entrevista con su nombre (5.7); el reparto del trabajo con el asistente quedó confirmado y ampliado con
+  las tres habilidades (contexto, manual de marca, publicación del Doc) y la herramienta tackle-ticket (5.3); la carcasa
+  es diseño propio del equipo, no de terceros, con la colaboración de Fernando y Eduardo (laboratorio) y de Gian (7.2.8).
+  Todo publicado en el Doc. Peso medido: 96,6 g (7.2.8 y 11.1). Siguen pendientes la partición de la v7 (Magalí) y las conclusiones.
+
+## 2026-11-29: listas de tablas y figuras, OrCam, ley de datos y el censo en la introducción
+
+- **Listas en el Doc.** La lista de tablas (58) y la de figuras (30), de `build/lists.md`, quedaron después del índice,
+  cada una en su página. Viven sólo en el Doc, como el índice. `img_insert.py` ahora busca los epígrafes recién desde
+  «1. Introducción»: antes habría tomado las líneas de la lista como epígrafes y metido las figuras ahí.
+- **OrCam (sec. 4.2).** El MyEye 3 Pro cuesta 4.490 USD de lista (4.250 con descuento) en la tienda oficial de Estados
+  Unidos, unas veinte veces los 211,12 USD del prototipo. La misma página da 1,5 a 2 horas de uso activo, igual que la
+  estimación del prototipo.
+- **Ley de datos (RNF-10).** Declarado que no hubo análisis formal; para una versión pública quedan la base legal y,
+  si corresponde, la inscripción ante la URCDP.
+- **Introducción (1.1).** El dato del Censo 2023 reemplazó el último `[PENDIENTE]` de la motivación.
+
+### Pendientes
+
+- Del equipo: la partición de la v7 (Magalí), las conclusiones, confirmar que el cuestionario no pedía datos
+  personales, elegir título, validar probabilidad e impacto de los riesgos y ubicar los dos «punto y seguido».
+- Plan del equipo (29 de noviembre): las conclusiones (cap. 10) se redactan después del encuentro con Luciano del
+  lunes 30 de noviembre y de la prueba en la calle; el título y la probabilidad e impacto de los riesgos los decide
+  el equipo; la partición de la v7 la consigue Magalí. Los dos «punto y seguido» quedaron como no ubicables (su texto
+  se reescribió).
+- Tabla 9 (sec. 6.7): 7 riesgos nuevos que fueron apareciendo (acceso a la placa, medidas de la carcasa, resolución a
+  distancia, volumen del audio, credencial en las versiones distribuidas, partición de la v7 y umbral de relación de
+  aspecto), y las columnas de probabilidad e impacto, que el equipo aprobó el 29 de noviembre. La entrada de la Tabla 9
+  en la lista de tablas del Doc se actualizó con el título nuevo.
+
+## 2026-11-30: partición de la versión 7 y prueba en la calle
+
+- Magalí pasó la partición de la versión 7 de find-bus-sign desde Roboflow: 297 imágenes de entrenamiento, 66 de validación y 32 de prueba (suman las 395). Va en la tesis (sec. 7.3.3, 9.2 y 9.9.2, Tabla 9 con el riesgo mitigado) y se publicó en el Doc. El comentario del director DEciEf queda resuelto: se sigue sin saber qué fotografías cayeron en cada partición, y el texto declara indicativa la comparación de mAP (0,391 contra 0,739). La partición de prueba de 32 imágenes no se usó; medir el detector reentrenado sobre ella requiere el `best.pt` de la V100, que no está en esta Mac.
+- Con el `best.pt` de la V100 (lo pasó Magalí) y la versión 7 descargada de Roboflow se midieron los tres detectores sobre la partición de prueba de la versión 7, que ninguno usó (`docs/mediciones/2026-11-30-detector-prueba-v7/`). Hallazgos: la versión 7 **conserva la partición de la 6** (las 14 de prueba de la v6 están en la prueba de la v7, así que no contaminan la evaluación del pipeline); el 0,391 de la tesis era del detector **de una clase**; sobre las 32 de prueba el cartel pasa de 0,236 a 0,462 de mAP@0,5:0,95 y la exhaustividad de 0,568 a 0,773, pero sobre las 14 originales el ajuste de cajas no cambia (0,391 → 0,390). Tabla 38 rehecha (sec. 9.4.1), más 6.6, 6.7, 7.3.3, 9.2 y 9.9.2; publicado en el Doc (ops=0, 58 tablas, 56 imágenes).
+- La clave de Roboflow pasó por el chat: hay que rotarla.
+- El 29 de noviembre el equipo probó el modo ómnibus en la calle y funcionó: detecta el ómnibus a unos 20 m (estimados a simple vista) y avisa con tiempo, sobre todo cuando el ómnibus para porque hay gente en la parada. El 30 de noviembre se prueba con personas ciegas; después se consulta la telemetría de las dos pruebas y se redactan las conclusiones y el trabajo futuro. La Tabla 9 todavía tiene el riesgo «evaluación sobre video y no sobre la calle» como vigente: se actualiza con esos datos.
+
+## 2026-12-01: carcasa v0.30, la tapa del auricular con agujeros
+
+- El usuario pidió reimprimir la tapa del auricular (07) con varios agujeros, para que el sonido salga mejor. La v0.30
+  cambia la ranura de 1,6 × 8 por 19 agujeros redondos de Ø 1,8 en panal, a 2,8 mm entre centros (1 mm de plástico
+  entre agujeros) y con los centros a no más de 7,2 mm del eje, así que todos caen sobre la boca de la copa (radio
+  8,5). Quedan unos 48 mm² abiertos, contra 13 de la ranura. Se imprime igual: el disco sobre la cama y sin soportes.
+- Las demás piezas dan el mismo volumen que en la v0.29. `export.sh`: 40 ok. STL en
+  `~/Desktop/Modelos 3D/VIA_CLARA_v0_30/` y `versions/v0_30/`.
+
+- Antes de imprimirla, el usuario pidió más agujeros, «que casi no tenga bordes». La **v0.31** hace de la tapa un panal:
+  37 agujeros hexagonales de 2,1 mm entre caras, a 2,8 entre centros (almas de 0,7) y con los centros hasta 9,0 del
+  eje. Queda un borde macizo de 1,5 para los dedos y unos 141 mm² abiertos. Los agujeros que caen sobre el borde de la
+  copa respiran igual, porque el disco está 1,5 mm por encima. `export.sh`: 40 ok; el resto de las piezas es idéntico
+  a la v0.29. STL en `VIA_CLARA_v0_31/` y `versions/v0_31/`.
+
+- **v0.32**, con urgencia: la perilla que trae la cámara para ajustar el foco no llega al lente a través de la nariz.
+  La pieza nueva 09 la copia con las medidas del usuario: 4 patitas de 1,5 de ancho, repartidas alrededor de un cubo
+  de Ø 7 y con 9,8 por fuera, pero de 4 mm de largo. El cubo es un tubo (hueco de 5) para no apretar el vidrio, y el
+  mango es de Ø 16 con estrías. Como el agujero del lente en la carcasa mide 8,4, la perilla de 9,8 no entra con la
+  carcasa cerrada; se agrega `test_focus_tool_thin`, con 8,2 por fuera de las patitas. El botón baja de Ø 5,0 a 4,8
+  porque entraba muy justo y no se puede lijar. `export.sh`: 44 ok. STL en `VIA_CLARA_v0_32/` y `versions/v0_32/`.
+- **v0.33**: el usuario aclaró que en la original las patitas van solas, sin un cilindro que las sujete. Se sacó el
+  cubo: cada patita es un tramo de anillo entre Ø 7 y Ø 9,8 (1,4 de grueso), de 1,5 de ancho y 4 de largo. La
+  variante fina (8,2 por fuera) queda con patitas de 0,6, frágiles. `export.sh`: 44 ok. STL en `VIA_CLARA_v0_33/`.
+
+- 2026-12-02: el usuario imprimió la v0.33 y confirmó que todo funciona (la tapa en panal, el botón de 4,8 y la
+  perilla del foco). La v0.33 queda como la carcasa vigente.
+
+### Pendientes
+
+- Ninguno de la carcasa. Falta pasar estos cambios al Doc oficial de la tesis con `/doc_update_google`.
+
+## 2026-12-02: la prueba con usuarios ciegos (1 de diciembre)
+
+- El 1 de diciembre, desde las 17 horas, el equipo probó el prototipo con dos personas ciegas en la parada de 8 de
+  Octubre y Pan de Azúcar: Gabriela, una persona ciega adulta que se ofreció a colaborar (contactada por el equipo), y
+  Luciano. Después, con Luciano, en un supermercado. El relato del equipo y la telemetría de esa tarde quedaron en
+  `docs/mediciones/2026-12-01-pruebas-con-usuarios.md`.
+- **Lo que dijeron**: el modo ómnibus detecta bien y les resulta útil (Gabriela frena todos los ómnibus y pregunta,
+  sobre todo sola o de noche; saber la línea antes le simplifica la espera); prefirió que el aviso llegue con el ómnibus
+  más cerca. El botón afuera y el esquema de gestos (1 clic ómnibus, 2 supermercado, mantener espera) les resultaron
+  fáciles. Críticas: el brazo del auricular roza la parte de arriba de la oreja derecha; el audio se oía con dificultad
+  (se usó un auricular de reemplazo); el peso. En el supermercado: hubo que aprender a sostener el producto, y con la
+  góndola de fondo a veces anunciaba un producto de la góndola; lo resolvieron sosteniéndolo con el piso de fondo.
+- **La telemetría**: 20 anuncios de línea entre 17:29 y 18:00 (103 ×5, 404 ×3, 110 ×3, 100 ×2, 546 ×2, 102, 105, 115,
+  300 y un destino sin número), mediana de 3 lecturas de OCR por anuncio. Nadie anotó la línea real: la exactitud se
+  puede verificar con las fotos de evidencia. Supermercado: 14 lecturas con gpt-5.6-luna (12 con producto, mediana
+  2.142 ms) y **2 en que la app dijo «null»** (el modelo devolvió el texto `"null"`); en la parada, Qwen/Groq llegó al
+  límite de cuota 5 veces. Batería 65 % → 6 % en 45 minutos (≈75 min con carga completa, por debajo de la estimación de
+  1,5 a 2 h); la placa llegó a 60,1 °C.
+- **Tesis**: sección nueva 9.8 «Pruebas con usuarios» (la 9.8 vieja pasó a 9.9 y la 9.9 a 9.10, con todas las
+  referencias corregidas, también en `revision-director.md`). En 9.4.4 se sumó la prueba del equipo del 29 de
+  noviembre (anuncio a unos 20 m) y en 9.1, 9.9 (Tabla 44: RF-02, RF-05, RNF-09) y 9.10 lo que cambió. Se corrigieron
+  las frases que decían que no hubo pruebas con usuarios (caps. 1, 2, 3, 5, 6 y 7, incluida la ética en 5.7), la Tabla 9
+  (resolución a distancia pasa a «Mitigado») y el cap. 11 (brazo del auricular, peso, autonomía, distancia del aviso
+  ajustable, producto del fondo, encuadre, el «null»). En la tesis la participante va sin nombre.
+
+### Pendientes
+
+- Confirmar si Gabriela acepta aparecer con su nombre en la tesis (hoy va anónima, sec. 5.7 y 9.8).
+- Verificar los 20 anuncios con las fotos de evidencia.
+- Arreglar el «null» hablado en la app (rama aparte).
+- Escribir las conclusiones (cap. 10) y pasar todo al Doc con `/doc_update_google`.

@@ -1,6 +1,6 @@
 # ViroVision: estado del proyecto y traspaso entre sesiones
 
-_Documento vivo del estado vigente. Última actualización: 2026-11-12._
+_Documento vivo del estado vigente. Última actualización: 2026-12-02._
 
 Resume dónde está el proyecto para que cualquiera (una persona nueva o una sesión nueva con la skill
 `virovision`) pueda continuar. Describe el presente; la historia, con el porqué de cada cambio, vive
@@ -38,7 +38,7 @@ app/          aplicación React Native (Expo)
 hardware/     Raspberry Pi Zero 2 W + AI Camera (IMX500) + Waveshare UPS HAT (C)
   raspi/        daemon Python: periférico BLE, cámara, modos, ómnibus, AP, batería (ADR 0003)
   raspi/boot/   scripts de arranque de la microSD
-  case-via-clara/  carcasa en OpenSCAD (v0.29 final, en staging; STL de la v0.9 a la v0.29)
+  case-via-clara/  carcasa en OpenSCAD (v0.33 vigente: la v0.29 final con la tapa del auricular en panal, el botón más fino y la perilla del foco; STL de la v0.9 a la v0.33)
 ml/           sólo un README: el pipeline de ómnibus vive en bus-banner-recognizer
 supabase/     funciones vision (proxy de claves), telemetry y evidence
 docs/         tesis, arquitectura, ADRs, mediciones, guías de QA y operación
@@ -154,7 +154,10 @@ Dependencias clave: `react-native-ble-plx`, `expo-speech`, `expo-audio`, `@supab
   - La AI Camera va con el conector hacia abajo, para que la foto salga derecha con el equipo puesto.
   - Un solo botón: un pulsador SMD de 4×4×1 mm con un cilindro pegado.
 - **Final: v0.29** (#131, 2026-11-12, en `staging`), impresa y armada; el equipo confirmó que no queda
-  nada por probar. Es la v0.26 con la copa del auricular como pieza aparte (08), encastrada en el brazo
+  nada por probar. La **v0.30** y la **v0.31** (2026-12-01) sólo cambian la tapa del auricular (07),
+  para que el sonido salga mejor: la v0.31 es un panal de 37 agujeros hexagonales sobre casi todo el disco. La **v0.32**
+  afina el botón a 4,8 mm y suma la perilla del foco de la cámara (09), con patitas de 4 mm, sueltas desde la v0.33. **La v0.33 se imprimió y todo
+  funciona** (2026-12-02): es la carcasa vigente. Es la v0.26 con la copa del auricular como pieza aparte (08), encastrada en el brazo
   con un enchufe de 6,0 mm (la v0.28 lo había achicado por error y la v0.27 quedaba floja), y un canal del
   cable más ancho y sin curvas de 90°.
 - **Camino hasta ahí**: v0.9 (#120), v0.20 (#124, impresa y armada el 2026-10-30; puesta, la foto salía
@@ -168,7 +171,7 @@ Dependencias clave: `react-native-ble-plx`, `expo-speech`, `expo-audio`, `@supab
 - Con piezas de prueba se ajustaron la cámara, los zócalos hexagonales (5,0 entre caras, 5,5 de
   profundidad), la copa del auricular y los pernos del switch (Ø 2,3 a 14,8).
 - **Verificación**: `export.sh` corre 18 verificaciones de interferencia contra maquetas.
-- **Archivos**: los STL de todas las versiones, de la v0.9 a la v0.29, están en
+- **Archivos**: los STL de todas las versiones, de la v0.9 a la v0.33, están en
   `hardware/case-via-clara/versions/`.
 
 ### Nube (`supabase/`)
@@ -196,7 +199,8 @@ es «Evaluación», nuevo (datos, métricas con unidad y denominador, resultados
 validez); conclusiones pasa al 10, trabajo futuro al 11, bibliografía al 12 y anexo al 13. Las 58 tablas
 llevan número, título y cita, y `build.py` lo exige. Falta el capítulo 10 (conclusiones, un marcador de
 lugar) y los `PENDIENTE` declarados: datos que sólo tiene el equipo (censo, peso, licencias,
-consentimiento), prueba en la calle y pruebas con usuarios. La bibliografía es una sola lista numerada
+consentimiento). La prueba en la calle (29 de noviembre) y la prueba exploratoria con dos usuarios ciegos
+(1 de diciembre, sec. 9.8 nueva; la vieja 9.8 pasó a 9.9 y la 9.9 a 9.10) ya están en la tesis. La bibliografía es una sola lista numerada
 (1 a 110).
 
 ## Pendientes de cuentas y configuración (sólo los puede hacer el equipo)
@@ -212,12 +216,13 @@ consentimiento), prueba en la calle y pruebas con usuarios. La bibliografía es 
 
 En orden de prioridad, ver [`ROADMAP.md`](ROADMAP.md):
 
-1. Probar el modo ómnibus en la calle, con y sin zoom.
-2. Documentar las métricas del detector reentrenado.
-3. Medir la corriente del audio y el consumo general de la placa (el audio quedó cerrado sin
-   amplificador, ADR 0012).
-4. Hacer las pruebas con usuarios y la corrida de evaluación del supermercado.
-5. Antes de la entrega, sacar la evidencia del ómnibus.
+1. Escribir las conclusiones (cap. 10) con la prueba en la calle y la de usuarios.
+2. Verificar con las fotografías de evidencia los 20 anuncios de línea de la prueba con usuarios
+   (`docs/mediciones/2026-12-01-pruebas-con-usuarios.md`).
+3. Que la app no pronuncie «null» cuando el modelo devuelve ese texto (visto en la prueba).
+4. Medir el consumo de la placa con un medidor en serie (la batería duró unos 75 minutos en la prueba).
+5. La corrida de evaluación del supermercado.
+6. Antes de la entrega, sacar la evidencia del ómnibus.
 
 ## Cómo continuar en una sesión nueva
 

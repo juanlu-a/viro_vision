@@ -1,12 +1,12 @@
 # 9. Evaluación
 
-Este capítulo evalúa el sistema terminado. El capítulo 7 describió cada componente con las mediciones que justificaron sus decisiones de diseño; aquí se reúnen los resultados que indican qué tan bien funciona el conjunto, con los conjuntos de datos sobre los que se obtuvieron, la forma en que se calcula cada métrica y los límites de lo que esas cifras permiten afirmar. Se presentan primero el enfoque, los conjuntos de datos y las métricas, luego los resultados por caso de uso y del enlace con el dispositivo, la verificación del software, el grado de cumplimiento de los requisitos de la sec. 2.3 y, por último, las amenazas a la validez.
+Este capítulo evalúa el sistema terminado. El capítulo 7 describió cada componente con las mediciones que justificaron sus decisiones de diseño; aquí se reúnen los resultados que indican qué tan bien funciona el conjunto, con los conjuntos de datos sobre los que se obtuvieron, la forma en que se calcula cada métrica y los límites de lo que esas cifras permiten afirmar. Se presentan primero el enfoque, los conjuntos de datos y las métricas, luego los resultados por caso de uso y del enlace con el dispositivo, la verificación del software, las pruebas con usuarios ciegos, el grado de cumplimiento de los requisitos de la sec. 2.3 y, por último, las amenazas a la validez.
 
 ## 9.1 Enfoque de la evaluación
 
-El objetivo específico 7 (sec. 2.4.2) pide evaluar el prototipo en tres dimensiones: la precisión del reconocimiento, el tiempo de respuesta y la utilidad para el usuario. La precisión se mide sobre conjuntos de datos anotados, y el tiempo, con mediciones sobre el dispositivo y con la telemetría del sistema en uso. La utilidad para el usuario no se evaluó, porque las pruebas con personas ciegas no se realizaron (sec. 9.9). El equipo agregó un criterio que el objetivo no nombra, la confiabilidad del software, que se evalúa con las pruebas automatizadas y las revisiones de código (sec. 9.7).
+El objetivo específico 7 (sec. 2.4.2) pide evaluar el prototipo en tres dimensiones: la precisión del reconocimiento, el tiempo de respuesta y la utilidad para el usuario. La precisión se mide sobre conjuntos de datos anotados, y el tiempo, con mediciones sobre el dispositivo y con la telemetría del sistema en uso. La utilidad para el usuario se evaluó de forma exploratoria, en una prueba con dos personas ciegas en una parada de ómnibus y en un supermercado (sec. 9.8). El equipo agregó un criterio que el objetivo no nombra, la confiabilidad del software, que se evalúa con las pruebas automatizadas y las revisiones de código (sec. 9.7).
 
-Las mediciones se hicieron en tres entornos distintos, y conviene distinguirlos porque sus resultados no son intercambiables. La precisión de los pipelines se midió en la computadora de desarrollo, sobre imágenes fijas; los tiempos de respuesta, sobre el dispositivo real, en su mayoría frente a videos reproducidos en una pantalla; y el comportamiento en uso, con la telemetría que la aplicación registra mientras el equipo usa el sistema. Sólo una prueba se hizo en la calle (sec. 9.4.4).
+Las mediciones se hicieron en tres entornos distintos, y conviene distinguirlos porque sus resultados no son intercambiables. La precisión de los pipelines se midió en la computadora de desarrollo, sobre imágenes fijas; los tiempos de respuesta, sobre el dispositivo real, en su mayoría frente a videos reproducidos en una pantalla; y el comportamiento en uso, con la telemetría que la aplicación registra mientras el equipo usa el sistema. A esos tres entornos se sumaron, al final del proyecto, tres pruebas en la calle: una preliminar del equipo, otra del equipo con el sistema terminado y la prueba con usuarios ciegos (sec. 9.4.4 y 9.8).
 
 Como criterio general, el proyecto prioriza la precisión de lo que se anuncia frente a la exhaustividad (sec. 3.2 y RNF-03): para quien no ve, un anuncio equivocado puede llevarlo a subir al ómnibus incorrecto, mientras que un anuncio que no se hace sólo lo deja como estaba antes de usar el sistema. Por eso, además de la tasa de acierto, se informa la precisión de los anuncios cuando el dato existe.
 
@@ -15,9 +15,9 @@ Como criterio general, el proyecto prioriza la precisión de lo que se anuncia f
 
 La evaluación usa cuatro conjuntos de datos, cada uno con un alcance distinto.
 
-El primero es la partición de validación del conjunto de entrenamiento del detector, sobre la que se calculan las métricas de detección. Pertenece a la versión 7 del conjunto find-bus-sign, de 395 fotografías, cuya partición no quedó registrada en el repositorio, y es además la partición con la que se eligió la mejor época del entrenamiento (sec. 7.3.3 y 7.3.4). La versión anterior del detector se evaluó sobre la partición de prueba de la versión 6, de 14 imágenes con 24 carteles.
+El primero son las particiones del conjunto de entrenamiento del detector, sobre las que se calculan las métricas de detección. La versión 7 del conjunto find-bus-sign, de 395 fotografías, se divide en 297 de entrenamiento, 66 de validación y 32 de prueba. La de validación es además la que se usó para elegir la mejor época del entrenamiento (sec. 7.3.3 y 7.3.4), por lo que la comparación entre detectores se hace sobre la de prueba. La versión 7 conservó la partición de la versión 6, y la partición de prueba de esa versión, de 14 imágenes con 24 carteles, es aquella en la que se había evaluado la primera versión del detector.
 
-El segundo es el conjunto propio que se construyó para evaluar el pipeline completo de ómnibus, anotado con lo que el sistema debe decir, cuya composición se resume en la Tabla 36 y en el anexo 13.11. Es independiente de las imágenes de entrenamiento, salvo por las 14 imágenes tomadas de Roboflow: pertenecen a la partición de prueba de la versión 6 y no se usaron para entrenar los detectores de esa versión, pero como la partición de la versión 7 no quedó registrada, no puede asegurarse lo mismo para el detector reentrenado.
+El segundo es el conjunto propio que se construyó para evaluar el pipeline completo de ómnibus, anotado con lo que el sistema debe decir, cuya composición se resume en la Tabla 36 y en el anexo 13.11. Es independiente de las imágenes de entrenamiento, salvo por las 14 imágenes tomadas de Roboflow: pertenecen a la partición de prueba de la versión 6, que la versión 7 conservó como prueba, de modo que no se usaron para entrenar ninguno de los detectores.
 
 Tabla 36: Composición del conjunto de evaluación del pipeline de ómnibus.
 
@@ -28,7 +28,7 @@ Tabla 36: Composición del conjunto de evaluación del pipeline de ómnibus.
 | Con cartel legible | 68 |
 | Con número esperado | 48 |
 | Con destino esperado | 56 |
-| Procedencia | tres videos (45 / 32 / 26 imágenes) y el conjunto de prueba de Roboflow (14) |
+| Procedencia | tres videos (32 / 45 / 26 imágenes) y el conjunto de prueba de Roboflow (14) |
 
 Cada fila registra la imagen, el número y el destino esperados, la presencia de ómnibus y de cartel, y una nota con el texto literal del cartel cuando difiere de la denominación oficial.
 
@@ -67,31 +67,37 @@ Esta sección presenta los resultados del modo ómnibus en tres niveles: el dete
 
 ### 9.4.1 El detector y el costo de la cuantización
 
-La primera versión del detector, entrenada en CPU, se evaluó en precisión flotante de 32 bits sobre la partición de prueba de su conjunto (14 imágenes, 24 carteles). Su precisión era aceptable, 0,838, pero la exhaustividad de 0,667 indicaba que no encontraba uno de cada tres carteles, y el mAP@0,5:0,95 de 0,391 mostraba que, aun cuando los encontraba, las cajas se ajustaban mal a ellos. En el modo vigilancia, un cartel que no se detecta es un ómnibus que no se anuncia, y una caja mal ajustada es un recorte que puede dejar afuera el primer dígito del número (sec. 7.3.6). Esos dos problemas, junto con la evidencia de que 40 épocas no alcanzaban para que el entrenamiento terminara de mejorar, fueron los que justificaron el reentrenamiento en la V100 (sec. 7.3.4).
+La primera versión del detector, de una sola clase (el cartel) y entrenada en CPU, se evaluó en precisión flotante de 32 bits sobre la partición de prueba de su conjunto (14 imágenes, 24 carteles). Su precisión era aceptable, 0,838, pero la exhaustividad de 0,667 indicaba que no encontraba uno de cada tres carteles, y el mAP@0,5:0,95 de 0,391 mostraba que, aun cuando los encontraba, las cajas se ajustaban mal a ellos. En el modo vigilancia, un cartel que no se detecta es un ómnibus que no se anuncia, y una caja mal ajustada es un recorte que puede dejar afuera el primer dígito del número (sec. 7.3.6). Esos dos problemas, junto con la evidencia de que 40 épocas no alcanzaban para que el entrenamiento terminara de mejorar, fueron los que justificaron el reentrenamiento en la V100 (sec. 7.3.4).
 
-La Tabla 38 compara las dos versiones.
+La Tabla 38 compara, sobre la clase cartel, los tres detectores que tuvo el proyecto: el de una clase y el de dos clases entrenados en CPU, y el de dos clases reentrenado en la V100. Como la versión 7 del conjunto conservó la partición de la versión 6 (sec. 7.3.3), sus 32 imágenes de prueba, las 14 de la versión 6 más 18 nuevas, no se usaron para entrenar ninguno de los tres ni para elegir su época. Es el conjunto sobre el que la comparación es justa.
 
-Tabla 38: Métricas del detector antes y después del reentrenamiento en la V100.
+Tabla 38: Métricas de los tres detectores sobre la clase cartel, en las particiones de prueba de las versiones 6 y 7 y en la de validación de la versión 7.
 
-| **Versión** | **Datos y entrenamiento** | **Evaluación** | **Precisión** | **Exhaustividad** | **mAP@0,5** | **mAP@0,5:0,95** |
+| **Detector** | **Entrenamiento** | **Evaluación** | **Precisión** | **Exhaustividad** | **mAP@0,5** | **mAP@0,5:0,95** |
 |---|---|---|---|---|---|---|
-| CPU, septiembre de 2026 | 140 imágenes, 40 épocas | Prueba (14 imágenes) | 0,838 | 0,667 | 0,781 | 0,391 |
-| V100, 15 de octubre de 2026 | 395 imágenes, 120 épocas | Validación, época 105 | 0,940 | 0,926 | 0,967 | 0,739 |
-| V100, 15 de octubre de 2026 | 395 imágenes, 120 épocas | Validación, época 120 | 0,938 | 0,936 | 0,952 | 0,730 |
+| Una clase, CPU | 140 imágenes, 40 épocas | Prueba v6 (14 imágenes) | 0,838 | 0,667 | 0,781 | 0,391 |
+| Dos clases, CPU | 140 imágenes, 40 épocas | Prueba v6 (14 imágenes) | 0,857 | 0,542 | 0,662 | 0,386 |
+| Dos clases, V100 | 395 imágenes, 120 épocas | Prueba v6 (14 imágenes) | 0,903 | 0,760 | 0,786 | 0,390 |
+| Una clase, CPU | 140 imágenes, 40 épocas | Prueba v7 (32 imágenes) | 0,665 | 0,568 | 0,577 | 0,236 |
+| Dos clases, CPU | 140 imágenes, 40 épocas | Prueba v7 (32 imágenes) | 0,610 | 0,427 | 0,446 | 0,201 |
+| Dos clases, V100 | 395 imágenes, 120 épocas | Prueba v7 (32 imágenes) | 0,935 | 0,773 | 0,793 | 0,462 |
+| Dos clases, V100 | 395 imágenes, 120 épocas | Validación v7 (66 imágenes), época 105 | 0,908 | 0,887 | 0,955 | 0,594 |
 
-Fuente: registros de entrenamiento de Ultralytics de cada corrida (docs/mediciones/2026-10-15-reentreno-v100/results.csv para la V100).
+Fuente: elaboración propia; mediciones del 30 de noviembre de 2026 con los pesos de cada corrida sobre las particiones descargadas de Roboflow (docs/mediciones/2026-11-30-detector-prueba-v7/).
 
-La mejora alcanza a todas las métricas. La exhaustividad pasa de 0,667 a 0,926 y el mAP@0,5:0,95 casi se duplica, de 0,391 a 0,739, lo que sugiere cajas mejor ajustadas al cartel. La comparación es, sin embargo, indicativa y no exacta, porque las dos versiones no se evaluaron sobre las mismas imágenes: la primera sobre la partición de prueba de su conjunto, y la segunda sobre la partición de validación del conjunto ampliado, que es además la que se usó para elegir la mejor época. Esa elección no explica la diferencia: en la última época, que no se eligió por su resultado, las métricas son prácticamente las mismas.
+Sobre las 32 imágenes de prueba, el detector reentrenado encuentra el 77% de los carteles, frente al 57% del detector de una clase y al 43% del de dos clases entrenado en CPU, y su mAP@0,5:0,95 en el cartel duplica el del detector de una clase (0,462 frente a 0,236). Contando las dos clases, el mAP@0,5:0,95 del detector de dos clases pasa de 0,407 a 0,644. Sobre las 14 imágenes de la versión 6, en cambio, la ganancia está en la exhaustividad, de 0,667 a 0,760, y no en el ajuste de las cajas, que queda igual (0,391 y 0,390). El reentrenamiento mejoró, por lo tanto, sobre todo la capacidad de encontrar carteles en fotografías distintas de las del primer conjunto, y no la precisión con que la caja se ajusta a los carteles que ya se encontraban.
+
+Las cifras de validación son más altas que las de prueba: un mAP@0,5:0,95 de 0,594 en el cartel y de 0,739 contando las dos clases, que es la cifra que registró el entrenamiento. Esa partición se usó para elegir la época, y con 66 y 32 imágenes las diferencias entre particiones pesan mucho, por lo que la cifra de referencia del detector es la de prueba. Las mediciones de la Tabla 38 se repitieron en CPU con los pesos de cada corrida; la de validación reproduce la del entrenamiento (0,736 frente a 0,739).
 
 Por clase, el ómnibus se detecta algo mejor que el cartel (Figura 23), con un mAP@0,5 de 0,979 frente a 0,955, lo que es esperable porque el cartel es un objeto más pequeño y su aspecto cambia con el brillo de los LED. La matriz de confusión (Figura 24) confirma que el detector casi no confunde una clase con la otra: detecta con la clase correcta el 99% de los ómnibus y el 91% de los carteles de validación. Sus errores son, sobre todo, detecciones donde no hay nada: de los falsos positivos, el 62% son carteles y el 38% ómnibus. Un cartel falso no llega por sí solo a un anuncio, porque su lectura tiene que coincidir con el catálogo de líneas (sec. 7.3.8).
 
-<!-- imagen del Doc -->
+<!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxPR_curve.png -->
 
 Figura 23: Curva precisión-exhaustividad del detector reentrenado, por clase y para ambas clases, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
-<!-- imagen del Doc -->
+<!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/confusion_matrix_normalized.png -->
 
 Figura 24: Matriz de confusión normalizada del detector reentrenado sobre la partición de validación. Cada columna corresponde a la clase real y cada fila a la clase predicha.
 
@@ -120,7 +126,7 @@ Con 48 imágenes, cada imagen vale 2,1 puntos de lectura completa, por lo que la
 
 La precisión del número, que no se guardó para la medición del 12 de octubre, sí está disponible para la del 16 de septiembre con el mismo detector y sin las reglas del catálogo: 0,935, con una exhaustividad de 0,896 y un F1 de 0,915 (resultados guardados del repositorio de visión, results/single_v006). Es decir, de cada cien números anunciados, unos seis eran incorrectos antes de que el catálogo filtrara las lecturas que no corresponden a una línea existente. El catálogo debería reducir esa proporción, pero la reducción no se midió. En la misma medición, el detector encontró el cartel en el 97,1% de las imágenes que lo tenían, con una precisión de 0,776 por imagen (anexo 13.10).
 
-La configuración que corre en el dispositivo no coincide con ninguna de las dos filas: usa el detector reentrenado en la V100 y cuantizado a 8 bits, que no se evaluó con el pipeline completo, con imágenes de la cámara y no de videos (sec. 9.9).
+La configuración que corre en el dispositivo no coincide con ninguna de las dos filas: usa el detector reentrenado en la V100 y cuantizado a 8 bits, que no se evaluó con el pipeline completo, con imágenes de la cámara y no de videos (sec. 9.10).
 
 
 ### 9.4.3 Latencia en el dispositivo
@@ -144,7 +150,7 @@ En ambos casos el tiempo está dominado por el OCR, de entre 583 y 1.006 ms por 
 
 ### 9.4.4 Zoom digital y prueba de campo
 
-La única prueba del modo ómnibus en la calle se hizo el 19 de octubre de 2026, antes de incorporar el zoom. El sistema detectó el ómnibus desde lejos, pero leyó el cartel sólo con el vehículo prácticamente encima, demasiado tarde para que el usuario pueda hacerle una seña a uno que no se detiene. La prueba no se repitió con mediciones de distancia ni con varias líneas, y es el resultado más importante de este capítulo para juzgar el modo ómnibus: todas las demás cifras se obtuvieron sobre imágenes fijas o videos en una pantalla, en los que el cartel ocupa más píxeles que a la distancia real.
+La primera prueba del modo ómnibus en la calle se hizo el 19 de octubre de 2026, antes de incorporar el zoom. El sistema detectó el ómnibus desde lejos, pero leyó el cartel sólo con el vehículo prácticamente encima, demasiado tarde para que el usuario pueda hacerle una seña a uno que no se detiene. Ese resultado es el más importante de este capítulo para juzgar el modo ómnibus, porque todas las demás cifras se obtuvieron sobre imágenes fijas o videos en una pantalla, en los que el cartel ocupa más píxeles que a la distancia real, y motivó el zoom digital que se describe a continuación.
 
 El zoom digital (sec. 7.3.10) se midió en la placa el 22 de octubre de 2026, con la Zero 2 W y contra un video de la línea 115 en pantalla (docs/mediciones/2026-10-22-zoom-omnibus.md). La Tabla 41 resume el resultado.
 
@@ -159,7 +165,7 @@ Tabla 41: Medición del zoom digital en la placa (22 de octubre de 2026).
 | Cartel más cercano | anunciado a 1,0 s, con una lectura |
 | Modo de sensor completo (hasta 4×) | 10 cuadros por segundo, 65 MB libres de 415 y la cámara se bloqueó |
 
-Con el zoom, el sistema anunció un cartel de unos 10 píxeles de alto, menos de la mitad de la altura mínima que necesita sin zoom, aunque tardó 7,6 segundos y tres lecturas ilegibles en lograrlo. El modo de sensor completo, que permitiría llegar a 4×, se descartó porque redujo la tasa de cuadros y bloqueó la cámara. La prueba en la calle con y sin zoom, midiendo a qué distancia se anuncia la línea, está pendiente, y de ella depende saber si el modo ómnibus es útil en una parada real (sec. 9.9).
+Con el zoom, el sistema anunció un cartel de unos 10 píxeles de alto, menos de la mitad de la altura mínima que necesita sin zoom, aunque tardó 7,6 segundos y tres lecturas ilegibles en lograrlo. El modo de sensor completo, que permitiría llegar a 4×, se descartó porque redujo la tasa de cuadros y bloqueó la cámara. El 29 de noviembre de 2026 el equipo repitió la prueba en la calle con el sistema terminado, zoom incluido. El sistema detectó el ómnibus a unos 20 metros, una distancia estimada a simple vista, y anunció la línea con tiempo para hacerle una seña, en especial cuando el ómnibus se detenía porque había gente en la parada. Dos días después, el 1 de diciembre, el modo ómnibus se probó con dos personas ciegas en una parada con varias líneas, en la que anunció 20 líneas entre las 17:29 y las 18:00 (sec. 9.8.2). Ninguna de las dos pruebas midió la distancia del anuncio ni registró en el momento qué línea era cada ómnibus, de modo que la exactitud de los anuncios en la calle y la comparación con y sin zoom siguen sin cuantificarse (sec. 9.10).
 
 
 ## 9.5 Resultados del modo supermercado
@@ -189,7 +195,7 @@ Las cifras corresponden al uso del sistema por el equipo durante el desarrollo, 
 
 El enlace entre el dispositivo y el teléfono se evaluó en dos momentos. El primero fue la comparación de protocolos de aplicación sobre la red WiFi, realizada al comienzo del proyecto, cuyo resultado se muestra en la Figura 25. MQTT obtuvo el menor tiempo promedio, del orden de 1,2 segundos, seguido por WebSocket y HTTP, entre 1,5 y 2 segundos, y por BLE, algo por encima de 2 segundos; CoAP superó los 10 segundos, el máximo de la escala, en varias de las mediciones. Las demás gráficas de la medición se presentan en el anexo 13.3.
 
-<!-- imagen del Doc: figuras/rtt-promedio-por-protocolo.png -->
+<!-- imagen del Doc: figuras/rtt-promedio-por-protocolo.png ancho=450 -->
 
 Figura 25: Tiempo de ida y vuelta promedio por protocolo de comunicación.
 
@@ -250,22 +256,50 @@ En el servidor, las funciones de telemetría y de evidencia leían el cuerpo com
 
 Las pruebas automatizadas pasaron de 345 a 397 en la aplicación y de 197 a 220 en el servicio del dispositivo entre el 9 y el 23 de noviembre de 2026 (sec. 9.7.1). Además, las pruebas del dispositivo que dependían de esperas de tiempo fijo, y que por eso podían fallar en un servidor de integración continua cargado, se reescribieron para sincronizarse con eventos, y las que sólo comprobaban que no se produjera una excepción pasaron a verificar el comportamiento esperado.
 
-## 9.8 Cumplimiento de los requisitos
+## 9.8 Pruebas con usuarios
 
-La Tabla 44 presenta el estado de cada requisito de la sec. 2.3 al cierre de este informe y la evidencia que lo respalda. Un requisito figura como cumplido cuando está implementado y verificado por el equipo; “en laboratorio” indica que la verificación se hizo con videos o imágenes y no en el entorno real de uso. Las pruebas con usuarios ciegos, que no se realizaron, pueden modificar varios de ellos, en particular los que dependen de la percepción del usuario.
+El 1 de diciembre de 2026 el prototipo completo se probó por primera vez con personas ciegas. Participaron dos personas: una persona ciega adulta, que se ofreció a colaborar y fue contactada por el equipo, y Luciano, el usuario entrevistado al comienzo del proyecto (anexo 13.4). La prueba se realizó a partir de las 17 horas en la parada de 8 de Octubre y Pan de Azúcar, en Montevideo, una parada concurrida por la que pasan varias líneas, y continuó con Luciano en un supermercado. Se usaron el dispositivo con la carcasa definitiva y un iPhone, con la salida de audio por el teléfono. Fue una prueba exploratoria, sin un protocolo de tareas ni mediciones por participante: las observaciones provienen de lo que expresaron los participantes y de lo que el equipo registró después, y las cifras, de la telemetría del sistema (docs/mediciones/2026-12-01-pruebas-con-usuarios.md).
+
+### 9.8.1 El dispositivo y la interacción
+
+Antes de usarlo, el equipo explicó a cada participante los gestos del botón, dónde se apoya la patilla del lente y cómo queda el auricular, y les preguntó por la comodidad. Los dos identificaron el botón sin dificultad, por estar en la cara exterior de la carcasa, y el esquema de gestos les resultó fácil de aprender: un clic para el modo ómnibus, dos para el modo supermercado y una pulsación larga para volver a la espera. Lo primero que preguntaron fue cómo volver atrás, y la respuesta, mantener el botón apretado, les pareció sencilla. Es la primera evidencia con usuarios ciegos de que los gestos calibrados por el equipo (sec. 7.2.7) son utilizables, aunque sus tiempos no se midieron.
+
+Las críticas al hardware fueron coincidentes. La principal fue el brazo del auricular, que no apoya de forma ergonómica: roza la parte superior de la oreja derecha y, con el tiempo, molesta. La segunda fue el audio, que se oía con dificultad; en esta prueba se usó un auricular de reemplazo que el equipo ya sabía que se oía peor, por lo que la prueba no permite separar el efecto del auricular del de la salida de audio (sec. 7.2.2). La tercera fue el peso, de 96,6 g sobre una sola patilla (sec. 7.2.8), que los participantes notaron y entendieron como propio de un prototipo armado con piezas de propósito general.
+
+La telemetría registró además el estado de la batería, que pasó de 65% a las 17:25 a 6% a las 18:10, con el modo ómnibus activo la mayor parte del tiempo. Son unos 59 puntos en 45 minutos, lo que equivale a unos 75 minutos de uso continuo con la carga completa, por debajo de la estimación de 1,5 a 2 horas de la sec. 7.2.4. La temperatura que informa la placa llegó a 60,1 °C. Ambas cifras son lecturas del propio dispositivo y no de un instrumento externo, pero son la primera medición de la autonomía en uso real.
+
+### 9.8.2 El modo ómnibus en la parada
+
+Los dos participantes consideraron que el sistema detectaba bien los ómnibus. Entre las 17:29 y las 18:00 el dispositivo anunció 20 líneas: 19 con su número (103 cinco veces, 404 y 110 tres veces cada una, 100 y 546 dos veces cada una, y 102, 105, 115 y 300 una vez) y una sólo con el destino, porque el número no se leyó. Cada anuncio necesitó una mediana de tres lecturas del cartel, con un mínimo de una y un máximo de seis. Nadie anotó en el momento qué línea era cada ómnibus, por lo que la exactitud de esos anuncios no está medida; las fotografías de evidencia de cada lectura (sec. 7.3.9) quedaron guardadas y permiten verificarla después.
+
+La primera participante dudó al principio entre que el aviso llegara con el ómnibus lejos o cerca, y terminó prefiriendo que llegara más cerca. Su descripción de cómo resuelve hoy la espera explica el valor del sistema: cuando está sola o es de noche, hace señas a todos los ómnibus que llegan, pregunta la línea y, si no es la suya, el ómnibus sigue. Saber de antemano qué línea se acerca le simplifica esa espera. Cuando hay más gente en la parada suele preguntar a quienes esperan, y señaló que el dispositivo también le serviría en ese caso. Luciano coincidió con las críticas al hardware y quedó conforme con el reconocimiento. Es la primera evidencia directa de la utilidad del modo ómnibus para una persona ciega, y confirma la necesidad que había surgido del cuestionario y de la entrevista (sec. 2.1).
+
+### 9.8.3 El modo supermercado
+
+Con Luciano se probó después el modo supermercado frente a las góndolas, y aparecieron dos problemas que las pruebas del equipo no habían mostrado. El primero es el encuadre: los integrantes del equipo, que ven, orientan el producto hacia la cámara sin pensarlo, mientras que Luciano necesitó un período de adaptación para aprender a sostenerlo frente a ella. El segundo es el fondo: con el producto en la mano y la góndola detrás, el sistema anunció varias veces un producto de la góndola y no el que Luciano sostenía. La solución improvisada fue sostenerlo con el piso de fondo, donde no hay otros productos. El problema corresponde al objetivo opcional de selección por señalamiento (sec. 2.4.3), que no se implementó.
+
+En el supermercado se hicieron 17 lecturas, 3 con el modelo de Groq y 14 con el modelo por defecto. De estas últimas, 12 nombraron un producto, por ejemplo “arroz Gallo, blanco” o “aceite Cañuelas, girasol”, con una mediana de 2.142 ms en la consulta al modelo, en línea con la de la Tabla 42. En las otras dos el modelo devolvió el texto “null” en lugar de un valor nulo, y la aplicación lo pronunció como si fuera el nombre del producto; es un defecto de la aplicación, que debe tratar ese texto como un campo vacío. Antes, en la parada, el modelo de Groq había alcanzado su límite de cuota en cinco lecturas consecutivas, como anticipaba la medición de la sec. 7.4.2. No se registró qué producto se sostenía en cada lectura, por lo que tampoco aquí puede calcularse una tasa de acierto.
+
+### 9.8.4 Alcance de las pruebas
+
+La prueba es exploratoria y su alcance es limitado. Participaron dos personas, una de ellas vinculada al proyecto desde el relevamiento inicial, en una sola parada y una sola tarde, sin tareas definidas de antemano ni registro de la línea o el producto reales. Sus resultados no estiman la precisión del sistema ni son representativos del colectivo, pero aportan lo que ninguna otra evaluación del proyecto podía aportar: la valoración de personas ciegas sobre la utilidad del modo ómnibus, la confirmación de que el esquema de gestos se aprende con facilidad y tres problemas concretos, la ergonomía del brazo del auricular, el producto del fondo en la góndola y el aprendizaje del encuadre, que se retoman en el capítulo 11.
+
+## 9.9 Cumplimiento de los requisitos
+
+La Tabla 44 presenta el estado de cada requisito de la sec. 2.3 al cierre de este informe y la evidencia que lo respalda. Un requisito figura como cumplido cuando está implementado y verificado por el equipo; “en laboratorio” indica que la verificación se hizo con videos o imágenes y no en el entorno real de uso. La prueba exploratoria con dos usuarios ciegos (sec. 9.8) aporta evidencia sobre algunos de ellos, en particular los gestos del botón; una evaluación sistemática con usuarios puede modificar varios más, sobre todo los que dependen de la percepción del usuario.
 
 Tabla 44: Estado de los requisitos al cierre del informe.
 
 | **Código** | **Estado** | **Evidencia** |
 |---|---|---|
 | RF-01 | Cumplido en laboratorio | Modo vigilancia probado en la placa contra videos (sec. 7.3.9 y 9.4.3) |
-| RF-02 | Cumplido en laboratorio | Lectura completa de 87,5% sobre el conjunto de evaluación; en la única prueba en la calle, el cartel se leyó tarde (sec. 9.4.2 y 9.4.4) |
+| RF-02 | Cumplido en laboratorio; probado en la calle sin medir la exactitud | Lectura completa de 87,5% sobre el conjunto de evaluación; en la calle, el cartel se leyó tarde antes del zoom y con tiempo después, con 20 anuncios en la prueba con usuarios (sec. 9.4.2, 9.4.4 y 9.8.2) |
 | RF-03 | Cumplido | Selección por área de la caja delimitadora (sec. 7.3.1); no se midió con varios ómnibus reales |
 | RF-04 | Implementado; reconocimiento sin verificar sobre un conjunto representativo | Quince de quince lecturas correctas sobre una sola imagen (sec. 9.5) |
-| RF-05 | Cumplido | Treinta gestos sin errores (sec. 9.6); calibrado con personas videntes |
+| RF-05 | Cumplido | Treinta gestos sin errores (sec. 9.6); calibrado con personas videntes; dos usuarios ciegos aprendieron el esquema sin dificultad (sec. 9.8.1) |
 | RF-06 | Cumplido | sec. 7.1.2 |
 | RF-07 | Cumplido | sec. 7.2.4 y 7.5.5 |
-| RF-08 | Cumplido con iPhone | sec. 7.5.5 y 7.5.10; no verificado con Android |
+| RF-08 | Cumplido | sec. 7.5.5 y 7.5.10; verificado con iPhone y con Android |
 | RF-09 | Cumplido | sec. 7.5.4 y 7.5.6 |
 | RF-10 | No cumplido en el modo producto | La imagen sólo se muestra en el modo desarrollo, como herramienta del equipo (sec. 7.6.4) |
 | RNF-01 | Cumplido | Detección en el sensor y OCR en la placa, sin conexión (sec. 7.3.2 y 7.2.6) |
@@ -276,40 +310,40 @@ Tabla 44: Estado de los requisitos al cierre del informe.
 | RNF-06 | Cumplido | Ninguna credencial en los paquetes distribuidos desde el 23 de noviembre de 2026 (sec. 7.1.6 y 9.7.5) |
 | RNF-07 | Cumplido | Unos USD 0,0003 por lectura (sec. 7.4.2) |
 | RNF-08 | Cumplido | sec. 7.5.4 y 7.6.3 |
-| RNF-09 | Cumplido; autonomía no medida | sec. 7.2.4 y 7.2.8 |
-| RNF-10 | Parcial | La evidencia se guarda en un almacenamiento privado, restringido al equipo, y debe retirarse antes de una versión pública (sec. 8.6.3 y 5.7); no se hizo un análisis formal de cumplimiento de la ley [PENDIENTE: base legal y registro de la base de datos, si corresponde] |
+| RNF-09 | Cumplido; autonomía observada de unos 75 minutos | sec. 7.2.4 y 7.2.8; lectura de la batería durante la prueba con usuarios (sec. 9.8.1) |
+| RNF-10 | Parcial | La evidencia se guarda en un almacenamiento privado, restringido al equipo, y debe retirarse antes de una versión pública (sec. 8.6.3 y 5.7); no se hizo un análisis formal de cumplimiento de la ley. Para una versión pública queda definir la base legal del tratamiento y, si corresponde, inscribir la base de datos ante la Unidad Reguladora y de Control de Datos Personales |
 | RNF-11 | Cumplido | Costo de reproducción de 211,12 USD (sec. 7.2.9); la comparación con los productos comerciales se presenta en el cap. 10 |
 
 
-## 9.9 Amenazas a la validez
+## 9.10 Amenazas a la validez
 
 El prototipo funciona de punta a punta en pruebas de laboratorio. Esta sección reúne las razones por las que los resultados anteriores pueden no reflejar su desempeño en el uso real, agrupadas según el tipo de amenaza, para que cada cifra del capítulo se lea con su alcance.
 
-### 9.9.1 Validez externa: del laboratorio a la calle
+### 9.10.1 Validez externa: del laboratorio a la calle
 
-La amenaza principal es que el modo ómnibus casi no se evaluó en su entorno de uso. Las tasas de acierto provienen de imágenes extraídas de videos de redes sociales y de Roboflow, y los tiempos, de videos reproducidos en una pantalla; la única prueba en la calle mostró que el cartel se leía con el ómnibus prácticamente encima (sec. 9.4.4). En una parada real influyen la distancia, el ángulo, la velocidad del vehículo, la luz del día o de la noche, los reflejos y la oclusión por otros vehículos o personas, ninguno de los cuales está representado de forma controlada en el conjunto de evaluación. La prueba en la calle, con y sin zoom, midiendo a qué distancia se anuncia la línea, es la evaluación pendiente más importante del proyecto.
+La amenaza principal es que el modo ómnibus se evaluó en su entorno de uso sólo de forma cualitativa. Las tasas de acierto provienen de imágenes extraídas de videos de redes sociales y de Roboflow, y los tiempos, de videos reproducidos en una pantalla. Las pruebas en la calle mostraron que, sin zoom, el cartel se leía con el ómnibus prácticamente encima, y que con zoom el sistema anuncia la línea con tiempo y que dos usuarios ciegos lo valoraron como útil (sec. 9.4.4 y 9.8.2), pero en ninguna se registró la línea real ni la distancia del anuncio. En una parada real influyen la distancia, el ángulo, la velocidad del vehículo, la luz del día o de la noche, los reflejos y la oclusión por otros vehículos o personas, ninguno de los cuales está representado de forma controlada en el conjunto de evaluación. Una prueba en la calle que registre la línea real de cada ómnibus y la distancia a la que se anuncia, con y sin zoom, es la evaluación pendiente más importante del proyecto.
 
 La configuración que corre en el dispositivo tampoco es la que se evaluó. Las tasas de acierto del pipeline corresponden al detector entrenado en CPU, en precisión flotante y en la computadora de desarrollo. El dispositivo usa el detector reentrenado en la V100, cuantizado a 8 bits y ejecutado en el sensor, y ni la evaluación del pipeline con ese detector ni el costo en precisión de la cuantización se pudieron medir (sec. 9.4.1). La precisión de lo que efectivamente anuncia el dispositivo no está, por lo tanto, cuantificada.
 
-El modo supermercado tiene la misma limitación de forma más marcada: su precisión se midió con una sola imagen favorable (sec. 9.5). Además, el reconocimiento de líneas con letras, propias de la periferia, prácticamente no está medido, y las líneas fuera del sistema metropolitano no se anuncian (sec. 7.3.13), por lo que los resultados describen mejor el centro de Montevideo que las zonas donde el procesamiento local más se justifica.
+El modo supermercado tiene la misma limitación de forma más marcada: su precisión se midió con una sola imagen favorable (sec. 9.5), y la prueba en un supermercado real mostró que, con la góndola de fondo, el sistema puede anunciar un producto distinto del que el usuario sostiene (sec. 9.8.3). Además, el reconocimiento de líneas con letras, propias de la periferia, prácticamente no está medido, y las líneas fuera del sistema metropolitano no se anuncian (sec. 7.3.13), por lo que los resultados describen mejor el centro de Montevideo que las zonas donde el procesamiento local más se justifica.
 
-### 9.9.2 Validez interna: cómo se construyeron los conjuntos
+### 9.10.2 Validez interna: cómo se construyeron los conjuntos
 
-El conjunto de evaluación del modo ómnibus tiene 117 imágenes, pero 103 provienen de sólo tres videos (45, 32 y 26 imágenes). Los cuadros de un mismo video son muy parecidos entre sí, porque muestran los mismos ómnibus, con la misma luz y desde el mismo lugar, de modo que el tamaño efectivo de la muestra es mucho menor que 117 y los porcentajes tienen una incertidumbre mayor que la que sugiere ese número. Con 48 imágenes con número esperado, además, cada imagen vale 2,1 puntos porcentuales.
+El conjunto de evaluación del modo ómnibus tiene 117 imágenes, pero 103 provienen de sólo tres videos (32, 45 y 26 imágenes). Los cuadros de un mismo video son muy parecidos entre sí, porque muestran los mismos ómnibus, con la misma luz y desde el mismo lugar, de modo que el tamaño efectivo de la muestra es mucho menor que 117 y los porcentajes tienen una incertidumbre mayor que la que sugiere ese número. Con 48 imágenes con número esperado, además, cada imagen vale 2,1 puntos porcentuales.
 
-La partición de la versión 7 del conjunto de entrenamiento no quedó registrada en el repositorio. En consecuencia, las 14 imágenes del conjunto de evaluación tomadas de Roboflow podrían haberse usado para entrenar el detector reentrenado, y las métricas del detector antes y después del reentrenamiento no son comparables en sentido estricto: se calcularon sobre particiones distintas, que incluso podrían solaparse con las imágenes de entrenamiento (sec. 9.4.1). La mejora de 0,391 a 0,739 en el mAP@0,5:0,95 indica una tendencia, no una magnitud exacta. Las métricas del detector reentrenado se calcularon además sobre la partición con la que se eligió la mejor época, aunque la última época, que no se eligió por su resultado, da cifras prácticamente iguales.
+La versión 7 del conjunto de entrenamiento conservó la partición de la versión 6: ninguna fotografía cambió de partición, y las 255 nuevas se repartieron en 199 de entrenamiento, 38 de validación y 18 de prueba. Las 14 imágenes del conjunto de evaluación tomadas de Roboflow, que forman la partición de prueba de la versión 6, tampoco se usaron, por lo tanto, para entrenar el detector reentrenado. Las métricas de validación de ese detector están sesgadas a favor, porque con esa partición se eligió la mejor época; por eso los detectores se compararon sobre la partición de prueba de la versión 7, que ninguno usó (sec. 9.4.1). Esa partición es chica, 32 imágenes con 31 carteles, de modo que cada cartel vale algo más de 3 puntos de exhaustividad.
 
 La sec. 3.1.1 advierte que una decisión tomada mirando el resultado sobre la partición de prueba sesga esa medición. El proyecto lo respetó sólo en parte. El margen vertical del recorte se eligió sobre el propio conjunto de evaluación, por lo que su efecto está sesgado a favor, aunque es pequeño (0,7 puntos, sec. 7.3.6); los márgenes laterales y los umbrales de la lógica de anuncio, en cambio, deliberadamente no se ajustaron contra ese conjunto (sec. 7.3.6 y 7.3.9). Las reglas del catálogo se desarrollaron mirando errores observados en la placa y en el conjunto, por lo que su mejora sobre el destino, de 76,8% a 89,3%, también puede estar sobreestimada.
 
-### 9.9.3 Validez de constructo: si se mide lo que importa
+### 9.10.3 Validez de constructo: si se mide lo que importa
 
-Las tasas de acierto miden si el sistema lee bien un cartel en una imagen, pero no si el usuario sube al ómnibus correcto. Entre una y otra cosa intervienen el momento del anuncio, que puede llegar tarde (sec. 9.4.4), el seguidor de objetos, que puede romper la identidad de un vehículo cuando la persona gira la cabeza (sec. 7.3.9), y la decisión de anunciar o no una lectura dudosa. El tiempo del modo supermercado se estimó sumando medianas de etapas, no midiendo el ciclo completo (sec. 9.5). Y varias decisiones de interacción son hipótesis del equipo que no se validaron con usuarios: el orden de la frase del producto (sec. 7.4.3), los tiempos del botón, calibrados con personas videntes y con otro pulsador (sec. 7.2.7), y el presupuesto de 3 a 4 segundos (RNF-02).
+Las tasas de acierto miden si el sistema lee bien un cartel en una imagen, pero no si el usuario sube al ómnibus correcto. Entre una y otra cosa intervienen el momento del anuncio, que puede llegar tarde (sec. 9.4.4), el seguidor de objetos, que puede romper la identidad de un vehículo cuando la persona gira la cabeza (sec. 7.3.9), y la decisión de anunciar o no una lectura dudosa. El tiempo del modo supermercado se estimó sumando medianas de etapas, no midiendo el ciclo completo (sec. 9.5). Y varias decisiones de interacción son hipótesis del equipo que la prueba con usuarios no llegó a validar: el orden de la frase del producto (sec. 7.4.3), los tiempos del botón, calibrados con personas videntes y con otro pulsador (sec. 7.2.7), cuyo esquema sí resultó fácil de aprender pero cuyos tiempos no se midieron (sec. 9.8.1), y el presupuesto de 3 a 4 segundos (RNF-02). La prueba mostró además que la distancia a la que conviene avisar de un ómnibus es una preferencia del usuario y no un parámetro único (sec. 9.8.2).
 
-### 9.9.4 Lo que no se evaluó
+### 9.10.4 Lo que no se evaluó
 
-No se realizaron pruebas de usabilidad con personas ciegas, por lo que el objetivo específico de evaluar la utilidad del prototipo para el usuario (sec. 2.4.2) se cumple sólo en parte. La autonomía de la batería es una estimación a partir de mediciones de terceros (sec. 7.2.4), y el peso del dispositivo no se midió (sec. 7.2.8). El audio, con el amplificador y el filtro, tiene un volumen suficiente evaluado de oído, sin medición de nivel sonoro, y conserva un ruido de fondo propio del PWM (sec. 7.2.2). La aplicación sólo se probó con el dispositivo en iPhone.
+La utilidad del prototipo para el usuario se evaluó en una única prueba exploratoria con dos personas ciegas (sec. 9.8), sin tareas definidas ni registro de la línea o el producto reales, por lo que el objetivo específico de evaluarla (sec. 2.4.2) se cumple sólo en parte. La autonomía de la batería se conoce por una estimación a partir de mediciones de terceros (sec. 7.2.4) y por la lectura del propio dispositivo durante esa prueba, unos 75 minutos (sec. 9.8.1), sin un medidor externo. El audio, con el amplificador y el filtro, tiene un volumen suficiente evaluado de oído por el equipo, sin medición de nivel sonoro, y conserva un ruido de fondo propio del PWM (sec. 7.2.2); en la prueba con usuarios, con un auricular de reemplazo, se oyó con dificultad (sec. 9.8.1). La aplicación sólo se probó con el dispositivo en iPhone.
 
-### 9.9.5 Limitaciones del prototipo que condicionan su uso
+### 9.10.5 Limitaciones del prototipo que condicionan su uso
 
 Algunas limitaciones no afectan la validez de las mediciones pero sí el uso del prototipo fuera del desarrollo. El modo supermercado depende de la nube y no tiene respaldo local (sec. 7.4.6). La evidencia del modo ómnibus son fotografías de la vía pública que pueden contener personas y matrículas, es decir, datos personales; su uso se limita al desarrollo y debe retirarse antes de cualquier versión pública (sec. 8.6.3). Existe una única unidad, con la clave de su red local fija y el servidor HTTP sin autenticación (sec. 7.2.3). La carcasa es un prototipo impreso en PLA, del tamaño que impone una placa de propósito general con su módulo de alimentación (sec. 7.2.8).
 

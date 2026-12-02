@@ -1,5 +1,12 @@
-// VIA Clara v0.29 — two-half snap-fit case for Raspberry Pi Zero 2 W + Waveshare UPS HAT (C) with its
+// VIA Clara v0.31 — two-half snap-fit case for Raspberry Pi Zero 2 W + Waveshare UPS HAT (C) with its
 // 803040 battery + Raspberry Pi AI Camera (IMX500) + bone-conduction transducer.
+//
+// v0.31 (2026-12-01): more holes, almost no solid disc: a honeycomb of hexagonal holes (2.1 across flats,
+// 0.7 webs) over the whole cover up to a 1.5 rim. The disc sits 1.5 above the cup rim, so the holes over
+// the rim still breathe.
+//
+// v0.30 (2026-12-01): the earpiece cover gets a field of round holes (Ø 1.8 on a 2.8 hex grid, inside
+// the cup's opening) in place of the single slot, so the sound gets out. Nothing else changes.
 //
 // v0.29 (2026-11-12): the v0.28 went the wrong way. The v0.27 arm was loose in the cup, not tight, and the
 // v0.28's smaller plug was looser still ("too small"). The arm's cup plug is 6.0 square with 0.8 corners:
@@ -366,8 +373,14 @@ GRILLE_RAISE = 1.5;              // v0.22 print: the cover did not click; the di
 GRILLE_BEAD = 0.3;               // bead height; the groove is 0.45 deep
 GRILLE_GROOVE_Y = [2.2, 3.2];    // groove band, from the rim
 GRILLE_GAP_ANGLE = 70;           // no skirt where the arm tube joins the cup (the -X side)
-EAR_SLOT = [1.6, 8.0];           // slot in the cover, across (X) and along (Z)
-EAR_SLOT_X = 4.6;                // slot centre from the cup axis, toward the ear (+X)
+// v0.30: the cover is a field of holes (was one 1.6 x 8 slot), so the sound gets out.
+// v0.31: a honeycomb over almost the whole disc (user: "almost no border")
+GRILLE_HOLE_FLAT = 2.1;          // hexagonal holes, across flats
+GRILLE_HOLE_PITCH = 2.8;         // 0.7 webs between holes
+GRILLE_HOLE_R = 9.0;             // hole centres up to here: a solid rim of about 1.5 is left for the skirt
+GRILLE_HOLES = [for (j = [-5 : 5]) for (i = [-5 : 5])
+    let(p = [GRILLE_HOLE_PITCH * (i + (j % 2 == 0 ? 0 : 0.5)), GRILLE_HOLE_PITCH * sqrt(3) / 2 * j])
+    if (norm(p) <= GRILLE_HOLE_R) p];
 
 // Outer shape: X, total Y width, total Z height, corner radius. Flat sides between -47 and 30.
 NOSE_H = 2 * (CHAMBER_HZ + WALL_TB);   // 32.2 (33.8 with the camera cap): the chamber plus the walls that hold the front snaps
@@ -786,7 +799,7 @@ module transducer_pocket() {
         [CUP_OUTER_D / 2 + 1, GRILLE_GROOVE_Y[0] - 0.45], [CUP_OUTER_D / 2 - 0.45, GRILLE_GROOVE_Y[0]],
         [CUP_OUTER_D / 2 - 0.45, GRILLE_GROOVE_Y[1]], [CUP_OUTER_D / 2 + 1, GRILLE_GROOVE_Y[1]]]);
 }
-// Cover (part 07): a solid disc on the cup rim with a slot toward the ear; six fingers reach over the rim
+// Cover (part 07): a honeycomb disc on the cup rim; six fingers reach over the rim
 // and click into the groove
 module grille() {
     r_in = CUP_OUTER_D / 2 + GRILLE_CLEAR;
@@ -799,8 +812,9 @@ module grille() {
                 [r_in - GRILLE_BEAD - GRILLE_CLEAR, GRILLE_SKIRT_L - 0.5],
                 [r_in - GRILLE_BEAD - GRILLE_CLEAR, GRILLE_GROOVE_Y[0] + 0.05], [r_in, GRILLE_GROOVE_Y[0] + 0.05]]);
         }
-        // solid, like a bone-conduction earpiece, with one slot on the side toward the ear (+X, behind)
-        translate([EAR_SLOT_X - EAR_SLOT[0] / 2, -EAR_SLOT[1] / 2, -GRILLE_T - GRILLE_RAISE - 1]) cube([EAR_SLOT[0], EAR_SLOT[1], GRILLE_T + 1.5]);
+        // the sound holes, through the disc
+        for (h = GRILLE_HOLES) translate([h[0], h[1], -GRILLE_T - GRILLE_RAISE - 1]) rotate([0, 0, 30])
+            cylinder(h = GRILLE_T + 1.5, r = GRILLE_HOLE_FLAT / sqrt(3), $fn = 6);
         // six fingers: slots through the skirt, and none on the side of the arm tube
         for (a = [0 : 60 : 359]) rotate([0, 0, a + 30]) translate([r_in - 1, -0.6, 0.6 - GRILLE_RAISE]) cube([3, 1.2, GRILLE_SKIRT_L + GRILLE_RAISE + 1]);
         rotate([0, 0, 180]) translate([0, 0, -GRILLE_RAISE]) linear_extrude(height = GRILLE_SKIRT_L + GRILLE_RAISE + 1) polygon([[0, 0],

@@ -72,6 +72,7 @@ documento:
 | [references/decisiones.md](references/decisiones.md) | Antes de tomar una decisión que quizá ya se tomó. Índice de ADRs con su estado y **qué cambió** en cada enmienda. |
 | [references/placa-acceso.md](references/placa-acceso.md) | **Antes de tocar la Raspberry Pi**: cómo entrar (BLE con `tools/ap.py`, microSD, redes WiFi guardadas), qué no hacer nunca (unir la Mac al AP de la placa) y las trampas ya pisadas. |
 | skill **`virovision-marca`** | Ante cualquier cosa visual: colores, tokens de tema, íconos, tipografía, material de la tesis. |
+| skill **`/doc_update_google`** | Para pasar la tesis al Google Doc oficial: lee lo que entró a `main`, lo redacta en `docs/tesis`, atiende los comentarios del director, revisa la coherencia y publica sección por sección. El Doc no se edita por otra vía. |
 
 ## Convenciones y restricciones transversales
 
@@ -132,7 +133,8 @@ haya dos copias que se desincronicen.
 - `hardware/`: la Raspberry Pi Zero 2 W. `raspi/` es el daemon Python (periférico BLE, cámara,
   modos, ómnibus en vigilancia, AP WiFi, batería, evidencia; ADR 0003); `raspi/boot/` son los
   scripts de arranque de la microSD; `case-via-clara/` es la carcasa en OpenSCAD (en `staging` la
-  **v0.29, final**, impresa y armada, con los STL de la v0.9 a la v0.29 en `versions/`).
+  **v0.29, final**, impresa y armada, más la v0.30 a la v0.33: la tapa del auricular agujereada (en panal
+  desde la v0.31), el botón de 4,8 mm y la perilla del foco (09), impresas y funcionando, así que la vigente es la v0.33; los STL de la v0.9 a la v0.33 están en `versions/`).
 - `ml/`: sólo un README que apunta al pipeline de ómnibus (YOLO11n, dataset, OCR, export IMX500), que
   vive en el repo aparte `bus-banner-recognizer` de Magalí y se instala en la placa como dependencia.
 - `docs/`: la tesis (`docs/tesis/`), arquitectura, ADRs, mediciones, guías de QA y de operación.
