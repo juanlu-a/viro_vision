@@ -33,7 +33,7 @@ El sistema no emite audio que el usuario no haya solicitado. En el modo supermer
 
 ### 7.1.3 Los tres flujos de reconocimiento
 
-El proyecto evaluó dos arquitecturas de procesamiento: resolver todo en el dispositivo, como producto autónomo, o derivar el procesamiento de imagen al teléfono (sec. 4.1). Sobre esa base, el diagrama de casos de uso que el equipo elaboró al comienzo del desarrollo planteaba tres flujos de reconocimiento: dos variantes del modo ómnibus, que se diferenciaban en cuánto del reconocimiento se ejecutaba en la placa y cuánto se derivaba al teléfono, y un flujo para el modo supermercado, en el que la fotografía pasa por el teléfono hacia un modelo en la nube. La elección entre las dos variantes del modo ómnibus quedó en suspenso hasta contar con el hardware para medirlas, y la Raspberry Pi se eligió, entre otras razones, porque permite implementar y comparar ambas. El resultado es que cada caso de uso terminó en un extremo distinto: el modo ómnibus se resuelve por completo en el dispositivo (sec. 7.3.2 y 7.2.6), y el modo supermercado se deriva al teléfono y de allí a la nube (sec. 7.4.2).
+El proyecto evaluó dos arquitecturas de procesamiento: resolver todo en el dispositivo, como producto autónomo, o derivar el procesamiento de imagen al teléfono (sec. 4.1). Sobre esa base, el diagrama de casos de uso que el equipo elaboró al comienzo del desarrollo planteaba tres flujos de reconocimiento: dos variantes del modo ómnibus, que se diferenciaban en cuánto del reconocimiento se ejecutaba en la placa y cuánto se derivaba al teléfono, y un flujo para el modo supermercado, en el que la fotografía pasa por el teléfono hacia un modelo en la nube. La elección entre las dos variantes del modo ómnibus quedó en suspenso hasta contar con el hardware para medirlas, y la Raspberry Pi se eligió, entre otras razones, porque permite implementar y comparar ambas. El resultado es que cada caso de uso terminó en un extremo distinto: el modo ómnibus se resuelve por completo en el dispositivo (sec. 7.3.2 y 7.2.6), y el modo supermercado se deriva al teléfono y de allí a la nube (sec. 7.4.2). Las Figuras 20 y 22 muestran, para cada modo, qué ocurre en el dispositivo y qué en la aplicación, y qué se envían por cada enlace.
 
 ### 7.1.4 Comunicación entre componentes
 
@@ -343,11 +343,11 @@ Este pipeline es el componente de mayor complejidad técnica del proyecto y el �
 
 ### 7.3.1 Estructura general
 
-La Figura 20 muestra los pasos del pipeline, del cuadro que entrega la cámara al anuncio de voz: el detector localiza el ómnibus y su cartel dentro del sensor, la placa recorta el cartel con márgenes, el OCR lo lee, el catálogo de líneas valida la lectura y el dispositivo reproduce los audios pregrabados.
+La Figura 20 muestra el modo ómnibus repartido entre el dispositivo y la aplicación, con lo que cada uno envía y recibe. El reconocimiento ocurre entero en el dispositivo: el detector localiza el ómnibus y su cartel dentro del sensor, la placa sigue cada vehículo, hace zoom sobre el cartel, lo recorta con márgenes, el OCR lo lee y el catálogo de líneas valida la lectura. Al teléfono sólo viajan, por BLE, eventos pequeños en texto: el cambio de modo, el aviso de que se acerca un ómnibus y la línea con su destino. El anuncio lo reproduce el dispositivo, con audios pregrabados, o el teléfono, con la voz del sistema operativo, según la salida que eligió el usuario; ninguno de los dos caminos necesita internet. La red WiFi del dispositivo sólo se usa para descargar la evidencia de cada lectura (sec. 7.3.9).
 
-<!-- imagen del Doc -->
+<!-- imagen del Doc: figuras/modo-omnibus-diagrama.png ancho=450 -->
 
-Figura 20: Los pasos del pipeline de reconocimiento de líneas de ómnibus, del cuadro de la cámara al anuncio de voz.
+Figura 20: El modo ómnibus entre el dispositivo y la aplicación: qué hace cada uno y qué se envían, por qué enlace (BLE o WiFi) y con qué contenido.
 
 Fuente: elaboración propia.
 
@@ -554,13 +554,13 @@ Las líneas de otros sistemas, como las suburbanas e interdepartamentales operad
 
 ### 7.4.1 Estructura
 
-<!-- imagen del Doc -->
+<!-- imagen del Doc: figuras/modo-supermercado-diagrama.png ancho=450 -->
 
-Figura 22: Pasos de una lectura en el modo supermercado, del doble clic en el botón a la reproducción del audio en el dispositivo.
+Figura 22: Una lectura en el modo supermercado entre el dispositivo, la aplicación y la nube: qué hace cada uno y qué se envían, por qué enlace (BLE, WiFi o internet) y con qué contenido.
 
 Fuente: elaboración propia.
 
-La Figura 22 muestra las etapas de una lectura: el doble clic llega a la aplicación por BLE, la aplicación descarga la fotografía por la red WiFi del dispositivo, la envía al modelo de visión a través del intermediario propio, arma la frase con la respuesta y la reproduce en el teléfono o, sintetizada en la nube, en el dispositivo. El objetivo del equipo era que el ciclo completo cupiera en 3 a 4 segundos (RNF-02). Los tiempos de cada etapa registrados por la telemetría se presentan en la sec. 9.5: según la suma de las medianas de cada etapa, con la salida por el teléfono el ciclo cabe en ese objetivo, y con la salida por el dispositivo lo excede, por el tiempo de la síntesis en la nube; el ciclo completo no se midió con un único cronómetro.
+La Figura 22 muestra las etapas de una lectura: el doble clic llega a la aplicación como un evento BLE, la aplicación pide la fotografía al dispositivo por su red WiFi y la recibe en JPEG, la envía por internet al modelo de visión a través del intermediario propio y recibe una respuesta JSON con el tipo, la marca y el detalle del producto. Con ella arma la frase, que dice con la voz del sistema operativo si la salida es el teléfono; si la salida es el dispositivo, la sintetiza en la nube y le envía el audio por WiFi para que lo reproduzca en el transductor. El objetivo del equipo era que el ciclo completo cupiera en 3 a 4 segundos (RNF-02). Los tiempos de cada etapa registrados por la telemetría se presentan en la sec. 9.5: según la suma de las medianas de cada etapa, con la salida por el teléfono el ciclo cabe en ese objetivo, y con la salida por el dispositivo lo excede, por el tiempo de la síntesis en la nube; el ciclo completo no se midió con un único cronómetro.
 
 ### 7.4.2 Selección del modelo de visión para el modo supermercado
 
