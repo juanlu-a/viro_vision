@@ -107,7 +107,7 @@ Tabla 13: Componentes del dispositivo y su estado.
 | Entrada | Pulsador en GPIO 5; en la carcasa, pulsador SMD de 4 × 4 × 1 mm con tecla impresa | Integrado |
 | Audio | Salida PWM por GPIO (pin físico 12) hacia un amplificador PAM8403, con un filtro RC de dos etapas a la entrada, y de ahí al transductor de conducción ósea de 4 ohmios (ADR 0012) | Integrada y funcionando; queda un ruido residual propio del PWM (sec. 7.2.2) |
 | Alimentación | Waveshare UPS HAT (C) con batería LiPo 803040 de 1.000 mAh; interruptor deslizante de panel pegado a la carcasa en lugar de la llave del módulo | Integrada; el nivel de batería llega a la aplicación (sec. 7.2.4) |
-| Carcasa | VIA Clara, dos mitades a presión impresas en 3D sobre la patilla, con la copa del auricular aparte | Versión final v0.29, impresa y armada; integrada al repositorio (PR #131, sec. 7.2.8) |
+| Carcasa | VIA Clara, dos mitades a presión impresas en 3D sobre la patilla, con la copa del auricular aparte | Cuerpo definitivo en la v0.29 (PR #131); la versión vigente, v0.33, cambia la tapa del auricular, el botón y suma una perilla para el foco (PR #157, sec. 7.2.8) |
 
 La elección de la Raspberry Pi Zero 2 W y de la cámara se fundamenta en la sec. 4.1. La Raspberry Pi AI Camera (Sony IMX500) se conecta por la interfaz CSI dedicada y ejecuta el detector dentro del sensor, lo que cubre el papel que en el diseño original tenía el acelerador Coral TPU. Con eso el acelerador externo dejó de hacer falta y salió del diseño (ADR 0006, 7 de septiembre de 2026; sec. 7.2.6), con un componente menos y menores costo y consumo. La compra de la AI Camera se decidió para evaluar la potencia del módulo y evitar sumar el Coral TPU al producto final, de modo de obtener un dispositivo más compacto y barato. La Camera Module 3 queda como alternativa evaluada y no se usa.
 
@@ -275,9 +275,12 @@ Tabla 19: Versiones de la carcasa: lo que mostró cada impresión y el cambio qu
 | v0.26 (9 de noviembre) | La patilla todavía tocaba el brazo | 11 mm entre el elástico y el brazo, el máximo que admite la cara plana; se integra al repositorio (PR #129) |
 | v0.27 (10 de noviembre) | Se separa la copa del auricular del brazo, para imprimirla como pieza aparte | Copa que se encastra en el brazo, con un canal interno para el cable; impresa con buen resultado salvo el encastre |
 | v0.28 (11 de noviembre) | El encastre entre el brazo y la copa de la v0.27 quedaba flojo | Por error se supuso lo contrario y el enchufe se achicó a 5,1 mm, con lo que quedó todavía más flojo |
-| v0.29 (12 de noviembre) | Se probaron enchufes de 5,8, 6,0 y 6,2 mm; el de 6,0 mm calzó correctamente | Versión final: impresa y armada con el enchufe de 6,0 mm; se integra al repositorio (PR #131) |
+| v0.29 (12 de noviembre) | Se probaron enchufes de 5,8, 6,0 y 6,2 mm; el de 6,0 mm calzó correctamente | Cuerpo definitivo: impreso y armado con el enchufe de 6,0 mm; se integra al repositorio (PR #131) |
+| v0.30 y v0.31 (1 de diciembre) | La ranura de 1,6 × 8 mm de la tapa del auricular dejaba salir poco sonido | Tapa en panal, con 37 agujeros hexagonales de 2,1 mm entre caras: unos 141 mm² abiertos, frente a los 13 de la ranura |
+| v0.32 (1 de diciembre) | El botón de 5,0 mm entraba demasiado justo, y la herramienta de foco que trae la cámara no llega al lente a través de la nariz de la carcasa | Botón de 4,8 mm y una pieza nueva: una perilla para ajustar el foco, con cuatro patitas de 4 mm de largo |
+| v0.33 (2 de diciembre) | En la herramienta original las patitas van sueltas, sin un cilindro que las una | Patitas sin cilindro; impresa y probada: la tapa, el botón y la perilla funcionan. Versión vigente (PR #157) |
 
-La comparación de tres versiones de la misma mitad, vistas desde el mismo ángulo, resume esa evolución (Figura 19): la v0.9 tenía alojamientos redondos para los separadores y un perfil sin la nariz de la cámara; la v0.20 incorporó los alojamientos hexagonales y la nariz de la cámara; la v0.29 es más alta, para los conectores que sobresalen de la placa, y suma el bolsillo del pulsador.
+La comparación de tres versiones de la misma mitad, vistas desde el mismo ángulo, resume esa evolución (Figura 19): la v0.9 tenía alojamientos redondos para los separadores y un perfil sin la nariz de la cámara; la v0.20 incorporó los alojamientos hexagonales y la nariz de la cámara; la v0.29 es más alta, para los conectores que sobresalen de la placa, y suma el bolsillo del pulsador. Las versiones posteriores, hasta la v0.33, conservan ese cuerpo y cambian sólo la tapa del auricular, el botón y la perilla del foco.
 
 <!-- imagen del Doc: figuras/carcasa-versiones.png -->
 
@@ -303,7 +306,7 @@ Las primeras versiones se imprimieron en una Creality Ender 3 V3 y las siguiente
 
 El equipo sometió el modelo al flujo de revisión multimodelo tackle-ticket, en el que revisores basados en distintos modelos (Opus, Sonnet, Haiku y Codex) examinan el mismo cambio por separado. En la v0.9 la revisión llevó las trabas al plano de la cama de la impresora 3D, reservó el volumen del cable plano de la cámara, que no tenía por dónde pasar, y agregó las verificaciones de los caminos de armado; en la v0.11 encontró que los apoyos que debían sujetar el conjunto no lo tocaban y que el lente no pasaba por el plano de la junta.
 
-Los archivos de impresión de las versiones v0.9 a v0.29 están en el repositorio (hardware/case-via-clara/versions/). Con la carcasa final armada, queda pendiente verificar con ella los tiempos del botón (sec. 7.2.7).
+Los archivos de impresión de las versiones v0.9 a v0.33 están en el repositorio (hardware/case-via-clara/versions/). Con la carcasa final armada, queda pendiente verificar con ella los tiempos del botón (sec. 7.2.7).
 
 ### 7.2.9 Desglose de costos
 
@@ -515,13 +518,13 @@ Desde el 12 de octubre de 2026 (PR #114) el dispositivo guarda el cuadro y el re
 
 ### 7.3.10 Zoom digital sobre el cartel
 
-En una prueba de campo del 19 de octubre de 2026 el ómnibus se detectó desde lejos, pero el cartel sólo fue legible con el vehículo prácticamente encima, demasiado tarde para uno que no se detiene. La causa es la resolución: el cuadro del que sale el recorte tiene 1024 píxeles de ancho (1024×766) sobre un sensor de 4056, y un número a 20 metros ocupa del orden de 9 píxeles de alto (estimación, no medición). Es la limitación más importante del modo ómnibus, porque la única prueba en la calle mostró que el sistema lee el cartel demasiado tarde, y todas las demás mediciones se hicieron contra videos en pantalla (sec. 9.10). Ampliar el recorte después de capturarlo agranda la imagen borrosa pero no recupera el detalle.
+En una prueba de campo del 19 de octubre de 2026 el ómnibus se detectó desde lejos, pero el cartel sólo fue legible con el vehículo prácticamente encima, demasiado tarde para uno que no se detiene. La causa es la resolución: el cuadro del que sale el recorte tiene 1024 píxeles de ancho (1024×766) sobre un sensor de 4056, y un número a 20 metros ocupa del orden de 9 píxeles de alto (estimación, no medición). Era la limitación más importante del modo ómnibus, porque esa prueba mostró que el sistema leía el cartel demasiado tarde, y todas las demás mediciones se habían hecho contra videos en pantalla (sec. 9.10). Ampliar el recorte después de capturarlo agranda la imagen borrosa pero no recupera el detalle.
 
 Se evaluaron tres alternativas. El zoom óptico no es posible porque la cámara tiene lente fija. Un zoom digital fijo reduciría el campo de visión también cuando no hay ómnibus. Se eligió un zoom digital dinámico en el procesador de imagen de la placa (ADR 0006, actualización del 19 de octubre de 2026). El zoom se centra en el cartel alargado de mayor área que ve el detector y aumenta hasta que el cartel mide unos 64 píxeles de alto (más no aporta, porque el reconocedor lo lleva a 48), sin que ocupe más de la mitad del ancho del cuadro, para tolerar el movimiento de la cabeza. Si el detector pierde el cartel, el zoom se mantiene 1,5 segundos y vuelve a 1×. El detector sigue viendo el campo completo, porque su zona de entrada es un control propio del IMX500, independiente del recorte del procesador de imagen; sólo la caja que va al OCR se traduce al cuadro ampliado (hardware/raspi/virovision/zoom.py).
 
 Medido en la placa contra un video en pantalla, el zoom llegó a 2,0× y permitió anunciar un cartel de unos 10 píxeles de alto, la mitad del mínimo legible sin zoom (sec. 9.4.4).
 
-En el modo de sensor que usa la placa el máximo práctico es 2×; el modo de sensor completo, que permitiría 4×, se descartó en la Zero 2 W. Falta la prueba en la calle, con y sin zoom, midiendo a qué distancia se anuncia la línea. Si el límite resulta ser el detector, que desde lejos no encuentra el cartel, la siguiente etapa consiste en mover también su zona de entrada hacia el ómnibus detectado.
+En el modo de sensor que usa la placa el máximo práctico es 2×; el modo de sensor completo, que permitiría 4×, se descartó en la Zero 2 W. En la calle, con el zoom, el 29 de noviembre la línea se anunció a unos 20 metros, una distancia estimada a simple vista, y con tiempo para hacerle una seña al ómnibus (sec. 9.4.4); falta una prueba que compare con y sin zoom midiendo esa distancia. Si el límite resulta ser el detector, que desde lejos no encuentra el cartel, la siguiente etapa consiste en mover también su zona de entrada hacia el ómnibus detectado.
 
 ### 7.3.11 Defectos detectados en la primera ejecución sobre el dispositivo
 
