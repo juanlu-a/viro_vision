@@ -1,6 +1,6 @@
 {
   "main_sha": "79fb561",
-  "published_sha": "2edbfa12a3ef7063e9967452e2b665b7c9865436",
+  "published_sha": "740a69d612bdac6ecb29b0130a25db5b0a1be752",
   "date": "2026-12-03",
   "note": "Sixth pass of /doc_update_google (2026-12-03): final review before the director's last read (five reviewers, fixes across all chapters). Published in 13 batches to ops=0, lists of tables and figures fixed by hand (tables 25 and 51, figures 20 and 22), TOC refreshed and restyled. No team edits in the Doc and no open comments. Backup of the Doc before the first run: 'RESPALDO 2026-11-25 antes de doc_update_google' in the owner's Drive. Updated by /doc_update_google. Séptima pasada (2026-12-03, pendientes antes de la lectura del director): preparación a mano en el Doc (se separaron las dos imágenes dobles de 13.2.2 y 13.2.3, se borró la captura suelta al final de 13.11 y se intercambiaron en el lugar los títulos de 13.3.2 y 13.3.5 para no perder sus imágenes), 5 tandas hasta ops=0, los epígrafes de 13.2.3 se publicaron sin tocar la Tabla 47 del Doc (sigue el SKIP), Figura 26 insertada con img_insert.py y listas de tablas (53 a 55) y de figuras (26 a 55) corregidas a mano. Índice pendiente desde Chrome."
 }

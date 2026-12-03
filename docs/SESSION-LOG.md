@@ -5455,3 +5455,7 @@ tanda, 0 operaciones pendientes después).
 - Evidencia: el equipo decidió no deshabilitarla antes de la versión final, porque la sigue usando para ampliar el
   conjunto de evaluación; el texto (6.7, 8.6.3 y la tabla de 8.8) dice ahora que se retira antes de cualquier versión
   pública. El 46,9% de la planilla queda sin fecha.
+- La gráfica de 13.3.1 era la misma imagen que la Figura 25 (sec. 9.6), byte por byte: se sacó del anexo, 13.3.1
+  remite a la Figura 25 y las figuras siguientes pasan a ser la 46 a la 54. En el Doc, la respuesta de la Tabla 47
+  que nombraba líneas, lugar de trabajo y barrios quedó anonimizada como en el repo (la sección 13.2.3 el script no
+  la sincroniza). Publicado hasta `ops=0`, lista de figuras corregida a mano, índice actualizado y uniformado.
