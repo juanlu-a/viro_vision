@@ -5395,3 +5395,9 @@ tanda, 0 operaciones pendientes después).
   marcaron como resueltos desde Chrome (perfil jlabreu24), a pedido del usuario; verificado por la API (61 RESOLVED,
   una sola respuesta cada uno). En `revision-director.md` su estado en el Doc pasa a `resolved`. Quedan abiertos los
   dos «punto y seguido» del director (texto ya reescrito) y seis del equipo.
+- Mensajes de voz de Gabriela del 2 de diciembre (transcritos con whisper.cpp, modelo medium) y contexto del equipo:
+  el audio malo fue por un auricular común al final del amplificador (con un parlante de mejor cono se oye mejor), el
+  peso incluía unos lentes Ray-Ban Meta usados para grabar la prueba para la defensa, y la línea llega después de la
+  presencia porque lejos el cartel no es legible (haría falta una cámara mejor, sin el detector en el sensor). En 9.8
+  (intro, 9.8.1 y 9.8.2: se corrige «prefirió el aviso más cerca» por su pedido de la línea antes), 9.10.4, cap. 10,
+  11.1, 11.3, 11.6 y un agregado en el registro de la prueba. Pendiente: publicar en el Doc.

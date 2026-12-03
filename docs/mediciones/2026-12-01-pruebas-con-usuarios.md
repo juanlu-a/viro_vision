@@ -106,6 +106,42 @@ unos 59 puntos en 45 minutos, lo que equivale a unos 75 minutos de uso continuo 
 completa, por debajo de la estimación de 1,5 a 2 horas (sec. 7.2.4). La temperatura que informa la
 placa llegó a 60,1 °C. Ambas cifras son lecturas del propio dispositivo, sin un medidor externo.
 
+## Agregado del 2 de diciembre: contexto del equipo y mensajes de Gabriela
+
+**Contexto del equipo** (relato de Juan Lucas):
+
+- El brazo del auricular ya se sabía poco ergonómico.
+- El audio malo se debió a que al final de la cadena (amplificador PAM8403 y filtro RC) se conectó
+  un auricular común como parlante; con un parlante de mejor cono el equipo ya comprobó que se oye
+  mejor.
+- El prototipo es más grande y pesado que lo deseable. Además, el dispositivo se montó sobre unos
+  lentes Ray-Ban Meta para grabar a la vez, con su cámara, lo mismo que veía el dispositivo y
+  mostrarlo en la defensa (donde no se puede hacer una prueba en vivo); el peso percibido fue el del
+  conjunto.
+- La línea se anuncia más tarde que la presencia por una razón física: el ómnibus se detecta antes
+  porque es grande, pero lejos los caracteres del cartel ocupan pocos píxeles y no se pueden leer.
+  Leerlos antes exige una cámara mejor, más cara y que probablemente no tenga un sensor que ejecute
+  el detector como el IMX500.
+
+**Mensajes de voz de Gabriela** (dos audios de WhatsApp a Francisco, 2 de diciembre, transcritos
+con whisper.cpp; los audios no se versionan):
+
+- La propuesta le parece muy valiosa tal como está; pregunta por el costo y sugiere un convenio con
+  la UNCU. No llegó a probar el modo supermercado.
+- El aviso de presencia llega “como a una cuadra” y eso está bien; pediría que la línea se anuncie
+  enseguida después, porque si llega con el ómnibus a 2 o 3 m no hay tiempo de pararlo. Si no tiene
+  arreglo, le haría seña igual y al acercarse le indicaría que sí o que no. Esto precisa la
+  observación anterior de que “prefería el aviso más cerca”.
+- Sugiere probar caminando, con dos o tres ómnibus en fila.
+- Los lentes son pesados y le quedaban flojos en la oreja derecha; sugiere una patilla más curva.
+- Propone versiones para la patilla derecha o la izquierda (hay quien oye mejor de un oído, y los
+  ómnibus pasan por la derecha, el lado más ruidoso).
+- Pregunta si los lentes se pliegan, dónde se guardan al subir al ómnibus y qué pasa si el botón
+  se aprieta en la mochila; sugiere un estuche.
+- Pregunta cómo y dónde se carga la batería.
+- Prefiere que el audio salga del dispositivo y no depender del teléfono, porque estar pendiente de
+  dos aparatos le resulta estresante.
+
 ## Conclusiones para el trabajo futuro
 
 1. Rediseñar el brazo del auricular para que no apoye sobre la oreja (y probar con el auricular
@@ -115,8 +151,11 @@ placa llegó a 60,1 °C. Ambas cifras son lecturas del propio dispositivo, sin u
    señalamiento (sec. 11.5) o una instrucción al modelo para que priorice el objeto en primer plano
    o en la mano.
 4. Ofrecer una guía de uso para aprender a sostener el producto frente a la cámara.
-5. Ajustar la distancia del aviso de ómnibus según la preferencia del usuario.
+5. Anunciar la línea antes (cámara de mayor resolución o zoom óptico) y ajustar la distancia del
+   aviso de presencia según la preferencia del usuario.
 6. Medir el consumo y la autonomía con un medidor en serie.
+7. Carcasa para cualquiera de las dos patillas, patilla más curva, estuche y bloqueo del botón.
+8. Probar caminando, con varios ómnibus en fila.
 
 ## Consultas
 
