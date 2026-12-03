@@ -5401,3 +5401,19 @@ tanda, 0 operaciones pendientes después).
   presencia porque lejos el cartel no es legible (haría falta una cámara mejor, sin el detector en el sensor). En 9.8
   (intro, 9.8.1 y 9.8.2: se corrige «prefirió el aviso más cerca» por su pedido de la línea antes), 9.10.4, cap. 10,
   11.1, 11.3, 11.6 y un agregado en el registro de la prueba. Los dos participantes consintieron la grabación (en 5.7).
+- Cuarta pasada de /doc_update_google: sin ediciones del equipo en el Doc ni comentarios nuevos del director (siguen
+  abiertos los mismos 8). Publicadas 9 secciones (5.7, 9.8, 9.8.1, 9.8.2, 9.10.4, 10, 11.1, 11.3, 11.6) en una tanda,
+  `ops=0` al verificar. Índice actualizado desde Chrome y uniformado con `toc_style.py`.
+- Comentarios abiertos del Doc, a pedido del usuario: se cerraron con «ok» los de Pancho (cita en las conclusiones y el
+  término «discapacidad visual»), los dos `[PENDIENTE]` de Magalí y el de Juan Lucas sobre el audio en 3.7 (ya cubierto).
+  Los dos «punto y seguido» del director ya estaban resueltos desde la cuenta del usuario. Verificado por la API: queda
+  abierto sólo el de Pancho «Se pueden hacer de nuevo estos diagramas» (arquitectura de cada modo), el único trabajo
+  pendiente, que Magalí ofreció hacer con la paleta de la marca.
+- Diagramas de cada modo (pedido de Pancho en el Doc): `docs/tesis/figuras/src/mode_diagrams.py` dibuja, con la
+  paleta y las fuentes de la marca, qué hace el dispositivo, la aplicación y la nube en cada modo, qué se envían, por
+  qué enlace (BLE, WiFi o internet) y con qué contenido. Reemplazan a las Figuras 20 (ómnibus, sec. 7.3.1) y 22
+  (supermercado, sec. 7.4.1), con epígrafes y párrafos reescritos y una cita en 7.1.3; el usuario los aprobó, sin la
+  nota «funciona sin internet» del de ómnibus. Publicados en el Doc: tres secciones, las imágenes viejas (que sólo
+  estaban en el Doc) borradas y las nuevas puestas con `img_insert.py`, la lista de figuras corregida a mano y el
+  índice actualizado desde Chrome y uniformado con `toc_style.py`; `ops=0` al verificar. Pendiente: cerrar con «ok»
+  el comentario de Pancho si el usuario lo pide.
