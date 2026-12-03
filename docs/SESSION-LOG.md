@@ -5417,3 +5417,23 @@ tanda, 0 operaciones pendientes después).
   estaban en el Doc) borradas y las nuevas puestas con `img_insert.py`, la lista de figuras corregida a mano y el
   índice actualizado desde Chrome y uniformado con `toc_style.py`; `ops=0` al verificar. Pendiente: cerrar con «ok»
   el comentario de Pancho si el usuario lo pide.
+
+## 2026-12-03: revisión final de la tesis antes de la última lectura del director
+
+- Diagramas mergeados (PR #163 a staging, release #164 a main) y comentario de Pancho cerrado con «ok»: el Doc queda
+  sin comentarios abiertos.
+- Revisión de la tesis entera con cinco revisores (bloques de capítulos y coherencia global) y corrección en la rama
+  `docs/thesis-final-review` (PR #165). Lo principal: texto puesto al día con la prueba del 1 de diciembre (ciclo del
+  supermercado medido, autonomía observada, el «null», la línea después de la detección), calendario hasta principios
+  de diciembre, detección (no anuncio) a 20 m el 29 de noviembre, salida de audio alternada en la prueba con un
+  auricular común en lugar del transductor, dispositivo probado sólo con iPhone, Tabla 20 con la Zero 2 W a precio de
+  lista (15 USD; 99,95 pagados en Uruguay) y el PAM8403 (270 pesos): total 132,92 USD (217,87 con el precio local),
+  autonomía estimada recalculada (1 a 1,6 h), estados de RF-02, RF-08, RNF-02 y RNF-03 acotados a la evidencia, balance
+  de objetivos en 9.9, intervalo de confianza de los 20/20, nueve entradas de la bibliografía citadas, credenciales
+  rotadas, respuestas de la encuesta anonimizadas y recorte de repeticiones (audio, credenciales, 8.7 y 13.13).
+- Publicado en el Doc en 13 tandas hasta `ops=0`; listas de tablas y figuras corregidas a mano (Tablas 25 y 51,
+  Figuras 20 y 22); índice actualizado desde Chrome y uniformado con `toc_style.py`.
+- Pendientes para el equipo: fechas de consulta y URLs/DOI faltantes en la bibliografía; NumPy, uv, Expo, Supabase y
+  la guía de Sony sin citar; Tablas 53, 55 y 56 del anexo duplican tablas del cuerpo; 23 imágenes del anexo sin
+  número; la diferencia de 147 y 145 números de línea; el título «8.6.1 Función de proxy de visión»; la fecha del
+  46,9% de la planilla; borrar las fotos de evidencia antes de la versión final, como dice el texto.

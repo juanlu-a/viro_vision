@@ -6,14 +6,6 @@ Link al documento de desglose de tareas: [https://docs.google.com/spreadsheets/d
 
 Versión publicada de la planilla de entregables y del diagrama de Gantt: [https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml](https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml)
 
-### 13.1.1 Diagrama de Gantt
-
-[https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml](https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml)
-
-### 13.1.2 Desglose de entregables
-
-[https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml](https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml)
-
 ## 13.2 Gráficas y respuestas del formulario de relevamiento
 
 ### 13.2.1 Sección 1: Información general
@@ -42,25 +34,25 @@ La Tabla 46 transcribe las respuestas abiertas.
 
 Tabla 46: Respuestas abiertas a la pregunta 10 del cuestionario.
 
-| "En el tránsito por la calle, en actividades cotidianas como ir al supermercado y elegir de una góndola lo que se necesita, etc" |
+| “En el tránsito por la calle, en actividades cotidianas como ir al supermercado y elegir de una góndola lo que se necesita, etc” |
 |---|
-| "A la hora de ir a comprar a algún comercio 🛍️." |
-| "Parar los buses, cruzar las calles" |
-| "Para hacer compras, mandados, desplazamiento para ubicar locales y para leer carteles avisos cualquier información impresa" |
-| "Cruces de calles , compras en supermercados pues no hay nada que nos ayude( en algún supermercado hubo lupas para etiquetas para baja visión),acceso a ómnibus, concurrencia a restaurante solo( no hay carta Braille lo cual hace depender del mozo o asistir acompañado),tiendas de ropa sin etiquetas Braille." |
-| "De noche baja mi vision" |
-| "Transporte" |
-| "Pienso que cada persona tiene una situación diferente , particularmente yo para cruzar la calle , en caso que me encuentre en lugares de mucha gente pedir que se hable pausado , o que me permitan el uso del método Tadoma , (que consiste en poner mi mano en el mentón de la persona y escucho por vibrato y tacto en la mano ), para viajar necesito un chófer de asistencia por qué además de ser ciega  total soy hipoacúsica tengo sordera total del oído izquierdo y escucho poco del oído derecho " |
-| "Paradas omnibus" |
-| "En mi caso, sería a la hora de cruzar una calle" |
-| "Al transitar. El estado de veredas entre otros." |
-| "En la noche.Por eso no salgo,me da temor." |
-| "En la empatía con las personas con discapacidad" |
-| "En el conocimiento de la gente. Existen por ej. docentes o personal sanitario no conoce y no esta preparado para tratar con personas con discapacidad sensorial." |
-| "Pienso que se necesita ayuda externa sobretodo al momento de cruzar alguna calle o avenida complicada" |
-| "a la hora de saber que omnibus viene." |
-| "En la accesibilización de materiales e información" |
-| "Soy una persona que acostumbra dejarse ayudar pero lo más difícil es el acceso a los medios de transporte." |
+| “A la hora de ir a comprar a algún comercio 🛍️.” |
+| “Parar los buses, cruzar las calles” |
+| “Para hacer compras, mandados, desplazamiento para ubicar locales y para leer carteles avisos cualquier información impresa” |
+| “Cruces de calles , compras en supermercados pues no hay nada que nos ayude( en algún supermercado hubo lupas para etiquetas para baja visión),acceso a ómnibus, concurrencia a restaurante solo( no hay carta Braille lo cual hace depender del mozo o asistir acompañado),tiendas de ropa sin etiquetas Braille.” |
+| “De noche baja mi vision” |
+| “Transporte” |
+| “Pienso que cada persona tiene una situación diferente , particularmente yo para cruzar la calle , en caso que me encuentre en lugares de mucha gente pedir que se hable pausado , o que me permitan [un método de comunicación táctil], para viajar necesito un chófer de asistencia por qué además de ser ciega [descripción de una condición de salud adicional]” |
+| “Paradas omnibus” |
+| “En mi caso, sería a la hora de cruzar una calle” |
+| “Al transitar. El estado de veredas entre otros.” |
+| “En la noche.Por eso no salgo,me da temor.” |
+| “En la empatía con las personas con discapacidad” |
+| “En el conocimiento de la gente. Existen por ej. docentes o personal sanitario no conoce y no esta preparado para tratar con personas con discapacidad sensorial.” |
+| “Pienso que se necesita ayuda externa sobretodo al momento de cruzar alguna calle o avenida complicada” |
+| “a la hora de saber que omnibus viene.” |
+| “En la accesibilización de materiales e información” |
+| “Soy una persona que acostumbra dejarse ayudar pero lo más difícil es el acceso a los medios de transporte.” |
 
 ### 13.2.3 Sección 3: Transporte público
 
@@ -80,25 +72,25 @@ La Tabla 47 transcribe las respuestas abiertas.
 
 Tabla 47: Respuestas abiertas a la pregunta 17 del cuestionario.
 
-| "Una vez no me creyeron que era una persona ciega, y me cobraron el boleto 🚫💸😒." |
+| “Una vez no me creyeron que era una persona ciega, y me cobraron el boleto 🚫💸😒.” |
 |---|
-| "Subirme a un bus que no era porque era de la misma empresa, bajarme y tener que tomar un taxi porque me dejo en un lugar que no pasaban buses para lazona donde yo vivo" |
-| "Algunas veces te paran fuera de la parada solicitada, porque se olvidaron y no te dicen dónde estás, quieren que te bajes rápido nada más" |
-| "Tengo baja visión y los choferes paran lejos del cordón de la vereda y lejos de la parada lo cual desorienta a la persona ." |
-| "El problema no son las paradas en el transporte, el problema son los perros sueltos en las calles, y el descontrol de las personas usuarios que tienen perros sueltos, y el daño que Hecho hace a las personas con discapacidad que vamos con bastón" |
-| "Yo uso bastón verde y muchas veces tengo que ir a asientos alejados de la puerta porque la gente no me dede los primeros asientos o te miran porque yo al tener baja visión me manejo dentro de mis posibilidades bastante bien siento que me miran como dudando de mi incapacidad y es muy incómodo y te pone mal por momentos ." |
-| "Estres y tension por no podrr sabrr wue linea se sproxima" |
-| "Estar en la parada y pedir que me avisen cuando llega la línea que necesito tomar y que me indiquen otra linea , si no fuera por qué tengo registrados los movimientos del bus por ejemplo pasar por un puente que son movimientos que registro con el cuerpo y cuento cuántas veces dobla a la derecha o izquierda uso como guía ese tipo de cosas hubiera ido a cualquier destino desconocido eso me ha pasado varias veces y lo hacen como broma, pero para mí es realmente desagradable. " |
-| "Para todos los omnibus y que estos pasen de largo." |
-| "El cambio de destino y tener que reacomodarme en la mitad del camino, para tomar otro ómnibus, siendo de noche." |
-| "Si no hay nadie en la parada siguen de largo y no paran." |
-| "Algunos conductores paran lejos de la vereda,y es difícil ascender al vehículo. " |
-| "Pedir que te avisen en tal calle o parada y no te avisan o te dicen mal " |
-| "No he tenido situaciones incómodas, siempre tengo la ayuda del conductor u otro pasajero. " |
-| "Subirme a un bus equivocado y darme cuenta antes de pagar el boleto y el conductor insultarme creyendo que yo estaba de vivo. No uso bastonn verde a pesar de tener baja visión." |
-| "Ayer me dijo una persona que era la línea 137. Subí y en un moento agarra otro camino. Era el 185. Como trabajo en Brou, me bajé y tomé el 582. pero en lugar de para Punta carretas lo tome a Peñarol. Cuando me di cuenta, estábamos por Millan y Blanes. Me bajé y finalmente me tomé un taxi hasta el trabajo." |
-| "Cuando tenía perro guía, a veces las personas o los choferes no sabían que está permitido po ley. Sin embargo, eso fue mejorando con el correr del tiempo y la visibiliad cada vez mayor de los perros" |
-| "Muchas veces el conductor para el coche lejos de la parada y nos deshorienta cuando bajamos o peor cuando queremos abordar y. En estos últimos casos tenemos que depender de la ayuda de la gente y muchas veces nos genera mucha anciedad el no poder llegar a tiempo." |
+| “Subirme a un bus que no era porque era de la misma empresa, bajarme y tener que tomar un taxi porque me dejo en un lugar que no pasaban buses para lazona donde yo vivo” |
+| “Algunas veces te paran fuera de la parada solicitada, porque se olvidaron y no te dicen dónde estás, quieren que te bajes rápido nada más” |
+| “Tengo baja visión y los choferes paran lejos del cordón de la vereda y lejos de la parada lo cual desorienta a la persona .” |
+| “El problema no son las paradas en el transporte, el problema son los perros sueltos en las calles, y el descontrol de las personas usuarios que tienen perros sueltos, y el daño que Hecho hace a las personas con discapacidad que vamos con bastón” |
+| “Yo uso bastón verde y muchas veces tengo que ir a asientos alejados de la puerta porque la gente no me dede los primeros asientos o te miran porque yo al tener baja visión me manejo dentro de mis posibilidades bastante bien siento que me miran como dudando de mi incapacidad y es muy incómodo y te pone mal por momentos .” |
+| “Estres y tension por no podrr sabrr wue linea se sproxima” |
+| “Estar en la parada y pedir que me avisen cuando llega la línea que necesito tomar y que me indiquen otra linea , si no fuera por qué tengo registrados los movimientos del bus por ejemplo pasar por un puente que son movimientos que registro con el cuerpo y cuento cuántas veces dobla a la derecha o izquierda uso como guía ese tipo de cosas hubiera ido a cualquier destino desconocido eso me ha pasado varias veces y lo hacen como broma, pero para mí es realmente desagradable. ” |
+| “Para todos los omnibus y que estos pasen de largo.” |
+| “El cambio de destino y tener que reacomodarme en la mitad del camino, para tomar otro ómnibus, siendo de noche.” |
+| “Si no hay nadie en la parada siguen de largo y no paran.” |
+| “Algunos conductores paran lejos de la vereda,y es difícil ascender al vehículo. ” |
+| “Pedir que te avisen en tal calle o parada y no te avisan o te dicen mal ” |
+| “No he tenido situaciones incómodas, siempre tengo la ayuda del conductor u otro pasajero. ” |
+| “Subirme a un bus equivocado y darme cuenta antes de pagar el boleto y el conductor insultarme creyendo que yo estaba de vivo. No uso bastonn verde a pesar de tener baja visión.” |
+| “Ayer me dijo una persona que era la línea [número de una línea]. Subí y en un moento agarra otro camino. Era [otra línea]. Como trabajo en [lugar de trabajo], me bajé y tomé [una tercera línea]. pero en lugar de para [un barrio] lo tome a [otro barrio]. Cuando me di cuenta, estábamos por [nombre de una calle]. Me bajé y finalmente me tomé un taxi hasta el trabajo.” |
+| “Cuando tenía perro guía, a veces las personas o los choferes no sabían que está permitido po ley. Sin embargo, eso fue mejorando con el correr del tiempo y la visibiliad cada vez mayor de los perros” |
+| “Muchas veces el conductor para el coche lejos de la parada y nos deshorienta cuando bajamos o peor cuando queremos abordar y. En estos últimos casos tenemos que depender de la ayuda de la gente y muchas veces nos genera mucha anciedad el no poder llegar a tiempo.” |
 
 ### 13.2.4 Sección 4: Supermercados y compras
 
@@ -296,11 +288,13 @@ Figura 26: Ícono de la aplicación ViroVision.
 
 Fuente: manual de marca del proyecto (docs/brand/virovision-app-icon.svg).
 
-El manual completo se incluye como documento adjunto.
+El manual completo está en la carpeta docs/brand del repositorio del proyecto.
 
 ## 13.6 Perfil GATT completo
 
-Servicio: 4380c500-7ca3-4e37-b27d-f60e8d8d73d1 Nombre anunciado: ViroVision
+Servicio: 4380c500-7ca3-4e37-b27d-f60e8d8d73d1
+
+Nombre anunciado: ViroVision
 
 La Tabla 48 detalla cada característica del servicio.
 
@@ -323,13 +317,14 @@ Comandos aceptados por control:
 {"cmd": "status"}
 {"cmd": "ap",      "value": true, "minutes": 10}
 {"cmd": "audio",   "target": "device" | "phone"}
+{"cmd": "volume",  "value": 100}
 {"cmd": "say",     "clip": "<archivo>.wav"}
 {"cmd": "hush"}
 {"cmd": "restart_camera"}
 {"cmd": "measure", "bytes": 53000, "chunk": 182, "interval_ms": 0}
 ```
 
-hush corta el parlante de la placa cuando está por hablar el teléfono (una voz por vez); restart_camera reabre la cámara si quedó trabada.
+volume fija el nivel del parlante del dispositivo, un entero de 0 a 100, y el dispositivo lo conserva entre reinicios; hush corta el parlante de la placa cuando está por hablar el teléfono (una voz por vez); restart_camera reabre la cámara si quedó trabada.
 
 Eventos emitidos por event:
 
@@ -347,7 +342,7 @@ Eventos emitidos por event:
 {"t": "end",    "id": 1, "bytes": 53000, "chunks": 292, "device_ms": 4100}
 ```
 
-warming avisa que el modo ómnibus todavía está cargando el OCR; bus anuncia la presencia de un ómnibus antes de leer su cartel; evidence indica que hay una foto y un recorte listos para bajar (herramienta temporal de desarrollo); log reenvía al teléfono las advertencias y los errores del daemon para la telemetría (ADR 0011); start y end enmarcan una transferencia por BLE. Los valores numéricos de los ejemplos son ilustrativos.
+warming avisa que el modo ómnibus todavía está cargando el OCR; bus anuncia la presencia de un ómnibus antes de leer su cartel; evidence indica que hay una foto y un recorte listos para bajar (herramienta temporal de desarrollo); log reenvía al teléfono las advertencias y los errores del servicio del dispositivo para la telemetría (ADR 0011); start y end enmarcan una transferencia por BLE. Los valores numéricos de los ejemplos son ilustrativos.
 
 Constantes del protocolo: tamaño de fragmento 182 bytes (ATT MTU negociada de 185 en iOS), tamaño máximo de evento 180 bytes, notificación de estado cada 15 segundos.
 
@@ -416,13 +411,13 @@ Figura 29: F1 del detector reentrenado en función del umbral de confianza, sobr
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
-Export al sensor: cuantización posterior al entrenamiento a enteros de 8 bits, calibrada con las 28 imágenes de la partición de validación; supresión de no máximos incorporada al modelo con confianza 0,25 e IoU 0,7. Tamaño resultante: 2,64 MB. Ocupación del chip: 2,64 MB de modelo más 4,48 MB de runtime, es decir 7,12 MB sobre 8 MB disponibles (90%).
+Export al sensor: cuantización posterior al entrenamiento a enteros de 8 bits, calibrada con las 28 imágenes de la partición de validación; supresión de no máximos incorporada al modelo con confianza 0,25 e IoU 0,7. Tamaño resultante: 2,64 MB. Ocupación del chip: 2,64 MB de modelo más 4,48 MB de runtime, es decir 7,12 MB sobre 8 MB disponibles (89%).
 
 ## 13.8 Barrido de márgenes de recorte
 
-Grilla de 72 combinaciones de márgenes relativos (izquierdo, derecho, vertical) evaluada sobre las 117 imágenes del conjunto de evaluación. La Tabla 51 presenta las diez mejores combinaciones por lectura completa y la Tabla 52, las tres peores.
+Grilla de 72 combinaciones de márgenes relativos (izquierdo, derecho, vertical) evaluada sobre las 117 imágenes del conjunto de evaluación. La Tabla 51 presenta las diez mejores combinaciones por lectura completa (empatadas en 0,833 y ordenadas por acierto del destino) y la Tabla 52, las tres peores.
 
-Tabla 51: Las diez mejores combinaciones de márgenes de recorte por lectura completa.
+Tabla 51: Las diez mejores combinaciones de márgenes de recorte por lectura completa (empatadas en 0,833 y ordenadas por acierto del destino).
 
 | **Izquierdo** | **Derecho** | **Vertical** | **Número** | **Destino** | **Lectura completa** |
 |---|---|---|---|---|---|
@@ -457,7 +452,7 @@ Tabla 53: Efecto aislado del margen vertical, promediado sobre el resto de la gr
 
 Valores adoptados en producción: izquierdo 0,18, derecho 0,06, vertical 0,06.
 
-El margen izquierdo, el triple del derecho, no sale de la grilla sino de un defecto observado en la placa el 15 de septiembre: la caja del detector se ajusta a los LEDs del cartel, el número de línea está a la izquierda, y el trazo fino del “1” quedaba sobre el borde del recorte (el OCR leyó “15” por “115”). El 21 de octubre se probó leer la caja del detector reentrenado sin ningún margen; en las pruebas del equipo el primer dígito se siguió perdiendo a veces, y el 22 de octubre volvieron los valores de esta tabla, ahora fijados por el daemon de la placa (SIGN_MARGINS en hardware/raspi/virovision/bus.py).
+El margen izquierdo, el triple del derecho, no sale de la grilla sino de un defecto observado en la placa el 15 de septiembre: la caja del detector se ajusta a los LEDs del cartel, el número de línea está a la izquierda, y el trazo fino del “1” quedaba sobre el borde del recorte (el OCR leyó “15” por “115”). El 21 de octubre se probó leer la caja del detector reentrenado sin ningún margen; en las pruebas del equipo el primer dígito se siguió perdiendo a veces, y el 22 de octubre volvieron los valores de esta tabla, ahora fijados por el servicio del dispositivo (SIGN_MARGINS en hardware/raspi/virovision/bus.py).
 
 ## 13.9 Datos crudos de las campañas de medición
 
@@ -468,6 +463,9 @@ Los datos crudos y el método de cada campaña de medición se conservan en el r
 - 2026-09-15-omnibus-en-placa.md: primera ejecución completa del modo ómnibus en la placa (15 de septiembre de 2026).
 - 2026-10-15-reentreno-v100/: reentrenamiento del detector en la GPU V100, con las métricas por época (results.csv) y las curvas de entrenamiento (15 de octubre de 2026).
 - 2026-10-22-zoom-omnibus.md: medición de banco del zoom digital del modo ómnibus en la placa (22 de octubre de 2026).
+- 2026-11-23-telemetria-supermercado.md: tiempos de cada etapa del modo supermercado según la telemetría, con las consultas usadas (eventos hasta el 23 de noviembre de 2026).
+- 2026-11-30-detector-prueba-v7/: los tres detectores medidos sobre la partición de prueba de la versión 7 del conjunto (30 de noviembre de 2026).
+- 2026-12-01-pruebas-con-usuarios.md: prueba exploratoria con dos personas ciegas, con las observaciones del equipo y las cifras de la telemetría (1 de diciembre de 2026).
 - README.md: descripción de la carpeta y de las reglas con que se registran las campañas.
 
 ## 13.10 Resultados completos de evaluación del pipeline de ómnibus
@@ -489,9 +487,9 @@ Tabla 54: Resultados completos de las corridas de evaluación del pipeline de ó
 | Dos etapas, PaddleOCR nativo | 0,701 / 1,000 / 0,824 | 0,896 | 0,768 | 0,792 | 152,7 ms |
 | Dos etapas, con realce CLAHE | 0,701 / 1,000 / 0,824 | 0,771 | 0,643 | 0,646 | 136,6 ms |
 
-Definiciones utilizadas: para el cartel, un verdadero positivo es una imagen anotada con cartel presente en la que el sistema lo detecta; la exactitud del número se calcula sobre las 48 imágenes con número esperado y la del destino sobre las 56 con destino esperado; la lectura completa exige acierto simultáneo en ambos campos.
+Definiciones utilizadas: para el cartel, un verdadero positivo es una imagen anotada con cartel presente en la que el sistema lo detecta; el acierto del número se calcula sobre las 48 imágenes con número esperado y el del destino sobre las 56 con destino esperado; la lectura completa exige acierto simultáneo en ambos campos.
 
-Resultado vigente (12 de octubre de 2026), con el código final del repositorio de visión y la regla de anunciar sólo lo que el catálogo conoce, se presenta en la Tabla 55.
+Resultado de referencia del 12 de octubre de 2026 (antes del reentrenamiento en la V100; los detectores posteriores se comparan en la sec. 9.4.1), con el código final del repositorio de visión y la regla de anunciar sólo lo que el catálogo conoce, se presenta en la Tabla 55.
 
 Tabla 55: Resultado vigente del pipeline de ómnibus (12 de octubre de 2026).
 
@@ -608,7 +606,7 @@ Además de los controles habituales, el flujo ejecuta una verificación de corre
 
 El control compara los proveedores que el código ofrece contra las credenciales presentes en el entorno y detiene la publicación antes de la compilación. Las pruebas unitarias no detectan este tipo de defecto, porque el defecto reside en la relación entre el código y su configuración de despliegue.
 
-Antes de que existiera el proxy de visión, el ADR 0008 fijó una regla transitoria sobre credenciales: una credencial de un servicio gratuito sin tarjeta asociada podía viajar en el paquete, porque su peor caso es una cuota consumida que se repone, mientras que una credencial de un servicio con cobro asociado no podía incluirse, porque su peor caso es el medio de pago del proyecto. Con el proxy desplegado, la política vigente es que ninguna credencial de proveedor es necesaria en el paquete (sec. 8.6.1).
+La política de credenciales que rige el paquete, con la regla transitoria del ADR 0008, se describe en la sec. 8.6.1.
 
 ### 13.13.2 Vías de acceso y la regla que las ordena
 
@@ -629,19 +627,9 @@ La regla operativa que el proyecto adoptó, después de perder sesiones a mitad 
 
 El punto de acceso sí acepta conexiones remotas: lo que se pierde al unirse a él es el acceso a internet de la máquina y no el acceso al dispositivo, porque la red se publica deliberadamente sin anunciar puerta de enlace ni servidor de nombres (sec. 8.7.3).
 
-En las placas con conector RJ45, la interfaz de red del dispositivo tiene dirección fija, y la computadora actúa como encaminador mediante una regla de traducción de direcciones. Se optó por dirección fija y no por asignación dinámica porque, si el dispositivo solicita configuración y nadie responde, el gestor de red da la conexión por fallida y el dispositivo desaparece del enlace hasta que se vuelve a conectar el cable físicamente.
-
 ### 13.13.3 El procedimiento de despliegue
 
-El procedimiento verificado consta de cinco pasos y su orden importa:
-
-1. Llevar el dispositivo a la red conocida: apagar su punto de acceso por Bluetooth o, para una sesión larga, pasarlo a modo desarrollo desde la tarjeta y arrancar.
-1. Alcanzarlo por la red conocida y detener el servicio.
-1. Instalar la versión nueva del paquete, conservando un respaldo de la anterior y verificando que el paquete importe correctamente antes de arrancar el servicio.
-1. Actualizar la configuración de arranque y dejar el paquete también en la partición de la tarjeta, de modo que una instalación desde cero no necesite conectividad.
-1. Verificar contra el punto de consulta de salud del dispositivo y volver a modo producto.
-
-Tres restricciones de este procedimiento se identificaron durante las pruebas:
+El procedimiento consiste en llevar el dispositivo a la red conocida, detener el servicio, instalar la versión nueva conservando un respaldo de la anterior, dejar el paquete también en la tarjeta y verificar el estado antes de volver a modo producto. El paso a paso está en el repositorio del proyecto, en hardware/raspi/README.md y en la guía de acceso a la placa de la skill del proyecto (.claude/skills/virovision/references/placa-acceso.md). Aquí se registran las restricciones que lo determinaron, identificadas durante las pruebas:
 
 - El instalador automático no se vuelve a ejecutar. Está protegido por un archivo centinela que ya existe, y ese centinela vive en la partición del sistema, no en la de arranque, por lo que no se puede borrar desde otra computadora con la tarjeta puesta. Durante la mayor parte del desarrollo, dejar una versión nueva del paquete en la tarjeta no alcanzaba y había que instalarla por acceso remoto. Esa limitación pesó cuando hubo que llevar el control de volumen a un dispositivo que estaba lejos de cualquier red conocida, y el 18 de noviembre de 2026 se agregó una vía sin red: si en la partición de arranque hay un paquete de actualización con el código del servicio, el script que corre en cada arranque, antes del servicio, reemplaza el código instalado, guarda el anterior como respaldo y renombra el paquete para dejar constancia de que se aplicó. Esta vía reemplaza sólo el código Python y no toca el entorno virtual, de modo que no sirve cuando cambian las dependencias; en ese caso sigue siendo necesario el procedimiento por acceso remoto.
 - El paquete debe llevar el árbol completo, y no sólo el módulo de la aplicación. Un paquete incompleto instala un servicio a medias, y el síntoma aparece mucho después, sin nada que lo vincule con el día en que se ensambló de forma incorrecta.
