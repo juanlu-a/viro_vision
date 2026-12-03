@@ -5346,3 +5346,58 @@ tanda, 0 operaciones pendientes después).
 - Verificar los 20 anuncios con las fotos de evidencia.
 - Arreglar el «null» hablado en la app (rama aparte).
 - Escribir las conclusiones (cap. 10) y pasar todo al Doc con `/doc_update_google`.
+
+## 2026-12-02: tercera pasada de `/doc_update_google`
+
+- Desde la última publicación (`7b6a25f`) entraron a `main` la prueba con usuarios (#158), el arreglo del «null»
+  (#159) y la carcasa v0.33 (#157). En el Doc no había ediciones del equipo ni comentarios nuevos del director (los 64
+  suyos ya estaban en `revision-director.md`).
+- Agregado en la rama: la Tabla 19 suma las filas v0.30 a v0.33 (sin cambiar la numeración de tablas), la 7.2 y la
+  2.6 dicen que el cuerpo definitivo es el de la v0.29 y la versión vigente la v0.33; la 9.8.3 da el «null» por
+  corregido (PR #159) y el cap. 11 ya no lo pide; la 7.3.10 cuenta la prueba del 29 de noviembre con zoom. El registro
+  de la prueba ya no dice «carcasa v0.33», porque la v0.33 se imprimió el 2 de diciembre, después de la prueba.
+- Publicado en el Doc en tres tandas más una chica (`ops=0` al final, sin huérfanas; las figuras siguieron en su lugar).
+  Índice actualizado desde Chrome (perfil jlabreu24) y uniformado con `toc_style.py`. Las listas de tablas y figuras
+  no cambiaron (la Tabla 19 sólo sumó filas). No se corrió `tackle-review` sobre esta pasada.
+
+## 2026-12-02: los 20 anuncios fueron correctos, y Gabriela con nombre
+
+- El usuario aclaró que el equipo verificó cada anuncio en el momento, en la parada: **los 20 fueron correctos**. El
+  único ómnibus sin línea anunciada fue un expreso, del que el sistema sólo avisó que se acercaba (correcto: el expreso
+  no para ahí). La tesis decía, por suposición mía, que nadie había anotado la línea: se corrigió en 9.4.4, 9.8.2,
+  9.8.4, 9.9 (RF-02 pasa a «Cumplido»), 9.10.1, 9.10.4, 6.6, la Tabla 9 (el riesgo de evaluar sobre video pasa a
+  «Mitigado»), el cap. 11 y el PENDIENTE del cap. 10. La exhaustividad sigue sin calcularse (no se contaron los
+  ómnibus que pasaron).
+- Gabriela aceptó figurar con su nombre: va en 5.7, 9.8 y 11.3.
+- Propuesta de conclusiones (cap. 10) enviada al usuario para revisar antes de escribirla en el repo.
+- Exhaustividad, según el usuario: se detectaron todos los ómnibus que pasaron y todos los del STM tuvieron su línea.
+  Sin línea quedaron un expreso (sólo aviso de presencia, correcto), un «7A» al parecer privado y fuera del catálogo
+  (correcto, RNF-03) y un camión que el detector tomó por ómnibus (el único error, presencia falsa). En 9.8.2, 9.8.4,
+  9.4.4, 9.10.1, la Tabla 44 (RF-01 pasa a «Cumplido») y el registro de la prueba.
+- Más observaciones del usuario sobre la prueba: el prototipo resultó fácil de usar (un botón y el interruptor); los
+  usuarios valoraron vincularlo una sola vez en la casa y que se conecte solo al encenderlo (no sacar el teléfono en
+  la calle, por seguridad) y que el auricular no sea in-ear; Luciano valoró poder elegir entre el modelo rápido y el
+  preciso. Van en 9.8.1 y 9.8.3.
+- Latencia del supermercado medida con la telemetría (de `reading.requested` a `reading.ok`, 1 de diciembre de 18:03 a
+  18:11): mediana 2,4 s con gpt-5.6-luna (14, de 1,8 a 3,8 s) y 1,6 s con Qwen (3, de 1,5 a 3,3 s). El usuario la
+  recordaba en menos de 1,5 s; la tesis usa la medición. RNF-02 pasa a «Cumplido con salida por el teléfono».
+- Conclusiones (cap. 10) escritas a partir de la propuesta, con la latencia, el funcionamiento sin conexión y la
+  facilidad de uso. Los dos comentarios del director que esperaban las conclusiones pasan a «resuelto».
+- Título elegido por el equipo: «ViroVision: asistencia auditiva para personas con discapacidad visual». Resuelve el
+  comentario del director sobre el título largo; se cambia en la carátula del Doc al publicar.
+- Publicado en el Doc (dos tandas, `ops=0` al final): conclusiones, correcciones de 9.x, 5.7, 6.6, Tabla 9 y cap. 11.
+  Título de la carátula cambiado con `replaceAllText` a «ViroVision: asistencia auditiva para personas con discapacidad
+  visual» (mantuvo negrita y 16 pt). Índice actualizado desde Chrome y uniformado con `toc_style.py`.
+- Subtítulo en la carátula (sólo en el Doc), debajo del título, en cursiva 14 pt: «Dispositivo portátil para la
+  identificación de líneas de ómnibus y productos de supermercado mediante visión por computadora y aprendizaje
+  automático». La carátula sigue entrando en una página, con el año.
+- Comentarios del director en el Doc: los 61 que el registro tenía como «resuelto» se respondieron con «ok» y se
+  marcaron como resueltos desde Chrome (perfil jlabreu24), a pedido del usuario; verificado por la API (61 RESOLVED,
+  una sola respuesta cada uno). En `revision-director.md` su estado en el Doc pasa a `resolved`. Quedan abiertos los
+  dos «punto y seguido» del director (texto ya reescrito) y seis del equipo.
+- Mensajes de voz de Gabriela del 2 de diciembre (transcritos con whisper.cpp, modelo medium) y contexto del equipo:
+  el audio malo fue por un auricular común al final del amplificador (con un parlante de mejor cono se oye mejor), el
+  peso incluía unos lentes Ray-Ban Meta usados para grabar la prueba para la defensa, y la línea llega después de la
+  presencia porque lejos el cartel no es legible (haría falta una cámara mejor, sin el detector en el sensor). En 9.8
+  (intro, 9.8.1 y 9.8.2: se corrige «prefirió el aviso más cerca» por su pedido de la línea antes), 9.10.4, cap. 10,
+  11.1, 11.3, 11.6 y un agregado en el registro de la prueba. Los dos participantes consintieron la grabación (en 5.7).
