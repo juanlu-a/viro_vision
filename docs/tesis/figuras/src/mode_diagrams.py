@@ -150,8 +150,7 @@ def omnibus():
     legend = [("BLE", "plano de control, siempre conectado; mensajes pequeños"),
               ("WiFi", "red propia del dispositivo, bajo demanda; imágenes y audio")]
     render("Modo ómnibus: el reconocimiento ocurre en el dispositivo", lanes, rows, legend,
-           os.path.join(HERE, "..", "modo-omnibus-diagrama.png"),
-           note="Todo el reconocimiento funciona sin conexión a internet.")
+           os.path.join(HERE, "..", "modo-omnibus-diagrama.png"))
 
 
 def supermercado():
