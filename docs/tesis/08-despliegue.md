@@ -37,7 +37,7 @@ Esta correspondencia tiene una consecuencia deliberada: no existe un paso manual
 El flujo de integración se ejecuta en cada *pull request* dirigido a staging o a main y en cada envío (*push*) a cualquier otra rama, y tiene dos etapas (los envíos a staging y main los cubre el flujo de publicación, que repite los mismos controles antes de compilar):
 
 1. Calidad: instalación determinista de dependencias, análisis estático, verificación de tipos y la suite completa de pruebas.
-1. Compilación de verificación: exportación del paquete para ambas plataformas, que confirma que el proyecto compila de punta a punta antes de invertir treinta minutos en una compilación real.
+1. Compilación de verificación: exportación del paquete para ambas plataformas, que confirma que el proyecto compila de punta a punta antes de invertir una compilación nativa de varios minutos.
 
 Además de los controles habituales, el flujo verifica, antes de compilar, que cada proveedor que ofrece el código tenga la configuración que necesita, un control que surgió de un fallo real que las pruebas unitarias no podían detectar (anexo 13.13.1).
 
@@ -65,7 +65,7 @@ Los artefactos se nombran con versión y número de compilación: un nombre gen�
 
 Desplegada y activa desde el 2 de septiembre de 2026. Su diseño está descrito en la sec. 7.1.6. Desde el punto de vista del despliegue interesan tres aspectos:
 
-1. La política es que las credenciales de los proveedores vivan en el almacén de secretos del proyecto, y no en el repositorio ni en el paquete de la aplicación; las excepciones históricas se describen en la sec. 8.7.5. Las compilaciones distribuidas sólo necesitan dos valores de configuración, la dirección del proxy y la de telemetría, que son direcciones y no claves. El código admite además una clave anónima pública de Supabase, que por diseño puede viajar en el paquete porque el acceso a los datos queda protegido por las políticas de seguridad a nivel de fila (sec. 8.6.2), y claves directas de proveedor para el desarrollo local sin proxy.
+1. La política es que las credenciales de los proveedores vivan en el almacén de secretos del proyecto, y no en el repositorio ni en el paquete de la aplicación; las excepciones históricas se describen en la sec. 8.7.5. Antes de que existiera el intermediario, el ADR 0008 fijó una regla transitoria: una credencial de un servicio gratuito sin tarjeta asociada podía viajar en el paquete, porque su peor caso es una cuota consumida que se repone, y una de un servicio con cobro asociado no, porque su peor caso es el medio de pago del proyecto. Con el intermediario desplegado, ninguna credencial de proveedor es necesaria en el paquete. Las compilaciones distribuidas sólo necesitan dos valores de configuración, la dirección del intermediario y la de telemetría, que son direcciones y no claves. El código admite además una clave anónima pública de Supabase, que por diseño puede viajar en el paquete porque el acceso a los datos queda protegido por las políticas de seguridad a nivel de fila (sec. 8.6.2), y claves directas de proveedor para el desarrollo local sin intermediario.
 1. Los códigos de error se eligieron para que el cliente pueda reaccionar: 400 ante un destino que no figura en la lista blanca, 405 ante un método incorrecto, 502 si no se alcanza al proveedor, y 503 (y no 500) cuando falta una credencial, porque el servicio se encuentra sin configurar. El mensaje de ese error nombra el proveedor cuya credencial falta, aunque no la credencial en sí; es una limitación conocida, porque revela a cualquier cliente qué proveedores están configurados. El limitador devuelve 429 con el mismo código de error que usan los proveedores, de modo que el cliente ya sabe esperar en lugar de abortar.
 1. Limitación conocida: el limitador por dirección de origen mantiene su contador en memoria del proceso, y la plataforma ejecuta varias instancias simultáneas, cada una con su propio contador. En consecuencia, el límite efectivo es mayor que el configurado y el limitador sólo dificulta el abuso, sin impedirlo; la protección de fondo es el tope de gasto de cada proveedor (sec. 6.7).
 
@@ -81,17 +81,17 @@ El esquema se gestiona por migraciones que se agregan y no se editan. La migraci
 
 Desplegada el 12 de octubre de 2026, es la tercera función. Recibe las fotos del modo ómnibus (el cuadro en que se detectó cada ómnibus y cada recorte del cartel que leyó el OCR, sec. 7.6.4) y las guarda en un contenedor de almacenamiento privado, creado por su propia migración. El camino tiene tres pasos: el dispositivo guarda las imágenes y avisa por Bluetooth; la aplicación las baja por WiFi y registra en el momento un evento de telemetría con lo que leyó el OCR y la ruta de cada imagen; las imágenes quedan en cola en el teléfono y se suben cuando hay internet.
 
-Las rutas son deterministas: el evento es correcto aunque la imagen llegue una hora después, y ningún lado tiene que avisarle al otro dónde quedó nada. Como la telemetría, la función no exige sesión (ADR 0008) y aplica topes: cuatro archivos por pedido, 2 MB por archivo y sólo imágenes JPEG, verificadas por sus primeros bytes (docs/supabase.md). Es una herramienta de desarrollo y temporal: son fotos de la calle, con personas, y se retira antes de la versión final.
+Las rutas son deterministas: el evento es correcto aunque la imagen llegue una hora después, y ningún lado tiene que avisarle al otro dónde quedó nada. Como la telemetría, la función no exige sesión (ADR 0008) y aplica topes: cuatro archivos por pedido, 2 MB por archivo y sólo imágenes JPEG, verificadas por sus primeros bytes (docs/supabase.md). Es una herramienta de desarrollo y temporal, porque son fotos de la calle, con personas: a la fecha de este informe, las imágenes siguen almacenadas y se eliminarán antes de la versión final.
 
 Esas imágenes (cuadros completos y recortes del cartel) son datos personales en los términos de la Ley 18.331, porque pueden contener personas identificables y matrículas de vehículos \[107\]. Su finalidad es construir el conjunto de evaluación del modo ómnibus y revisar qué vio el sistema en cada anuncio (sec. 7.3.9); se guardan en el almacenamiento privado del proyecto en el servidor, al que sólo accede el equipo, y en el teléfono sólo se muestran en el modo desarrollo (sec. 7.6.4). Su uso se limita al desarrollo: la función debe deshabilitarse y las imágenes almacenadas eliminarse antes de cualquier versión pública.
 
 ### 8.6.4 Riesgo operativo declarado
 
-El nivel gratuito de la plataforma pausa los proyectos sin actividad durante una semana, y ya ocurrió una vez. Con el proxy en producción y sin credenciales embebidas en la aplicación, una pausa deja sin modo supermercado a todas las versiones distribuidas simultáneamente. Es una dependencia de disponibilidad que el proyecto asume conscientemente y que debe monitorearse.
+El nivel gratuito de la plataforma pausa los proyectos sin actividad durante una semana, y ya ocurrió una vez. Con el intermediario en producción y sin credenciales embebidas en la aplicación, una pausa deja sin modo supermercado a todas las versiones distribuidas simultáneamente. Es una dependencia de disponibilidad que el proyecto asume conscientemente y que debe monitorearse.
 
 ## 8.7 Instalación y operación del dispositivo
 
-Instalar software en un dispositivo embebido sin pantalla y sin teclado es un problema distinto de publicar una aplicación móvil, y requirió más esfuerzo del previsto en la planificación. Esta sección describe el procedimiento establecido y las restricciones que lo determinaron.
+Instalar software en un dispositivo embebido sin pantalla y sin teclado es un problema distinto de publicar una aplicación móvil, y requirió un esfuerzo que el cronograma inicial no contemplaba. Esta sección describe el procedimiento establecido y las restricciones que lo determinaron.
 
 ### 8.7.1 La tarjeta de memoria como panel de control
 
@@ -111,7 +111,7 @@ El dispositivo conserva varios perfiles de red simultáneos, uno por cada entorn
 
 ### 8.7.2 Acceso, despliegue y diagnóstico
 
-El dispositivo puede alcanzarse por cuatro vías, de las cuales la principal es una herramienta que apaga su punto de acceso a través de Bluetooth: en unos cinco segundos la placa vuelve a la red conocida y queda accesible sin abrir la carcasa ni retirar la tarjeta. El equipo adoptó una regla después de perder sesiones a mitad de una copia de archivos: no desplegar desde una computadora con una sola interfaz de red, porque al unirse al punto de acceso del dispositivo se queda sin internet y el sistema operativo vuelve por sí solo a la red conocida, cortando la transferencia. El procedimiento de despliegue consta de cinco pasos: llevar el dispositivo a la red conocida, detener el servicio, instalar la versión nueva conservando un respaldo de la anterior, dejar el paquete también en la tarjeta y verificar el estado antes de volver a modo producto. Desde el 18 de noviembre de 2026, cuando sólo cambia el código del servicio, existe además una vía que no necesita red: un paquete de actualización dejado en la tarjeta se aplica solo en el arranque siguiente. Desde el 23 de septiembre de 2026 el registro del servicio, único diagnóstico del dispositivo en uso, se conserva entre reinicios. El detalle de cada vía, del procedimiento con sus restricciones y del diagnóstico está en el anexo 13.13.
+El dispositivo puede alcanzarse por cuatro vías, de las cuales la principal es una herramienta que apaga su punto de acceso a través de Bluetooth, con la que en unos cinco segundos la placa vuelve a la red conocida sin abrir la carcasa ni retirar la tarjeta. La lección operativa más costosa, aprendida al perder sesiones a mitad de una copia de archivos, fue no desplegar desde una computadora con una sola interfaz de red, porque al unirse al punto de acceso del dispositivo se queda sin internet, el sistema operativo vuelve por sí solo a la red conocida y la transferencia se corta. Desde el 18 de noviembre de 2026, cuando sólo cambia el código del servicio, existe además una vía que no necesita red, un paquete de actualización dejado en la tarjeta que se aplica solo en el arranque siguiente; el detalle de las vías, del procedimiento y del diagnóstico está en el anexo 13.13.
 
 ### 8.7.3 El punto de acceso y la conectividad del teléfono
 
@@ -132,7 +132,7 @@ Tabla 34: Deuda operativa del despliegue al cierre del informe.
 | **Pendiente** | **Consecuencia** |
 |---|---|
 | La tarjeta en uso no se instaló con el script de instalación del repositorio, sino a mano. No existe todavía una imagen reproducible | Reconstruir el dispositivo desde cero no es un procedimiento verificado |
-| Las credenciales de administración del dispositivo se compartieron por un canal no seguro durante el desarrollo, y una clave de servicio quedó en el historial de un repositorio. Además, hasta el 23 de noviembre de 2026 el flujo de publicación incorporaba a la compilación una clave de Gemini de nivel gratuito, sin medio de pago asociado, que podía recuperarse de los paquetes ya distribuidos (sec. 7.1.6 y 9.7.5) | La rotación de las credenciales de administración y de la clave de servicio está pendiente, y debe resolverse antes de cualquier distribución más amplia. La clave de Gemini se retiró de los flujos y del repositorio, y el 24 de noviembre de 2026 se eliminó en el proveedor, de modo que la copia que viajó en versiones anteriores ya no sirve |
+| Las credenciales de administración del dispositivo se compartieron por un canal no seguro durante el desarrollo, y una clave de servicio quedó en el historial de un repositorio. Además, hasta el 23 de noviembre de 2026 el flujo de publicación incorporaba a la compilación una clave de Gemini de nivel gratuito, sin medio de pago asociado, que podía recuperarse de los paquetes ya distribuidos (sec. 7.1.6 y 9.7.5) | Las credenciales de administración y la clave de servicio se rotaron. La clave de Gemini se retiró de los flujos y del repositorio, y el 24 de noviembre de 2026 se eliminó en el proveedor, de modo que la copia que viajó en versiones anteriores ya no sirve |
 | El sistema de aprovisionamiento automático estándar de la imagen no aplica la configuración de red en esta versión | Todo el andamiaje de configuración descrito existe por eso, y debería revisarse si se actualiza la imagen base |
 
 ## 8.8 Estado del despliegue
@@ -147,8 +147,8 @@ Tabla 35: Estado del despliegue de cada componente.
 | TestFlight, canal interno y enlace público | Operativo punta a punta |
 | Android, paquete .apk desde staging | Operativo |
 | Google Play | Configurado y apagado; pendiente de activar la cuenta de la tienda |
-| Proxy de visión | Desplegado y activo |
+| Intermediario de visión | Desplegado y activo |
 | Telemetría y base de datos | Desplegadas |
-| Evidencia del modo ómnibus (función y almacenamiento privado) | Desplegada desde el 12 de octubre de 2026; temporal, se retira antes de la versión final |
+| Evidencia del modo ómnibus (función y almacenamiento privado) | Desplegada desde el 12 de octubre de 2026; temporal: a la fecha de este informe las imágenes siguen almacenadas y se eliminarán antes de la versión final |
 | Servicio del dispositivo | Instalado y operativo; la placa se reemplazó el 7 de noviembre de 2026 y funcionó con la misma tarjeta de memoria |
 | Imagen de tarjeta reproducible del dispositivo | Parcial: la tarjeta en uso no se instaló con el script |

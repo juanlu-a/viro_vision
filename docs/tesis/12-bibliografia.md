@@ -11,7 +11,7 @@
 1. Ultralytics. (s. f.). *Performance metrics deep dive*. [https://docs.ultralytics.com/guides/yolo-performance-metrics/](https://docs.ultralytics.com/guides/yolo-performance-metrics/)
 1. Girshick, R., Donahue, J., Darrell, T. y Malik, J. (2014). *Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation*. IEEE Conference on Computer Vision and Pattern Recognition (CVPR).
 1. Girshick, R. (2015). *Fast R-CNN*. IEEE International Conference on Computer Vision (ICCV).
-1. Ren, S., He, K., Girshick, R. y Sun, J. (2015). *Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks*. Advances in Neural Information Processing Systems (NIPS).
+1. Ren, S., He, K., Girshick, R. y Sun, J. (2015). *Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks*. Advances in Neural Information Processing Systems (NeurIPS).
 1. Redmon, J., Divvala, S., Girshick, R. y Farhadi, A. (2016). *You only look once: Unified, real-time object detection*. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR). [https://arxiv.org/abs/1506.02640](https://arxiv.org/abs/1506.02640)
 1. Liu, W., Anguelov, D., Erhan, D., Szegedy, C., Reed, S., Fu, C.-Y. y Berg, A. C. (2016). *SSD: Single Shot MultiBox Detector*. European Conference on Computer Vision (ECCV).
 1. Lin, T.-Y., Goyal, P., Girshick, R., He, K. y Dollár, P. (2017). *Focal Loss for Dense Object Detection*. IEEE International Conference on Computer Vision (ICCV).
@@ -75,7 +75,7 @@
 1. Sony. (s. f.). *¿Qué es la tecnología inalámbrica Bluetooth?* Guía de ayuda. [https://helpguide.sony.net/gbmig/44506666/v1/es/contents/02/01/01/01.html](https://helpguide.sony.net/gbmig/44506666/v1/es/contents/02/01/01/01.html)
 1. Du, J. (2020, 9 de mayo). *WiFi: ¿Qué es WiFi?* TP-Link. [https://www.tp-link.com/es/blog/34/wifi-que-es-wifi-/](https://www.tp-link.com/es/blog/34/wifi-que-es-wifi-/)
 1. Intendencia de Montevideo. (s. f.). *Sistema de Transporte Metropolitano (STM): líneas y destinos* \[conjunto de datos abiertos\]. Catálogo de Datos Abiertos. [https://catalogodatos.gub.uy/](https://catalogodatos.gub.uy/)
-1. Unión Nacional de Ciegos del Uruguay. (2026). *Relevamiento realizado por el equipo con apoyo de la organización* \[formulario, 26 respuestas\].
+1. Equipo ViroVision. (2026). *Cuestionario sobre movilidad y compras de personas con discapacidad visual* \[formulario en línea, 26 respuestas, distribuido por la Unión Nacional de Ciegos del Uruguay\]. Resultados en el anexo 13.2.
 1. Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J. y Zisserman, A. (2010). *The PASCAL Visual Object Classes (VOC) Challenge*. International Journal of Computer Vision, 88(2), 303-338.
 1. Neubeck, A. y Van Gool, L. (2006). *Efficient Non-Maximum Suppression*. International Conference on Pattern Recognition (ICPR).
 1. Bewley, A., Ge, Z., Ott, L., Ramos, F. y Upcroft, B. (2016). *Simple Online and Realtime Tracking*. IEEE International Conference on Image Processing (ICIP). [https://arxiv.org/abs/1602.00763](https://arxiv.org/abs/1602.00763)
@@ -107,7 +107,7 @@
 1. Shelby, Z., Hartke, K. y Bormann, C. (2014). *RFC 7252: The Constrained Application Protocol (CoAP)*. IETF. [https://www.rfc-editor.org/rfc/rfc7252](https://www.rfc-editor.org/rfc/rfc7252)
 1. OASIS. (2019). *MQTT Version 5.0*. OASIS Standard. [https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
 1. República Oriental del Uruguay. (2008). *Ley N.º 18.331 de Protección de Datos Personales y Acción de Habeas Data*. IMPO. [https://www.impo.com.uy/bases/leyes/18331-2008](https://www.impo.com.uy/bases/leyes/18331-2008)
-1. Adafruit Industries. (s. f.). *Adding Basic Audio Ouput to Raspberry Pi Zero*. Adafruit Learning System. [https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero](https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero)
+1. Adafruit Industries. (s. f.). *Adding Basic Audio Ouput \[sic\] to Raspberry Pi Zero*. Adafruit Learning System. [https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero](https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero)
 1. Diodes Incorporated. (s. f.). *PAM8403: Filterless 3W Class-D Stereo Audio Amplifier* \[hoja de datos\]. [https://www.diodes.com/products/analog/audio/part/PAM8403](https://www.diodes.com/products/analog/audio/part/PAM8403)
 1. Be My Eyes. (2023, 7 de agosto). *Introducing: Be My AI*. [https://www.bemyeyes.com/business/blog/introducing-be-my-ai/](https://www.bemyeyes.com/business/blog/introducing-be-my-ai/)
 1. Cabrera, M. (2025). *Población en situación de discapacidad en Uruguay: prevalencia y brechas en el acceso a derechos a partir del Censo 2023*. UNICEF, UNFPA y Ministerio de Desarrollo Social. [https://www.unicef.org/uruguay/media/14391/file](https://www.unicef.org/uruguay/media/14391/file)
@@ -126,6 +126,8 @@ Además de las fuentes anteriores, los siguientes documentos del repositorio del
 - Reentrenamiento del detector en la GPU V100, 15 de octubre de 2026, docs/mediciones/2026-10-15-reentreno-v100/.
 - Campaña de medición del zoom digital del modo ómnibus, 22 de octubre de 2026, docs/mediciones/2026-10-22-zoom-omnibus.md.
 - Tiempos del modo supermercado según la telemetría, 23 de noviembre de 2026, docs/mediciones/2026-11-23-telemetria-supermercado.md.
+- Comparación de detectores sobre las particiones de prueba, 30 de noviembre de 2026, docs/mediciones/2026-11-30-detector-prueba-v7/.
+- Pruebas con usuarios ciegos, 1 de diciembre de 2026, docs/mediciones/2026-12-01-pruebas-con-usuarios.md.
 - Informe del spike de visión local, docs/spike-vision-local.md.
 - Pruebas y decisiones, docs/pruebas-y-decisiones.md.
 - Bitácora de sesiones, docs/SESSION-LOG.md.
