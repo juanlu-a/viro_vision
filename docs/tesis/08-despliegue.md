@@ -14,7 +14,7 @@ Tabla 31: Herramientas del stack de despliegue.
 | Integración y entrega continua | GitHub Actions |
 | Distribución iOS | App Store Connect API · TestFlight |
 | Distribución Android | Paquete instalable (.apk) firmado en GitHub Actions; Google Play Console configurada y apagada |
-| Servicios de nube | Supabase (funciones en el borde, base de datos PostgreSQL y almacenamiento) |
+| Servicios de nube | Supabase \[66\] (funciones en el borde, base de datos PostgreSQL y almacenamiento) |
 | Dispositivo | Script de despliegue por SSH · servicio systemd · herramienta de acceso por Bluetooth |
 
 ## 8.2 Modelo de ramas y canales
@@ -61,7 +61,7 @@ Los artefactos se nombran con versión y número de compilación: un nombre gen�
 
 ## 8.6 Servicios de nube
 
-### 8.6.1 Función de proxy de visión
+### 8.6.1 Función del intermediario de visión
 
 Desplegada y activa desde el 2 de septiembre de 2026. Su diseño está descrito en la sec. 7.1.6. Desde el punto de vista del despliegue interesan tres aspectos:
 
@@ -81,7 +81,7 @@ El esquema se gestiona por migraciones que se agregan y no se editan. La migraci
 
 Desplegada el 12 de octubre de 2026, es la tercera función. Recibe las fotos del modo ómnibus (el cuadro en que se detectó cada ómnibus y cada recorte del cartel que leyó el OCR, sec. 7.6.4) y las guarda en un contenedor de almacenamiento privado, creado por su propia migración. El camino tiene tres pasos: el dispositivo guarda las imágenes y avisa por Bluetooth; la aplicación las baja por WiFi y registra en el momento un evento de telemetría con lo que leyó el OCR y la ruta de cada imagen; las imágenes quedan en cola en el teléfono y se suben cuando hay internet.
 
-Las rutas son deterministas: el evento es correcto aunque la imagen llegue una hora después, y ningún lado tiene que avisarle al otro dónde quedó nada. Como la telemetría, la función no exige sesión (ADR 0008) y aplica topes: cuatro archivos por pedido, 2 MB por archivo y sólo imágenes JPEG, verificadas por sus primeros bytes (docs/supabase.md). Es una herramienta de desarrollo y temporal, porque son fotos de la calle, con personas: a la fecha de este informe, las imágenes siguen almacenadas y se eliminarán antes de la versión final.
+Las rutas son deterministas: el evento es correcto aunque la imagen llegue una hora después, y ningún lado tiene que avisarle al otro dónde quedó nada. Como la telemetría, la función no exige sesión (ADR 0008) y aplica topes: cuatro archivos por pedido, 2 MB por archivo y sólo imágenes JPEG, verificadas por sus primeros bytes (docs/supabase.md). Es una herramienta de desarrollo, porque son fotos de la calle, con personas. A la fecha de este informe sigue habilitada y las imágenes siguen almacenadas, porque el equipo las usa para ampliar el conjunto de evaluación del modo ómnibus.
 
 Esas imágenes (cuadros completos y recortes del cartel) son datos personales en los términos de la Ley 18.331, porque pueden contener personas identificables y matrículas de vehículos \[107\]. Su finalidad es construir el conjunto de evaluación del modo ómnibus y revisar qué vio el sistema en cada anuncio (sec. 7.3.9); se guardan en el almacenamiento privado del proyecto en el servidor, al que sólo accede el equipo, y en el teléfono sólo se muestran en el modo desarrollo (sec. 7.6.4). Su uso se limita al desarrollo: la función debe deshabilitarse y las imágenes almacenadas eliminarse antes de cualquier versión pública.
 
@@ -149,6 +149,6 @@ Tabla 35: Estado del despliegue de cada componente.
 | Google Play | Configurado y apagado; pendiente de activar la cuenta de la tienda |
 | Intermediario de visión | Desplegado y activo |
 | Telemetría y base de datos | Desplegadas |
-| Evidencia del modo ómnibus (función y almacenamiento privado) | Desplegada desde el 12 de octubre de 2026; temporal: a la fecha de este informe las imágenes siguen almacenadas y se eliminarán antes de la versión final |
+| Evidencia del modo ómnibus (función y almacenamiento privado) | Desplegada desde el 12 de octubre de 2026; sigue habilitada para ampliar el conjunto de evaluación y debe retirarse, con sus imágenes, antes de cualquier versión pública |
 | Servicio del dispositivo | Instalado y operativo; la placa se reemplazó el 7 de noviembre de 2026 y funcionó con la misma tarjeta de memoria |
 | Imagen de tarjeta reproducible del dispositivo | Parcial: la tarjeta en uso no se instaló con el script |

@@ -6,27 +6,77 @@ Link al documento de desglose de tareas: [https://docs.google.com/spreadsheets/d
 
 Versión publicada de la planilla de entregables y del diagrama de Gantt: [https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml](https://docs.google.com/spreadsheets/d/e/2PACX-1vRhg-RdsfdYF0pMST3cAsK1wOmZePT0zolzU6X9hQr-yuZe5WpxKEaxqlODGqa9atDd0xkch3ctckb2/pubhtml)
 
+La Figura 26 es una captura del desglose de tareas de la planilla, con la épica, la subtarea, el estado de avance, la complejidad, el tiempo y el peso de cada tarea.
+
+<!-- imagen del Doc: figuras/planilla-desglose.png -->
+
+Figura 26: Desglose de tareas del proyecto en la planilla de trabajo.
+
+Fuente: planilla de desglose de tareas del equipo (sec. 13.1).
+
 ## 13.2 Gráficas y respuestas del formulario de relevamiento
 
 ### 13.2.1 Sección 1: Información general
 
-<!-- imagen del Doc -->
+Las Figuras 27 a 30 muestran las respuestas a las preguntas 1 a 4 del cuestionario.
 
 <!-- imagen del Doc -->
 
-<!-- imagen del Doc -->
+Figura 27: Vínculo de las personas encuestadas con la discapacidad visual (pregunta 1).
+
+Fuente: cuestionario del equipo \[76\].
 
 <!-- imagen del Doc -->
+
+Figura 28: Condición visual declarada por las personas encuestadas (pregunta 2).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 29: Rango de edad de las personas encuestadas (pregunta 3).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 30: Zona de residencia de las personas encuestadas (pregunta 4).
+
+Fuente: cuestionario del equipo \[76\].
 
 ### 13.2.2 Sección 2: Accesibilidad e independencia en Uruguay
 
-<!-- imagen del Doc -->
+Las Figuras 31 a 35 muestran las respuestas a las preguntas 5 a 9.
 
 <!-- imagen del Doc -->
 
-<!-- imagen del Doc -->
+Figura 31: Percepción de la accesibilidad de Uruguay para personas ciegas o con baja visión (pregunta 5).
+
+Fuente: cuestionario del equipo \[76\].
 
 <!-- imagen del Doc -->
+
+Figura 32: Grado de independencia percibido en la vida diaria en Uruguay (pregunta 6).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 33: Principales barreras para la independencia cotidiana (pregunta 7).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 34: Métodos y herramientas de accesibilidad que las personas encuestadas usan o conocen (pregunta 8).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 35: Confiabilidad percibida de las herramientas de accesibilidad disponibles (pregunta 9).
+
+Fuente: cuestionario del equipo \[76\].
 
 10\. ¿En qué situaciones sentís que más se necesita ayuda externa?
 
@@ -56,15 +106,43 @@ Tabla 46: Respuestas abiertas a la pregunta 10 del cuestionario.
 
 ### 13.2.3 Sección 3: Transporte público
 
-<!-- imagen del Doc -->
+Las Figuras 36 a 41 muestran las respuestas a las preguntas 11 a 16.
 
 <!-- imagen del Doc -->
 
-<!-- imagen del Doc -->
+Figura 36: Frecuencia de uso del transporte público (pregunta 11).
+
+Fuente: cuestionario del equipo \[76\].
 
 <!-- imagen del Doc -->
 
+Figura 37: Facilidad para identificar el ómnibus o la línea que se aproxima (pregunta 12).
+
+Fuente: cuestionario del equipo \[76\].
+
 <!-- imagen del Doc -->
+
+Figura 38: Formas de identificar la línea correcta al esperar un ómnibus (pregunta 13).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 39: Posibilidad de tomar un ómnibus sin compañía (pregunta 14).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 40: Frecuencia con que se necesita pedir ayuda para usar el transporte público (pregunta 15).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 41: Mayores problemas al usar el transporte público (pregunta 16).
+
+Fuente: cuestionario del equipo \[76\].
 
 17\. Contanos una situación difícil o incómoda que hayas vivido usando transporte público.
 
@@ -94,15 +172,35 @@ Tabla 47: Respuestas abiertas a la pregunta 17 del cuestionario.
 
 ### 13.2.4 Sección 4: Supermercados y compras
 
-<!-- imagen del Doc -->
+Las Figuras 42 a 44 muestran las respuestas a las preguntas 18 a 20.
 
 <!-- imagen del Doc -->
 
+Figura 42: Facilidad para hacer compras en un supermercado de forma independiente (pregunta 18).
+
+Fuente: cuestionario del equipo \[76\].
+
 <!-- imagen del Doc -->
+
+Figura 43: Formas de orientarse dentro de un supermercado (pregunta 19).
+
+Fuente: cuestionario del equipo \[76\].
+
+<!-- imagen del Doc -->
+
+Figura 44: Principales dificultades al hacer compras (pregunta 20).
+
+Fuente: cuestionario del equipo \[76\].
 
 ### 13.2.5 Sección 5: Posible herramienta de asistencia
 
+La Figura 45 muestra las respuestas a la pregunta 21.
+
 <!-- imagen del Doc -->
+
+Figura 45: Utilidad percibida de una herramienta que identifique ómnibus, productos y textos mediante audio (pregunta 21).
+
+Fuente: cuestionario del equipo \[76\].
 
 23\. Si querés que te contactemos para una entrevista breve o para ampliar tu respuesta, podés dejar tu nombre y contacto.
 
@@ -110,27 +208,43 @@ Tabla 47: Respuestas abiertas a la pregunta 17 del cuestionario.
 
 ## 13.3 Gráficas de análisis de protocolos de IoT
 
-Gráficas de la medición de protocolos descrita en la sec. 9.6. Fuente: mediciones del equipo.
+Gráficas de la medición de protocolos descrita en la sec. 9.6 (Figura 25 y Figuras 46 a 49).
 
 ### 13.3.1 Tiempo de ida y vuelta promedio por protocolo
 
+El tiempo de ida y vuelta promedio por protocolo se presenta en la Figura 25 (sec. 9.6).
+
+### 13.3.2 Latencia de subida y de bajada
+
 <!-- imagen del Doc -->
 
-### 13.3.2 RTT a lo largo del tiempo
+Figura 46: Latencia promedio de subida y de bajada por protocolo, en milisegundos.
 
-<!-- imagen del Doc -->
+Fuente: mediciones del equipo (sec. 9.6).
 
 ### 13.3.3 RTT según el tamaño de la imagen
 
 <!-- imagen del Doc -->
 
+Figura 47: Tiempo de ida y vuelta (RTT) según el tamaño de la imagen, por protocolo.
+
+Fuente: mediciones del equipo (sec. 9.6).
+
 ### 13.3.4 RTT según el tamaño del audio
 
 <!-- imagen del Doc -->
 
-### 13.3.5 Latencia de subida y de bajada
+Figura 48: Tiempo de ida y vuelta (RTT) según el tamaño del audio, por protocolo.
+
+Fuente: mediciones del equipo (sec. 9.6).
+
+### 13.3.5 RTT a lo largo del tiempo
 
 <!-- imagen del Doc -->
+
+Figura 49: Evolución del tiempo de ida y vuelta (RTT) por protocolo en las últimas 100 mediciones.
+
+Fuente: mediciones del equipo (sec. 9.6).
 
 ## 13.4 Entrevista a Luciano
 
@@ -280,11 +394,11 @@ El símbolo está formado por dos arcos que se encuentran en un vértice inferio
 
 La paleta combina un verde (Verde Lectura, #1FB57A), usado como color de acción, un azul (Azul Sensor, #1256D4), usado como color secundario, y un azul muy oscuro (Azul Profundo, #061D3A) para el texto y los fondos oscuros. Los colores se eligieron atendiendo a las relaciones de contraste exigidas por WCAG, criterio que se verifica de forma automatizada en la aplicación (sec. 9.7.1). Esa verificación mostró que no todos los colores del manual sirven como color de texto: el Azul Sensor sobre el Azul Profundo, por ejemplo, no alcanza el contraste mínimo, por lo que la interfaz usa variantes de la paleta que sí lo cumplen. La tipografía es Space Grotesk para los títulos e IBM Plex Sans para el texto, con un tamaño mínimo de 17 píxeles.
 
-A partir del manual se generaron los íconos de la aplicación para cada plataforma (Figura 26). En iOS el ícono se entrega sin esquinas redondeadas, porque el sistema aplica su propia máscara, y en Android el símbolo ocupa el 50% del lienzo en lugar del 64% que fija el manual, porque el sistema recorta los bordes del ícono. Los archivos fuente, en formato vectorial, se conservan en el repositorio (docs/brand/).
+A partir del manual se generaron los íconos de la aplicación para cada plataforma (Figura 50). En iOS el ícono se entrega sin esquinas redondeadas, porque el sistema aplica su propia máscara, y en Android el símbolo ocupa el 50% del lienzo en lugar del 64% que fija el manual, porque el sistema recorta los bordes del ícono. Los archivos fuente, en formato vectorial, se conservan en el repositorio (docs/brand/).
 
 <!-- imagen del Doc: figuras/icono-app-hd.png -->
 
-Figura 26: Ícono de la aplicación ViroVision.
+Figura 50: Ícono de la aplicación ViroVision.
 
 Fuente: manual de marca del proyecto (docs/brand/virovision-app-icon.svg).
 
@@ -391,23 +505,23 @@ Tabla 50: Configuración efectiva del reentrenamiento en la V100.
 
 Fuente: argumentos de entrenamiento guardados en los pesos de la corrida (best.pt). Las métricas por época están en docs/mediciones/2026-10-15-reentreno-v100/results.csv, y los pesos, fuera del repositorio por su tamaño, en poder del equipo.
 
-Las curvas de precisión, exhaustividad y F1 en función del umbral de confianza (Figuras 27, 28 y 29) complementan las figuras de la sec. 9.4.1.
+Las curvas de precisión, exhaustividad y F1 en función del umbral de confianza (Figuras 51, 52 y 53) complementan las figuras de la sec. 9.4.1.
 
 <!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxP_curve.png -->
 
-Figura 27: Precisión del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
+Figura 51: Precisión del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
 <!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxR_curve.png -->
 
-Figura 28: Exhaustividad del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
+Figura 52: Exhaustividad del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
 <!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxF1_curve.png -->
 
-Figura 29: F1 del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
+Figura 53: F1 del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
@@ -432,8 +546,6 @@ Tabla 51: Las diez mejores combinaciones de márgenes de recorte por lectura com
 | 0,18 | 0,06 | 0,06 | 0,896 | 0,714 | 0,833 |
 | 0,18 | 0,12 | 0,06 | 0,896 | 0,714 | 0,833 |
 
-
-
 Tabla 52: Las tres peores combinaciones de márgenes de recorte por lectura completa.
 
 | **Izquierdo** | **Derecho** | **Vertical** | **Número** | **Destino** | **Lectura completa** |
@@ -442,13 +554,7 @@ Tabla 52: Las tres peores combinaciones de márgenes de recorte por lectura comp
 | 0,00 | 0,18 | 0,24 | 0,812 | 0,679 | 0,729 |
 | 0,00 | 0,12 | 0,24 | 0,750 | 0,625 | 0,688 |
 
-La Tabla 53 aísla el efecto del margen vertical, promediado sobre el resto de la grilla.
-
-Tabla 53: Efecto aislado del margen vertical, promediado sobre el resto de la grilla.
-
-| **Margen vertical** | **0,06** | **0,12** | **0,18** | **0,24** |
-|---|---|---|---|---|
-| Lectura completa | 0,819 | 0,812 | 0,810 | 0,770 |
+El efecto aislado del margen vertical, promediado sobre el resto de la grilla, se presenta en la Tabla 24 (sec. 7.3.6).
 
 Valores adoptados en producción: izquierdo 0,18, derecho 0,06, vertical 0,06.
 
@@ -470,9 +576,9 @@ Los datos crudos y el método de cada campaña de medición se conservan en el r
 
 ## 13.10 Resultados completos de evaluación del pipeline de ómnibus
 
-Corridas guardadas sobre las mismas 117 imágenes del conjunto de evaluación. Se incluyen en la Tabla 54 para permitir la trazabilidad de las tablas de los capítulos 7 y 9.
+Corridas guardadas sobre las mismas 117 imágenes del conjunto de evaluación. Se incluyen en la Tabla 53 para permitir la trazabilidad de las tablas de los capítulos 7 y 9.
 
-Tabla 54: Resultados completos de las corridas de evaluación del pipeline de ómnibus.
+Tabla 53: Resultados completos de las corridas de evaluación del pipeline de ómnibus.
 
 | **Configuración** | **Cartel: precisión, exhaustividad y F1** | **Acierto del número** | **Destino** | **Lectura completa** | **Total p50** |
 |---|---|---|---|---|---|
@@ -489,35 +595,13 @@ Tabla 54: Resultados completos de las corridas de evaluación del pipeline de ó
 
 Definiciones utilizadas: para el cartel, un verdadero positivo es una imagen anotada con cartel presente en la que el sistema lo detecta; el acierto del número se calcula sobre las 48 imágenes con número esperado y el del destino sobre las 56 con destino esperado; la lectura completa exige acierto simultáneo en ambos campos.
 
-Resultado de referencia del 12 de octubre de 2026 (antes del reentrenamiento en la V100; los detectores posteriores se comparan en la sec. 9.4.1), con el código final del repositorio de visión y la regla de anunciar sólo lo que el catálogo conoce, se presenta en la Tabla 55.
-
-Tabla 55: Resultado vigente del pipeline de ómnibus (12 de octubre de 2026).
-
-| **Detector** | **Número** | **Destino** | **Lectura completa** | **Detección p50** |
-|---|---|---|---|---|
-| Dos etapas (ómnibus COCO más cartel de una clase) | 0,917 | 0,893 | 0,917 | 35 ms |
-| Una etapa, dos clases (entrenado en CPU) | 0,917 | 0,857 | 0,875 | 18 ms |
-
-Una sola imagen (el cuadro nocturno de la línea 109) mueve estas cifras unos dos puntos según la versión de las bibliotecas. Fuente: README del repositorio bus-banner-recognizer, sección *Results*.
+El resultado de referencia del 12 de octubre de 2026, con el código final del repositorio de visión y la regla de anunciar sólo lo que el catálogo conoce, es el de la Tabla 39 (sec. 9.4.2); los detectores posteriores se comparan en la sec. 9.4.1.
 
 ## 13.11 Estructura del conjunto de evaluación
 
-La Tabla 56 resume la estructura del conjunto de evaluación (sec. 9.2).
-
-Tabla 56: Estructura del conjunto de evaluación del pipeline de ómnibus.
-
-| **Propiedad** | **Valor** |
-|---|---|
-| Imágenes | 117 |
-| Con ómnibus presente | 102 |
-| Con cartel legible | 68 |
-| Con número esperado | 48 |
-| Con destino esperado | 56 |
-| Procedencia | Video 1: 32 · Video 2: 45 · Video 3: 26 · Conjunto de prueba de Roboflow: 14 |
+La composición del conjunto de evaluación se resume en la Tabla 36 (sec. 9.2).
 
 Columnas del archivo de verdad de terreno: identificador de imagen, número esperado, destino esperado, presencia de ómnibus, presencia de cartel y una nota con el texto literal del cartel cuando difiere de la denominación oficial.
-
-<!-- imagen del Doc -->
 
 ## 13.12 Circuito de audio: esquema y cálculos
 
@@ -555,9 +639,9 @@ Con los valores del circuito, R1 · R2 · C1 · C2 = 9,4 × 10⁻¹⁰ s² y R1 
 
 Ese cálculo supone que nada carga la salida del filtro. En el circuito real, la entrada del amplificador, de unos 18 kΩ (sec. 13.12.5), queda en paralelo con C2. Esa carga tiene dos efectos. En la banda de la voz forma un divisor con R1 y R2 que baja el nivel en unos 6,5 dB, 20 · log(18 / (18 + 20)), que es la misma reducción de ganancia que se calcula en la sec. 13.12.5. Y, medido respecto de ese nivel, el corte de −3 dB sube a unos 3,5 kHz, porque la carga amortigua la segunda etapa. A frecuencias altas la carga casi no influye, y la atenuación desde la entrada del filtro sigue siendo de unos 51,5 dB a 100 kHz.
 
-La Tabla 57 resume la atenuación del filtro en las frecuencias de interés, sin carga y con la entrada del amplificador, y la Figura 30 muestra la respuesta completa en los dos casos. Las dos son cálculos: la respuesta del circuito no se midió.
+La Tabla 54 resume la atenuación del filtro en las frecuencias de interés, sin carga y con la entrada del amplificador, y la Figura 54 muestra la respuesta completa en los dos casos. Las dos son cálculos: la respuesta del circuito no se midió.
 
-Tabla 57: Atenuación calculada del filtro de entrada del amplificador en las frecuencias de interés.
+Tabla 54: Atenuación calculada del filtro de entrada del amplificador en las frecuencias de interés.
 
 | **Frecuencia** | **Sin carga** | **Con la entrada del amplificador (18 kΩ)** | **Qué representa** |
 |---|---|---|---|
@@ -572,7 +656,7 @@ Las atenuaciones se miden desde la entrada del filtro. Con la carga, los 6,5 dB 
 
 <!-- imagen del Doc: figuras/filtro-audio-respuesta.png -->
 
-Figura 30: Respuesta en frecuencia calculada del filtro de entrada del amplificador, sin carga y con la entrada del amplificador, con la banda telefónica de la voz sombreada.
+Figura 54: Respuesta en frecuencia calculada del filtro de entrada del amplificador, sin carga y con la entrada del amplificador, con la banda telefónica de la voz sombreada.
 
 Fuente: elaboración propia (figuras/src/audio_circuit.py).
 
@@ -610,9 +694,9 @@ La política de credenciales que rige el paquete, con la regla transitoria del A
 
 ### 13.13.2 Vías de acceso y la regla que las ordena
 
-Existen cuatro formas de alcanzar el dispositivo, y no son equivalentes (Tabla 58).
+Existen cuatro formas de alcanzar el dispositivo, y no son equivalentes (Tabla 55).
 
-Tabla 58: Vías de acceso al dispositivo.
+Tabla 55: Vías de acceso al dispositivo.
 
 | **Vía** | **Cuándo sirve** | **Limitación** |
 |---|---|---|
