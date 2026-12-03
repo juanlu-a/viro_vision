@@ -5404,3 +5404,8 @@ tanda, 0 operaciones pendientes después).
 - Cuarta pasada de /doc_update_google: sin ediciones del equipo en el Doc ni comentarios nuevos del director (siguen
   abiertos los mismos 8). Publicadas 9 secciones (5.7, 9.8, 9.8.1, 9.8.2, 9.10.4, 10, 11.1, 11.3, 11.6) en una tanda,
   `ops=0` al verificar. Índice actualizado desde Chrome y uniformado con `toc_style.py`.
+- Comentarios abiertos del Doc, a pedido del usuario: se cerraron con «ok» los de Pancho (cita en las conclusiones y el
+  término «discapacidad visual»), los dos `[PENDIENTE]` de Magalí y el de Juan Lucas sobre el audio en 3.7 (ya cubierto).
+  Los dos «punto y seguido» del director ya estaban resueltos desde la cuenta del usuario. Verificado por la API: queda
+  abierto sólo el de Pancho «Se pueden hacer de nuevo estos diagramas» (arquitectura de cada modo), el único trabajo
+  pendiente, que Magalí ofreció hacer con la paleta de la marca.
