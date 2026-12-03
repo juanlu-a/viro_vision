@@ -208,21 +208,17 @@ Fuente: cuestionario del equipo \[76\].
 
 ## 13.3 Gráficas de análisis de protocolos de IoT
 
-Gráficas de la medición de protocolos descrita en la sec. 9.6 (Figuras 46 a 50).
+Gráficas de la medición de protocolos descrita en la sec. 9.6 (Figura 25 y Figuras 46 a 49).
 
 ### 13.3.1 Tiempo de ida y vuelta promedio por protocolo
 
-<!-- imagen del Doc -->
-
-Figura 46: Tiempo de ida y vuelta (RTT) promedio por protocolo, en milisegundos.
-
-Fuente: mediciones del equipo (sec. 9.6).
+El tiempo de ida y vuelta promedio por protocolo se presenta en la Figura 25 (sec. 9.6).
 
 ### 13.3.2 Latencia de subida y de bajada
 
 <!-- imagen del Doc -->
 
-Figura 47: Latencia promedio de subida y de bajada por protocolo, en milisegundos.
+Figura 46: Latencia promedio de subida y de bajada por protocolo, en milisegundos.
 
 Fuente: mediciones del equipo (sec. 9.6).
 
@@ -230,7 +226,7 @@ Fuente: mediciones del equipo (sec. 9.6).
 
 <!-- imagen del Doc -->
 
-Figura 48: Tiempo de ida y vuelta (RTT) según el tamaño de la imagen, por protocolo.
+Figura 47: Tiempo de ida y vuelta (RTT) según el tamaño de la imagen, por protocolo.
 
 Fuente: mediciones del equipo (sec. 9.6).
 
@@ -238,7 +234,7 @@ Fuente: mediciones del equipo (sec. 9.6).
 
 <!-- imagen del Doc -->
 
-Figura 49: Tiempo de ida y vuelta (RTT) según el tamaño del audio, por protocolo.
+Figura 48: Tiempo de ida y vuelta (RTT) según el tamaño del audio, por protocolo.
 
 Fuente: mediciones del equipo (sec. 9.6).
 
@@ -246,7 +242,7 @@ Fuente: mediciones del equipo (sec. 9.6).
 
 <!-- imagen del Doc -->
 
-Figura 50: Evolución del tiempo de ida y vuelta (RTT) por protocolo en las últimas 100 mediciones.
+Figura 49: Evolución del tiempo de ida y vuelta (RTT) por protocolo en las últimas 100 mediciones.
 
 Fuente: mediciones del equipo (sec. 9.6).
 
@@ -398,11 +394,11 @@ El símbolo está formado por dos arcos que se encuentran en un vértice inferio
 
 La paleta combina un verde (Verde Lectura, #1FB57A), usado como color de acción, un azul (Azul Sensor, #1256D4), usado como color secundario, y un azul muy oscuro (Azul Profundo, #061D3A) para el texto y los fondos oscuros. Los colores se eligieron atendiendo a las relaciones de contraste exigidas por WCAG, criterio que se verifica de forma automatizada en la aplicación (sec. 9.7.1). Esa verificación mostró que no todos los colores del manual sirven como color de texto: el Azul Sensor sobre el Azul Profundo, por ejemplo, no alcanza el contraste mínimo, por lo que la interfaz usa variantes de la paleta que sí lo cumplen. La tipografía es Space Grotesk para los títulos e IBM Plex Sans para el texto, con un tamaño mínimo de 17 píxeles.
 
-A partir del manual se generaron los íconos de la aplicación para cada plataforma (Figura 51). En iOS el ícono se entrega sin esquinas redondeadas, porque el sistema aplica su propia máscara, y en Android el símbolo ocupa el 50% del lienzo en lugar del 64% que fija el manual, porque el sistema recorta los bordes del ícono. Los archivos fuente, en formato vectorial, se conservan en el repositorio (docs/brand/).
+A partir del manual se generaron los íconos de la aplicación para cada plataforma (Figura 50). En iOS el ícono se entrega sin esquinas redondeadas, porque el sistema aplica su propia máscara, y en Android el símbolo ocupa el 50% del lienzo en lugar del 64% que fija el manual, porque el sistema recorta los bordes del ícono. Los archivos fuente, en formato vectorial, se conservan en el repositorio (docs/brand/).
 
 <!-- imagen del Doc: figuras/icono-app-hd.png -->
 
-Figura 51: Ícono de la aplicación ViroVision.
+Figura 50: Ícono de la aplicación ViroVision.
 
 Fuente: manual de marca del proyecto (docs/brand/virovision-app-icon.svg).
 
@@ -509,23 +505,23 @@ Tabla 50: Configuración efectiva del reentrenamiento en la V100.
 
 Fuente: argumentos de entrenamiento guardados en los pesos de la corrida (best.pt). Las métricas por época están en docs/mediciones/2026-10-15-reentreno-v100/results.csv, y los pesos, fuera del repositorio por su tamaño, en poder del equipo.
 
-Las curvas de precisión, exhaustividad y F1 en función del umbral de confianza (Figuras 52, 53 y 54) complementan las figuras de la sec. 9.4.1.
+Las curvas de precisión, exhaustividad y F1 en función del umbral de confianza (Figuras 51, 52 y 53) complementan las figuras de la sec. 9.4.1.
 
 <!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxP_curve.png -->
 
-Figura 52: Precisión del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
+Figura 51: Precisión del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
 <!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxR_curve.png -->
 
-Figura 53: Exhaustividad del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
+Figura 52: Exhaustividad del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
 <!-- imagen del Doc: ../mediciones/2026-10-15-reentreno-v100/BoxF1_curve.png -->
 
-Figura 54: F1 del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
+Figura 53: F1 del detector reentrenado en función del umbral de confianza, sobre la partición de validación.
 
 Fuente: elaboración propia, a partir de los registros de entrenamiento de Ultralytics.
 
@@ -643,7 +639,7 @@ Con los valores del circuito, R1 · R2 · C1 · C2 = 9,4 × 10⁻¹⁰ s² y R1 
 
 Ese cálculo supone que nada carga la salida del filtro. En el circuito real, la entrada del amplificador, de unos 18 kΩ (sec. 13.12.5), queda en paralelo con C2. Esa carga tiene dos efectos. En la banda de la voz forma un divisor con R1 y R2 que baja el nivel en unos 6,5 dB, 20 · log(18 / (18 + 20)), que es la misma reducción de ganancia que se calcula en la sec. 13.12.5. Y, medido respecto de ese nivel, el corte de −3 dB sube a unos 3,5 kHz, porque la carga amortigua la segunda etapa. A frecuencias altas la carga casi no influye, y la atenuación desde la entrada del filtro sigue siendo de unos 51,5 dB a 100 kHz.
 
-La Tabla 54 resume la atenuación del filtro en las frecuencias de interés, sin carga y con la entrada del amplificador, y la Figura 55 muestra la respuesta completa en los dos casos. Las dos son cálculos: la respuesta del circuito no se midió.
+La Tabla 54 resume la atenuación del filtro en las frecuencias de interés, sin carga y con la entrada del amplificador, y la Figura 54 muestra la respuesta completa en los dos casos. Las dos son cálculos: la respuesta del circuito no se midió.
 
 Tabla 54: Atenuación calculada del filtro de entrada del amplificador en las frecuencias de interés.
 
@@ -660,7 +656,7 @@ Las atenuaciones se miden desde la entrada del filtro. Con la carga, los 6,5 dB 
 
 <!-- imagen del Doc: figuras/filtro-audio-respuesta.png -->
 
-Figura 55: Respuesta en frecuencia calculada del filtro de entrada del amplificador, sin carga y con la entrada del amplificador, con la banda telefónica de la voz sombreada.
+Figura 54: Respuesta en frecuencia calculada del filtro de entrada del amplificador, sin carga y con la entrada del amplificador, con la banda telefónica de la voz sombreada.
 
 Fuente: elaboración propia (figuras/src/audio_circuit.py).
 
