@@ -338,7 +338,7 @@ El 7 de noviembre de 2026 la Zero 2 W en uso volvió a dañarse y se reemplazó 
 
 ## 7.3 El pipeline de reconocimiento de líneas de ómnibus
 
-Este pipeline es el componente de mayor complejidad técnica del proyecto y el único que se desarrolló en un repositorio propio (bus-banner-recognizer), porque su ciclo de trabajo (construir el conjunto de datos, entrenar, evaluar y exportar) es independiente del de la aplicación. El dispositivo lo utiliza como una dependencia instalable.
+Este pipeline es el componente de mayor complejidad técnica del proyecto y el único que se desarrolló en un repositorio propio (bus-banner-recognizer), porque su ciclo de trabajo (construir el conjunto de datos, entrenar, evaluar y exportar) es independiente del de la aplicación. Es un paquete de Python que opera sobre las imágenes con NumPy \[63\] y gestiona sus dependencias con uv \[64\], y el dispositivo lo utiliza como una dependencia instalable.
 
 ### 7.3.1 Estructura general
 
@@ -537,7 +537,7 @@ La primera ejecución del pipeline completo sobre la placa reveló cinco defecto
 
 ### 7.3.12 Los anuncios pregrabados
 
-El dispositivo no sintetiza voz en el modo ómnibus: reproduce archivos de audio pregrabados almacenados en su tarjeta de memoria. Son 386 archivos, 147 de números de línea y 239 de destinos, generados a partir del catálogo con una voz en español, a 175 palabras por minuto, en formato WAV monoaural de 22 kHz y 16 bits. Se generaron el 14 de septiembre de 2026 con el catálogo de ese momento, y la diferencia con el catálogo actual, de 145 números y 257 destinos (sec. 7.3.3), no se analizó. Cuando el destino confirmado no tiene archivo, el dispositivo dice sólo el número; el evento que envía por BLE lleva igual el destino, de modo que con la salida en el teléfono la línea se dice completa. Los avisos de sistema son archivos aparte, con la misma voz y el mismo formato (sec. 7.5.4).
+El dispositivo no sintetiza voz en el modo ómnibus: reproduce archivos de audio pregrabados almacenados en su tarjeta de memoria. Son 386 archivos, generados a partir del catálogo con una voz en español, a 175 palabras por minuto, en formato WAV monoaural de 22 kHz y 16 bits: 145 números de línea, que coinciden uno a uno con los del catálogo (sec. 7.3.3), dos avisos genéricos (“Se acerca un ómnibus” y “Ómnibus sin número”) y 239 destinos. Los 257 destinos del catálogo se reducen a 240 nombres de archivo, porque 16 destinos aparecen escritos de dos o tres maneras que sólo difieren en la puntuación o los espacios (por ejemplo “PTA.CARRETAS” y “PTA CARRETAS”) y comparten el mismo audio. Los archivos se generaron el 14 de septiembre de 2026, y el único destino que entró al catálogo después, el cartel FUERA DE SERVICIO (6 de octubre de 2026), no tiene audio. Cuando el destino confirmado no tiene archivo, el dispositivo dice sólo el número; el evento que envía por BLE lleva igual el destino, de modo que con la salida en el teléfono la línea se dice completa. Los avisos de sistema son archivos aparte, con la misma voz y el mismo formato (sec. 7.5.4).
 
 Se optó por audio pregrabado porque un anuncio que depende de la nube para generarse dejaría de funcionar justamente sin conexión, lo que contradice el ADR 0001. El mismo criterio se aplica a los avisos de sistema (sec. 7.5.4).
 
