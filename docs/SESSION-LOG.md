@@ -5400,4 +5400,4 @@ tanda, 0 operaciones pendientes después).
   peso incluía unos lentes Ray-Ban Meta usados para grabar la prueba para la defensa, y la línea llega después de la
   presencia porque lejos el cartel no es legible (haría falta una cámara mejor, sin el detector en el sensor). En 9.8
   (intro, 9.8.1 y 9.8.2: se corrige «prefirió el aviso más cerca» por su pedido de la línea antes), 9.10.4, cap. 10,
-  11.1, 11.3, 11.6 y un agregado en el registro de la prueba. Pendiente: publicar en el Doc.
+  11.1, 11.3, 11.6 y un agregado en el registro de la prueba. Los dos participantes consintieron la grabación (en 5.7).
