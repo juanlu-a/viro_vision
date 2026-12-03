@@ -5409,3 +5409,11 @@ tanda, 0 operaciones pendientes después).
   Los dos «punto y seguido» del director ya estaban resueltos desde la cuenta del usuario. Verificado por la API: queda
   abierto sólo el de Pancho «Se pueden hacer de nuevo estos diagramas» (arquitectura de cada modo), el único trabajo
   pendiente, que Magalí ofreció hacer con la paleta de la marca.
+- Diagramas de cada modo (pedido de Pancho en el Doc): `docs/tesis/figuras/src/mode_diagrams.py` dibuja, con la
+  paleta y las fuentes de la marca, qué hace el dispositivo, la aplicación y la nube en cada modo, qué se envían, por
+  qué enlace (BLE, WiFi o internet) y con qué contenido. Reemplazan a las Figuras 20 (ómnibus, sec. 7.3.1) y 22
+  (supermercado, sec. 7.4.1), con epígrafes y párrafos reescritos y una cita en 7.1.3; el usuario los aprobó, sin la
+  nota «funciona sin internet» del de ómnibus. Publicados en el Doc: tres secciones, las imágenes viejas (que sólo
+  estaban en el Doc) borradas y las nuevas puestas con `img_insert.py`, la lista de figuras corregida a mano y el
+  índice actualizado desde Chrome y uniformado con `toc_style.py`; `ops=0` al verificar. Pendiente: cerrar con «ok»
+  el comentario de Pancho si el usuario lo pide.
