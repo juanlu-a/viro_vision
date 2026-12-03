@@ -1,6 +1,6 @@
 {
-  "main_sha": "a65f98a",
-  "published_sha": "f1808b3105458019bf98f182e494c5d18800616d",
+  "main_sha": "79fb561",
+  "published_sha": "611813c12a7a19bc29092466263daa6dbdbf4e1b",
   "date": "2026-12-02",
-  "note": "Third pass of /doc_update_google (2026-12-02): user tests with blind participants (new 9.8, old 9.8/9.9 renumbered to 9.9/9.10), November 29 street test, case v0.33 and the spoken-null fix. No team edits in the Doc and no new director comments. Backup of the Doc before the first run: 'RESPALDO 2026-11-25 antes de doc_update_google' in the owner's Drive. Updated by /doc_update_google."
+  "note": "Fourth pass of /doc_update_google (2026-12-02): Gabriela's follow-up voice messages, team context on the user test (earpiece, weight with the recording glasses, early line announcement) and participant consent to the recording. Nine sections replaced (5.7, 9.8, 9.8.1, 9.8.2, 9.10.4, 10, 11.1, 11.3, 11.6); no team edits in the Doc and no new director comments. Backup of the Doc before the first run: 'RESPALDO 2026-11-25 antes de doc_update_google' in the owner's Drive. Updated by /doc_update_google."
 }

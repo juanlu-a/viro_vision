@@ -5401,3 +5401,6 @@ tanda, 0 operaciones pendientes después).
   presencia porque lejos el cartel no es legible (haría falta una cámara mejor, sin el detector en el sensor). En 9.8
   (intro, 9.8.1 y 9.8.2: se corrige «prefirió el aviso más cerca» por su pedido de la línea antes), 9.10.4, cap. 10,
   11.1, 11.3, 11.6 y un agregado en el registro de la prueba. Los dos participantes consintieron la grabación (en 5.7).
+- Cuarta pasada de /doc_update_google: sin ediciones del equipo en el Doc ni comentarios nuevos del director (siguen
+  abiertos los mismos 8). Publicadas 9 secciones (5.7, 9.8, 9.8.1, 9.8.2, 9.10.4, 10, 11.1, 11.3, 11.6) en una tanda,
+  `ops=0` al verificar. Índice actualizado desde Chrome y uniformado con `toc_style.py`.
