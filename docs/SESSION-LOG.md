@@ -5437,3 +5437,21 @@ tanda, 0 operaciones pendientes después).
   la guía de Sony sin citar; Tablas 53, 55 y 56 del anexo duplican tablas del cuerpo; 23 imágenes del anexo sin
   número; la diferencia de 147 y 145 números de línea; el título «8.6.1 Función de proxy de visión»; la fecha del
   46,9% de la planilla; borrar las fotos de evidencia antes de la versión final, como dice el texto.
+
+## 2026-12-03: pendientes de la tesis resueltos antes de pasársela al director
+
+- Bibliografía: 26 entradas sin enlace recibieron su DOI o URL oficial (verificados); ningún enlace existente estaba
+  caído. Siguen sin enlace la 76 (el formulario propio), la 89 (Levenshtein), la 90 (Ratcliff) y la 94 (Lee). Por
+  decisión del equipo no se agregan fechas de consulta. NumPy, uv, Expo, Supabase y la guía de Sony quedaron citadas.
+- Anexo: se sacaron las Tablas 53, 55 y 56, que repetían las 24, 39 y 36 (se citan éstas; las siguientes se
+  renumeraron a 53, 54 y 55). Las 25 imágenes del anexo que no tenían número llevan epígrafe y fuente (Figuras 27 a
+  50); la captura de la planilla, que había quedado suelta al final de 13.11, pasó a 13.1 como Figura 26
+  (`figuras/planilla-desglose.png`), y las imágenes de 13.3.2 y 13.3.5 estaban cruzadas respecto de sus títulos, por
+  lo que se intercambiaron los títulos. Las figuras siguientes pasan a ser la 51 a la 55.
+- 7.3.12: la diferencia de 147 y 145 se explicó: los 147 audios «de números» incluyen los dos avisos genéricos; los
+  145 números coinciden uno a uno con el catálogo, los 257 destinos dan 240 archivos (16 escritos de varias maneras) y
+  el único sin audio es FUERA DE SERVICIO, que entró al catálogo el 6 de octubre.
+- 8.6.1 pasa a llamarse «Función del intermediario de visión».
+- Evidencia: el equipo decidió no deshabilitarla antes de la versión final, porque la sigue usando para ampliar el
+  conjunto de evaluación; el texto (6.7, 8.6.3 y la tabla de 8.8) dice ahora que se retira antes de cualquier versión
+  pública. El 46,9% de la planilla queda sin fecha.
