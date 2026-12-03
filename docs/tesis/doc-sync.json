@@ -1,6 +1,6 @@
 {
-  "main_sha": "a65f98a",
-  "published_sha": "f1808b3105458019bf98f182e494c5d18800616d",
+  "main_sha": "79fb561",
+  "published_sha": "f5e6ab066a78a6e59b091147d9ea97c3e02da399",
   "date": "2026-12-02",
-  "note": "Third pass of /doc_update_google (2026-12-02): user tests with blind participants (new 9.8, old 9.8/9.9 renumbered to 9.9/9.10), November 29 street test, case v0.33 and the spoken-null fix. No team edits in the Doc and no new director comments. Backup of the Doc before the first run: 'RESPALDO 2026-11-25 antes de doc_update_google' in the owner's Drive. Updated by /doc_update_google."
+  "note": "Fifth pass of /doc_update_google (2026-12-02): new mode diagrams for figures 20 (bus) and 22 (supermarket) with their captions and paragraphs (7.1.3, 7.3.1, 7.4.1); the old Doc-only images were removed and the repo figures inserted with img_insert.py. Backup of the Doc before the first run: 'RESPALDO 2026-11-25 antes de doc_update_google' in the owner's Drive. Updated by /doc_update_google."
 }
