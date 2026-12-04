@@ -397,3 +397,60 @@ def test_volume_on_a_board_without_a_mixer_says_so(loop):
     core.write_control(b'{"cmd":"volume","value":40}')
     loop.run_until_complete(_drain(loop))
     assert [e["msg"] for e in n.events()] == ["this device has no volume control"]
+
+
+class CameraSwitch:
+    """Records what the core asks of `Camera.set_active`, in order."""
+
+    def __init__(self):
+        self.calls: list[bool] = []
+
+    def __call__(self, active: bool) -> None:
+        self.calls.append(active)
+
+
+def test_the_camera_streams_in_a_mode_and_stops_in_idle(loop):
+    """2026-11-07: streaming in idle cost 0.9 W of the board's 2.2 W, all of it heat inside the case,
+    for frames nobody read. Any mode streams (supermarket needs its photo now); idle does not."""
+    switch = CameraSwitch()
+    core = Core(loop, lambda: {}, None, lambda n: b"", Notifications(), camera_active=switch)
+    core.sync_camera()
+    _until(loop, lambda: switch.calls == [False])
+    core.from_button(2)
+    _until(loop, lambda: switch.calls[-1:] == [True])
+    core.button_long_press()
+    _until(loop, lambda: len(switch.calls) == 3 and switch.calls[-1] is False)
+
+
+def test_entering_bus_mode_streams_before_the_watcher_starts_and_leaving_pauses_after_it_stops(loop):
+    """The watcher's frame loop on a stopped stream gets no frames: the camera has to be on before
+    `start` and only go off once `stop` has returned."""
+    order: list[str] = []
+
+    class Bus:
+        audio_target = "device"
+
+        def start(self):
+            order.append("start")
+            return True
+
+        def stop(self):
+            order.append("stop")
+
+    core = Core(loop, lambda: {}, None, lambda n: b"", Notifications(), camera_active=lambda on: order.append(f"camera {on}"))
+    core.attach_bus(Bus())
+    core.from_button(1)
+    _until(loop, lambda: order == ["camera True", "start"])
+    core.button_long_press()
+    _until(loop, lambda: order[2:] == ["stop", "camera False"])
+
+
+def test_the_camera_follows_the_mode_at_the_moment_it_is_applied(loop):
+    """Two mode changes run on two executor threads in no guaranteed order. Each one reads the mode
+    when it runs, so whichever runs last leaves the camera as the CURRENT mode wants it."""
+    switch = CameraSwitch()
+    core = Core(loop, lambda: {}, None, lambda n: b"", Notifications(), camera_active=switch)
+    core.from_button(2)
+    core.button_long_press()
+    _until(loop, lambda: len(switch.calls) == 2)
+    assert switch.calls[-1] is False

@@ -34,6 +34,9 @@ CLOSE_TIMEOUT_S = 10.0
 healthy camera takes well under a second; a jammed one can block in `stop()` forever, and it does it
 **holding the capture lock**, so every photo after it waits in silence (2026-09-23: the phone got
 nothing, not even an error, and bus mode got no frames)."""
+SETTLE_FRAMES = 6
+"""Frames thrown away after waking a paused camera for a single photo, so exposure and white balance
+have converged before the one that is kept (~0.4 s at WATCH_FPS)."""
 
 
 def _exit_for_systemd() -> None:
@@ -77,6 +80,15 @@ class Camera:
         self._lock = threading.Lock()
         # What to do when the sensor will not even close. Injectable so the tests do not exit.
         self._give_up = _exit_for_systemd
+        # Whether the sensor should be streaming (2026-11-07). Streaming at WATCH_FPS with the
+        # detector running in the sensor cost 0.9 W of the board's 2.2 W measured at the battery, all
+        # of it heat inside a closed case, while idle and nobody looking at a frame. The owner of the
+        # modes turns it off in idle (`set_active`); the camera stays configured and the detector
+        # stays loaded in the sensor, so turning it back on is a `start()`, not a reload.
+        self._active = True
+        # True while the stream is stopped because of `_active`. Separate from `_picam` being None,
+        # which means the camera itself is gone (failed, restarting) and `available` turns false.
+        self._paused = False
 
     @property
     def available(self) -> bool:
@@ -133,16 +145,20 @@ class Camera:
                     )
                 )
             picam.options["quality"] = self._quality
-            picam.start()
+            # A restart while idle reopens the sensor without streaming: it was paused before it.
+            if self._active:
+                picam.start()
+            self._paused = not self._active
             self._picam = picam
             log.info(
-                "camera ready: sensor %dx%d (mode %s) → %dx%d, JPEG q%d%s",
+                "camera ready: sensor %dx%d (mode %s) → %dx%d, JPEG q%d%s%s",
                 width,
                 height,
                 "x".join(str(v) for v in picam.camera_configuration().get("raw", {}).get("size", ("?",))),
                 *size,
                 self._quality,
                 ", detector in the sensor" if self._imx500 is not None else "",
+                "" if self._active else ", paused",
             )
             return True
         except Exception as exc:  # picamera2 throws all sorts of things when no camera is attached
@@ -174,6 +190,39 @@ class Camera:
             return None
 
     @property
+    def active(self) -> bool:
+        return self._active
+
+    def set_active(self, active: bool) -> None:
+        """Starts or stops the stream (2026-11-07). Stopped, the sensor neither delivers frames nor
+        runs the detector, and the Pi does not process them: see `_active`. Idempotent, and remembered
+        across restarts and a start still in progress.
+
+        A stop that does not return in CLOSE_TIMEOUT_S is a jammed sensor, handled like a close that
+        does not return: the process ends so systemd can start a clean one."""
+        with self._lock:
+            self._active = active
+            picam = self._picam
+            if picam is None or self._paused == (not active):
+                return
+            if active:
+                try:
+                    picam.start()
+                except Exception as exc:  # noqa: BLE001 — reopening is the one recovery there is
+                    log.error("the camera did not resume (%s); reopening it", exc)
+                    self._restart()
+                    return
+                self._paused = False
+                log.info("camera: streaming")
+            elif self._stop_stream(picam):
+                self._paused = True
+                log.info("camera: paused while idle")
+            else:
+                log.critical("the camera did not stop in %.0f s; restarting the daemon to free it", CLOSE_TIMEOUT_S)
+                self._picam = None
+                self._give_up()
+
+    @property
     def sensor(self):
         """The IMX500 handle, or None when no model was loaded. Bus mode asks this before starting."""
         return self._imx500
@@ -189,6 +238,9 @@ class Camera:
         camera that stopped delivering watches the clock from outside and calls `restart`."""
         if self._picam is None:
             raise CameraNotReady("the camera is still starting" if self.starting else "camera not started")
+        if self._paused:
+            # Would wait forever: a stopped stream delivers nothing. The frame loop retries.
+            raise CameraNotReady("the camera is paused")
         return self._picam.capture_request()
 
     def restart(self) -> None:
@@ -249,8 +301,16 @@ class Camera:
                 raise RuntimeError("camera not started")
             result: dict = {}
 
+            # Paused (idle): woken for this one photo and paused again after it. Bus and supermarket
+            # modes keep it streaming, so this is the rare path: a photo asked for outside a mode.
+            woken = self._paused
+
             def capture():
                 try:
+                    if woken:
+                        picam.start()
+                        for _ in range(SETTLE_FRAMES):
+                            picam.capture_metadata()
                     buffer = io.BytesIO()
                     picam.capture_file(buffer, format="jpeg")
                     result["jpeg"] = buffer.getvalue()
@@ -268,6 +328,10 @@ class Camera:
                 log.error("capture failed: %s; restarting the camera", result["error"])
                 self._restart()
                 raise result["error"]
+            if woken and not self._stop_stream(picam):
+                log.critical("the camera did not stop in %.0f s; restarting the daemon to free it", CLOSE_TIMEOUT_S)
+                self._picam = None
+                self._give_up()
             return result["jpeg"]
         finally:
             self._lock.release()
@@ -287,6 +351,21 @@ class Camera:
             self._give_up()
             return
         self.start()
+
+    @staticmethod
+    def _stop_stream(picam) -> bool:
+        """`picam.stop()` with a deadline, in its own thread, for the same reason as `_close`."""
+
+        def stop():
+            try:
+                picam.stop()
+            except Exception as exc:  # noqa: BLE001
+                log.warning("while stopping the camera: %s", exc)
+
+        stopper = threading.Thread(target=stop, name="camera-stop", daemon=True)
+        stopper.start()
+        stopper.join(CLOSE_TIMEOUT_S)
+        return not stopper.is_alive()
 
     @staticmethod
     def _close(picam) -> bool:

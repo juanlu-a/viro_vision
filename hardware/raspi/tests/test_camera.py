@@ -221,3 +221,81 @@ def test_without_a_camera_there_is_nothing_to_zoom():
     c = Camera()
     assert c.zoom_bounds() is None
     c.set_zoom((0, 0, 10, 10))  # no camera: nothing to do, and no crash
+
+
+class PausablePicam(FakePicamera2):
+    """Records the stream's starts and stops, and the frames thrown away before a photo."""
+
+    def __init__(self, camera_num=None):
+        super().__init__(camera_num)
+        self.events: list[str] = []
+
+    def start(self):
+        self.events.append("start")
+
+    def stop(self):
+        self.events.append("stop")
+
+    def capture_metadata(self):
+        self.events.append("frame")
+        return {}
+
+    def capture_file(self, buffer, format):
+        self.events.append("photo")
+        buffer.write(b"\xff\xd8JPEG")
+
+
+def paused_camera():
+    c = Camera()
+    c._picam = picam = PausablePicam()
+    c.set_active(False)
+    return c, picam
+
+
+def test_idle_stops_the_stream_and_a_mode_resumes_it():
+    """2026-11-07: streaming in idle was 0.9 W of heat inside the case. Stopping keeps the camera
+    configured (`available` stays true: the app must not hear "no camera") and is idempotent."""
+    c, picam = paused_camera()
+    c.set_active(False)
+    assert picam.events == ["stop"] and c.available and not c.active
+    c.set_active(True)
+    c.set_active(True)
+    assert picam.events == ["stop", "start"] and c.active
+
+
+def test_a_paused_camera_refuses_frames_instead_of_blocking_on_them():
+    """A stopped stream delivers nothing: `capture_request` would wait forever."""
+    from virovision.camera import CameraNotReady
+
+    c, _ = paused_camera()
+    with pytest.raises(CameraNotReady, match="paused"):
+        c.capture_request()
+
+
+def test_a_photo_while_idle_wakes_the_camera_lets_it_settle_and_pauses_it_again():
+    c, picam = paused_camera()
+    assert c.capture_jpeg(timeout_s=1) == b"\xff\xd8JPEG"
+    assert picam.events == ["stop", "start"] + ["frame"] * camera.SETTLE_FRAMES + ["photo", "stop"]
+    assert not c.active
+
+
+def test_a_restart_while_idle_reopens_the_sensor_without_streaming(picamera2, monkeypatch):
+    """The watchdog or a hung photo can restart the camera in idle: it must come back paused."""
+    started = []
+    monkeypatch.setattr(picamera2, "start", lambda self: started.append(True))
+    c = Camera()
+    c.set_active(False)
+    assert c.start() and started == []
+    c.restart()
+    assert c.available and started == []
+    with pytest.raises(camera.CameraNotReady, match="paused"):
+        c.capture_request()
+
+
+def test_a_stream_that_will_not_stop_ends_the_process(monkeypatch):
+    monkeypatch.setattr(camera, "CLOSE_TIMEOUT_S", 0.2)
+    c = with_picam("will not close")
+    gave_up = threading.Event()
+    c._give_up = gave_up.set
+    c.set_active(False)
+    assert gave_up.is_set() and not c.available

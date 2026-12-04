@@ -5459,3 +5459,57 @@ tanda, 0 operaciones pendientes después).
   remite a la Figura 25 y las figuras siguientes pasan a ser la 46 a la 54. En el Doc, la respuesta de la Tabla 47
   que nombraba líneas, lugar de trabajo y barrios quedó anonimizada como en el repo (la sección 13.2.3 el script no
   la sincroniza). Publicado hasta `ops=0`, lista de figuras corregida a mano, índice actualizado y uniformado.
+
+## 2026-12-04: la presentación de la defensa
+
+- La presentación de la defensa es un único Google Slides, «ViroVision: defensa del proyecto», con 40 láminas y
+  notas del orador (id `1GcSAMO19HqrY_v9DY6sysQZByg6axVz-n5iIpZM3qbA`). Se edita en el lugar con el conector de
+  Slides, igual que el Doc oficial; el equipo también la edita a mano, así que antes de cada cambio se relee. Los
+  ocho borradores anteriores («[borrador descartado N]», de cuando se re-subía un .pptx por cada cambio) se mandaron a
+  la papelera de Drive.
+- **Criterios del usuario**: colores y tipografía del manual de marca; tono descriptivo, sin vender ni frases armadas;
+  sin fuentes al pie (van en las notas); poco texto y sin jerga («la cámara», no IMX500 en todas partes, aunque los
+  componentes se nombran una vez); diagramas en blanco sobre el fondo azul, nunca en un recuadro blanco; los desafíos
+  se cuentan donde corresponden en el relato (sin internet → cámara con IA; audio → amplificador → filtro; app → BLE
+  porque con el teléfono bloqueado no hay pedidos por WiFi), no en una lámina de «problemas».
+- **Correcciones de contenido**: la app ya está en Android (no es trabajo futuro); el supermercado sin conexión no hace
+  falta como trabajo futuro; «falta medir el ómnibus con números» era falso; la Pi Zero 2 W costó 99,95 USD en
+  Uruguay (unos 15 USD afuera).
+- **Láminas nuevas o rehechas**: criterios de diseño con latencia (3 a 4 s por producto), costo (≈211 USD frente a más
+  de 4.000) y uso diario; elección de la placa en tarjetas con ventajas y desventajas (la Raspberry Pi resaltada);
+  el circuito del audio en blanco sobre azul (regenerado con schemdraw desde `docs/tesis/figuras/src/audio_circuit.py`);
+  primer entrenamiento del detector en CPU (140 fotos, 40 épocas: precisión 0,84, recall 0,67, mAP 0,39 en el test de
+  la v6) y la comparación con el reentrenamiento en la V100 (395 fotos, 120 épocas) sobre las mismas 32 fotos de
+  prueba (Tabla 38: recall 0,77 frente a 0,57).
+- **El despiece animado** (lámina 11): un GIF que abre la carcasa v0.33 y termina exactamente en la figura del
+  despiece con sus flechas. Sale de una copia de `via_clara_v0_33_guide.scad` con el desplazamiento de las mitades
+  como parámetro y la misma cámara ortográfica que `export.sh` usa para `img/guide/exploded.png` (dirección
+  0,25/−0,55/1, distancia 480, centro x = 10); el último cuadro coincide con `docs/tesis/figuras/carcasa-despiece.png`
+  (recorte 295,147 de la vista de 1800×1000). Se eligió GIF y no video: el video de Drive tarda en cargar al llegar a
+  la lámina y el conector no lo puede insertar (`createVideo` da «Permission denied»).
+- **Transiciones y animaciones**: «Disolver» rápida en todas las láminas; en cada una el título queda fijo y el cuerpo,
+  agrupado, aparece con «Fundido de entrada / Después de la anterior» (en 4, 8, 12, 14, 29 y 35 en dos pasos). La API
+  de Slides no maneja transiciones ni animaciones: se hicieron desde Chrome con JavaScript sobre el panel «Movimiento».
+  Portada y láminas de sección quedan sin animación.
+
+### Pendientes
+
+- Las capturas de la app para la lámina «Tres pantallas» (las pasa el usuario).
+- Confirmar si Gabriela acepta aparecer con su nombre (en la presentación se la nombra).
+- Las conclusiones de la presentación son un borrador hasta que se escriba el capítulo 10 de la tesis.
+
+## 2026-12-04: póster del Proyecto de Fin de Carrera
+
+- La facultad pidió un póster con su guía (PowerPoint de 24 láminas en SharePoint): A1 vertical, título de 70 a 90 pt,
+  texto de 24 pt (nunca menos de 20), 500 a 1.500 palabras como máximo, al menos la mitad del área en figuras, una o
+  dos familias sin serifa, de uno a cuatro colores, estructura encabezado, problema, solución, resultados,
+  conclusiones y QR, y el nombre del evento, «Proyecto de Fin de Carrera 2026».
+- Se armó en `docs/poster/` como HTML con la marca (Space Grotesk e IBM Plex Sans, paleta del manual) y se exporta a
+  PDF a tamaño real con `build.sh` (Chrome sin interfaz). El título dice lo logrado: «Un dispositivo en los lentes
+  que le dice a una persona ciega qué ómnibus se acerca». Unas 490 palabras.
+- Figuras: render nuevo de la carcasa v0.33 en alta resolución (botón en Verde Lectura), la encuesta como 25
+  puntos, los dos flujos de los modos, la exhaustividad de los tres detectores y el costo frente al OrCam. Cada
+  cifra con su sección de la tesis en `docs/poster/README.md`. Los participantes de la prueba no se nombran.
+- Pendientes: reemplazar el logo de la UM (PNG de 800 px de um.edu.uy) por el vectorial de la facultad; sumar una
+  foto real del dispositivo puesto si la hay; las tres pruebas de la guía antes de imprimir (alguien ajeno, 2 m y
+  copia en A4).
