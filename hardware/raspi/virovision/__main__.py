@@ -281,6 +281,7 @@ async def _main(args: argparse.Namespace) -> None:
         hush=None if args.no_audio else player.stop,
         restart_camera=camera.restart if wants_camera else None,
         set_volume=None if args.no_audio else volume.set,
+        camera_active=camera.set_active if wants_camera else None,
     )
     await service.register(bus, adapter=adapter)
     relay.attach(service.core.emit_event)
@@ -389,6 +390,9 @@ async def _main(args: argparse.Namespace) -> None:
                 service.core.emit_event({"t": "error", "msg": "bus unavailable: camera did not start"})
             return
         service.notify_status()
+        # Started streaming; the board boots idle, and idle does not stream (2026-11-07: 0.9 W of
+        # heat inside the case for frames nobody reads). A mode chosen meanwhile keeps it on.
+        service.core.sync_camera()
         if bus_watcher is None:
             return
         if not await loop.run_in_executor(None, lambda: bus_watcher.available):
