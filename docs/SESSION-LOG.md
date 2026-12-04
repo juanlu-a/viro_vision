@@ -5497,3 +5497,19 @@ tanda, 0 operaciones pendientes después).
 - Las capturas de la app para la lámina «Tres pantallas» (las pasa el usuario).
 - Confirmar si Gabriela acepta aparecer con su nombre (en la presentación se la nombra).
 - Las conclusiones de la presentación son un borrador hasta que se escriba el capítulo 10 de la tesis.
+
+## 2026-12-04: póster del Proyecto de Fin de Carrera
+
+- La facultad pidió un póster con su guía (PowerPoint de 24 láminas en SharePoint): A1 vertical, título de 70 a 90 pt,
+  texto de 24 pt (nunca menos de 20), 500 a 1.500 palabras como máximo, al menos la mitad del área en figuras, una o
+  dos familias sin serifa, de uno a cuatro colores, estructura encabezado, problema, solución, resultados,
+  conclusiones y QR, y el nombre del evento, «Proyecto de Fin de Carrera 2026».
+- Se armó en `docs/poster/` como HTML con la marca (Space Grotesk e IBM Plex Sans, paleta del manual) y se exporta a
+  PDF a tamaño real con `build.sh` (Chrome sin interfaz). El título dice lo logrado: «Un dispositivo en los lentes
+  que le dice a una persona ciega qué ómnibus se acerca». Unas 490 palabras.
+- Figuras: render nuevo de la carcasa v0.33 en alta resolución (botón en Verde Lectura), la encuesta como 25
+  puntos, los dos flujos de los modos, la exhaustividad de los tres detectores y el costo frente al OrCam. Cada
+  cifra con su sección de la tesis en `docs/poster/README.md`. Los participantes de la prueba no se nombran.
+- Pendientes: reemplazar el logo de la UM (PNG de 800 px de um.edu.uy) por el vectorial de la facultad; sumar una
+  foto real del dispositivo puesto si la hay; las tres pruebas de la guía antes de imprimir (alguien ajeno, 2 m y
+  copia en A4).
