@@ -16,9 +16,9 @@ Para un uso diario, queda evaluar materiales más resistentes que el PLA para la
 
 ## 11.2 La salida de audio del dispositivo
 
-La evolución de la salida de audio se describe en la sec. 7.2.2 y en el ADR 0012: de la conexión del transductor al pin de la placa, con un volumen insuficiente para la calle, al amplificador PAM8403 con un filtro RC de dos etapas a la entrada, incorporado el 18 de noviembre de 2026. El resultado es una voz inteligible, con el volumen del dispositivo fijado al máximo (sec. 7.2.2); en la prueba con usuarios, con un auricular común en lugar del transductor, se oyó con dificultad (sec. 9.8.1). Las alternativas evaluadas para la amplificación se resumen en la Tabla 45; las cifras provienen de hojas de datos y de vendedores, y están pendientes de medición propia.
+La evolución de la salida de audio se describe en la sec. 7.2.2 y en el ADR 0012: de la conexión del transductor al pin de la placa, con un volumen insuficiente para la calle, al amplificador PAM8403 con un filtro RC de dos etapas a la entrada, incorporado el 18 de noviembre de 2026. El resultado es una voz inteligible, con el volumen del dispositivo fijado al máximo (sec. 7.2.2); en la prueba con usuarios, con un auricular común en lugar del transductor, se oyó con dificultad (sec. 9.8.1). Las alternativas evaluadas para la amplificación se resumen en la Tabla 46; las cifras provienen de hojas de datos y de vendedores, y están pendientes de medición propia.
 
-Tabla 45: Alternativas evaluadas para la salida de audio del dispositivo.
+Tabla 46: Alternativas evaluadas para la salida de audio del dispositivo.
 
 | **Alternativa** | **Entrada** | **Potencia máxima en 4 ohmios** | **Consumo en reposo** | **Tamaño** | **Observaciones** |
 |---|---|---|---|---|---|

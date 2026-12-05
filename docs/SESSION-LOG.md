@@ -5532,3 +5532,9 @@ tanda, 0 operaciones pendientes después).
   de evaluación con el detector cuantizado): no entran antes de la entrega. Quedan declaradas como limitación.
 - Publicado en el Doc (`ops=0`), con el índice actualizado desde Chrome y uniformado.
 - Pendiente: marcar como resueltos los comentarios en el Doc si el equipo lo pide.
+- **Medición del modo supermercado (misma noche)**: a pedido del director, el equipo leyó con el dispositivo 17 productos
+  de supermercado y 5 objetos que no son alimentos, una vez cada uno. Resultado: 15 de 17 correctos (88,2%, IC 95% de
+  65,7% a 96,7%) y los 5 objetos rechazados. Los errores: un pimentón anunciado como mermelada, y una mermelada de Los
+  Nietitos anunciada como postre lácteo (marca bien, tipo mal). Datos en
+  `docs/mediciones/2026-12-05-supermercado-17-productos.md`. Nueva Tabla 42 en 9.5, con lo que las tablas 42 a 55 pasan
+  a ser 43 a 56. Se actualizaron 2.5, 7.4.5, 9.2, 9.3, 9.8.3, la Tabla 45 (RF-04), 9.9, 9.10.1, el cap. 10 y el resumen.
