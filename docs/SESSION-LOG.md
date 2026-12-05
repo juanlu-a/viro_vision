@@ -5513,3 +5513,22 @@ tanda, 0 operaciones pendientes después).
 - Pendientes: reemplazar el logo de la UM (PNG de 800 px de um.edu.uy) por el vectorial de la facultad; sumar una
   foto real del dispositivo puesto si la hay; las tres pruebas de la guía antes de imprimir (alguien ajeno, 2 m y
   copia en A4).
+
+## 2026-12-05 — Últimos comentarios del director, antes del tribunal
+
+- **Seis comentarios nuevos** del director en el Doc (4 y 5 de diciembre), registrados en `docs/tesis/revision-director.md`.
+- **Resumen** de una página (problema, solución, resultados y limitaciones) entre la carátula y el índice, sólo en el Doc;
+  el texto vive en `docs/tesis/resumen.md` (fuera del patrón de capítulos, para que `build.py` y `sync_doc.py` no lo tomen).
+- **Tabla 9 (riesgos)**: las columnas de ancho igual cortaban las palabras a la mitad. La sección 6.7 pasó a una página
+  apaisada, con anchos de columna fijos según el contenido, la letra igual al resto de las tablas y la fila de títulos repetida.
+- **VIA Clara**: es el nombre interno del modelo 3D; se aclara una vez en 7.2.8 y se quitó de la Tabla 13 y de las Figuras 15 y 16.
+- **Modo supermercado**: el equipo aportó la verificación de la prueba con usuarios del 1 de diciembre. De 14 lecturas con
+  el modelo por defecto, 2 tomaron por error la cara de un integrante (las del “null”) y no cuentan; las 12 restantes
+  identificaron correctamente un producto presente en la imagen, 9 el que sostenía Luciano y 3 uno de la góndola de atrás.
+  Con el producto aislado, el modelo acertó prácticamente siempre en las pruebas del equipo (no registradas). Se reflejó en
+  7.4.5, 9.5, 9.8.3, 9.8.4, la Tabla 44 (RF-04 pasa a “cumplido de forma exploratoria”), 9.9, 9.10, el cap. 10 y el resumen.
+  También se corrigió el “cumple ese objetivo” del cap. 10, que el director ya había objetado en 9.10.
+- **No se hacen** las dos mediciones que sugirió el director (20 a 30 fotos etiquetadas del modo supermercado y el conjunto
+  de evaluación con el detector cuantizado): no entran antes de la entrega. Quedan declaradas como limitación.
+- Publicado en el Doc (`ops=0`), con el índice actualizado desde Chrome y uniformado.
+- Pendiente: marcar como resueltos los comentarios en el Doc si el equipo lo pide.
