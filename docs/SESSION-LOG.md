@@ -5538,3 +5538,9 @@ tanda, 0 operaciones pendientes después).
   Nietitos anunciada como postre lácteo (marca bien, tipo mal). Datos en
   `docs/mediciones/2026-12-05-supermercado-17-productos.md`. Nueva Tabla 42 en 9.5, con lo que las tablas 42 a 55 pasan
   a ser 43 a 56. Se actualizaron 2.5, 7.4.5, 9.2, 9.3, 9.8.3, la Tabla 45 (RF-04), 9.9, 9.10.1, el cap. 10 y el resumen.
+- **Páginas preliminares**: descargo de responsabilidad (texto de la plantilla de la universidad, en plural) y
+  agradecimientos (en tercera persona, de parte del equipo: el director, Fernando Angeloro y Eduardo Gloria del laboratorio,
+  Luciano Di Salvatore, Gabriela Barreiro, Arnaldo Castro S.A. y la Facultad de Ingeniería), antes del resumen. Texto en
+  `docs/tesis/preliminares.md`. El resumen del Doc se llevó al 15 de 17 y quedó sin «Palabras clave», que el equipo
+  borró en el Doc. Se movió a antes del capítulo 2 un salto de página que había quedado entre 1.1 y 1.2 y dejaba una
+  página en blanco. Índice actualizado y uniformado.
