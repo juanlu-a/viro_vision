@@ -80,9 +80,9 @@ Fuente: cuestionario del equipo \[76\].
 
 10\. ¿En qué situaciones sentís que más se necesita ayuda externa?
 
-La Tabla 46 transcribe las respuestas abiertas.
+La Tabla 47 transcribe las respuestas abiertas.
 
-Tabla 46: Respuestas abiertas a la pregunta 10 del cuestionario.
+Tabla 47: Respuestas abiertas a la pregunta 10 del cuestionario.
 
 | “En el tránsito por la calle, en actividades cotidianas como ir al supermercado y elegir de una góndola lo que se necesita, etc” |
 |---|
@@ -146,9 +146,9 @@ Fuente: cuestionario del equipo \[76\].
 
 17\. Contanos una situación difícil o incómoda que hayas vivido usando transporte público.
 
-La Tabla 47 transcribe las respuestas abiertas.
+La Tabla 48 transcribe las respuestas abiertas.
 
-Tabla 47: Respuestas abiertas a la pregunta 17 del cuestionario.
+Tabla 48: Respuestas abiertas a la pregunta 17 del cuestionario.
 
 | “Una vez no me creyeron que era una persona ciega, y me cobraron el boleto 🚫💸😒.” |
 |---|
@@ -410,9 +410,9 @@ Servicio: 4380c500-7ca3-4e37-b27d-f60e8d8d73d1
 
 Nombre anunciado: ViroVision
 
-La Tabla 48 detalla cada característica del servicio.
+La Tabla 49 detalla cada característica del servicio.
 
-Tabla 48: Perfil GATT completo del dispositivo.
+Tabla 49: Perfil GATT completo del dispositivo.
 
 | **Característica** | **UUID** | **Propiedades** | **Formato** |
 |---|---|---|---|
@@ -460,9 +460,9 @@ warming avisa que el modo ómnibus todavía está cargando el OCR; bus anuncia l
 
 Constantes del protocolo: tamaño de fragmento 182 bytes (ATT MTU negociada de 185 en iOS), tamaño máximo de evento 180 bytes, notificación de estado cada 15 segundos.
 
-La Tabla 49 presenta las rutas HTTP del dispositivo (puerto 8080).
+La Tabla 50 presenta las rutas HTTP del dispositivo (puerto 8080).
 
-Tabla 49: Rutas HTTP del servidor del dispositivo.
+Tabla 50: Rutas HTTP del servidor del dispositivo.
 
 | **Ruta** | **Función** |
 |---|---|
@@ -487,9 +487,9 @@ perspective=0.0005, mosaic=1.0, mixup=0.05, copy_paste=0.0,
 )
 ```
 
-Corridas efectivamente ejecutadas: las dos primeras, en CPU, con 40 épocas y lote de 16, con Ultralytics 8.4.37 (detector de una clase y detector de dos clases, sobre 140 fotografías). El 15 de octubre de 2026 el detector de dos clases se reentrenó en el servidor con GPU NVIDIA Tesla V100 sobre 395 fotografías (versión 7 del conjunto find-bus-sign), con la configuración de la Tabla 50, que difiere de la del script en la aumentación y el optimizador.
+Corridas efectivamente ejecutadas: las dos primeras, en CPU, con 40 épocas y lote de 16, con Ultralytics 8.4.37 (detector de una clase y detector de dos clases, sobre 140 fotografías). El 15 de octubre de 2026 el detector de dos clases se reentrenó en el servidor con GPU NVIDIA Tesla V100 sobre 395 fotografías (versión 7 del conjunto find-bus-sign), con la configuración de la Tabla 51, que difiere de la del script en la aumentación y el optimizador.
 
-Tabla 50: Configuración efectiva del reentrenamiento en la V100.
+Tabla 51: Configuración efectiva del reentrenamiento en la V100.
 
 | **Parámetro** | **Valor** |
 |---|---|
@@ -529,9 +529,9 @@ Export al sensor: cuantización posterior al entrenamiento a enteros de 8 bits, 
 
 ## 13.8 Barrido de márgenes de recorte
 
-Grilla de 72 combinaciones de márgenes relativos (izquierdo, derecho, vertical) evaluada sobre las 117 imágenes del conjunto de evaluación. La Tabla 51 presenta las diez mejores combinaciones por lectura completa (empatadas en 0,833 y ordenadas por acierto del destino) y la Tabla 52, las tres peores.
+Grilla de 72 combinaciones de márgenes relativos (izquierdo, derecho, vertical) evaluada sobre las 117 imágenes del conjunto de evaluación. La Tabla 52 presenta las diez mejores combinaciones por lectura completa (empatadas en 0,833 y ordenadas por acierto del destino) y la Tabla 53, las tres peores.
 
-Tabla 51: Las diez mejores combinaciones de márgenes de recorte por lectura completa (empatadas en 0,833 y ordenadas por acierto del destino).
+Tabla 52: Las diez mejores combinaciones de márgenes de recorte por lectura completa (empatadas en 0,833 y ordenadas por acierto del destino).
 
 | **Izquierdo** | **Derecho** | **Vertical** | **Número** | **Destino** | **Lectura completa** |
 |---|---|---|---|---|---|
@@ -546,7 +546,7 @@ Tabla 51: Las diez mejores combinaciones de márgenes de recorte por lectura com
 | 0,18 | 0,06 | 0,06 | 0,896 | 0,714 | 0,833 |
 | 0,18 | 0,12 | 0,06 | 0,896 | 0,714 | 0,833 |
 
-Tabla 52: Las tres peores combinaciones de márgenes de recorte por lectura completa.
+Tabla 53: Las tres peores combinaciones de márgenes de recorte por lectura completa.
 
 | **Izquierdo** | **Derecho** | **Vertical** | **Número** | **Destino** | **Lectura completa** |
 |---|---|---|---|---|---|
@@ -576,9 +576,9 @@ Los datos crudos y el método de cada campaña de medición se conservan en el r
 
 ## 13.10 Resultados completos de evaluación del pipeline de ómnibus
 
-Corridas guardadas sobre las mismas 117 imágenes del conjunto de evaluación. Se incluyen en la Tabla 53 para permitir la trazabilidad de las tablas de los capítulos 7 y 9.
+Corridas guardadas sobre las mismas 117 imágenes del conjunto de evaluación. Se incluyen en la Tabla 54 para permitir la trazabilidad de las tablas de los capítulos 7 y 9.
 
-Tabla 53: Resultados completos de las corridas de evaluación del pipeline de ómnibus.
+Tabla 54: Resultados completos de las corridas de evaluación del pipeline de ómnibus.
 
 | **Configuración** | **Cartel: precisión, exhaustividad y F1** | **Acierto del número** | **Destino** | **Lectura completa** | **Total p50** |
 |---|---|---|---|---|---|
@@ -639,9 +639,9 @@ Con los valores del circuito, R1 · R2 · C1 · C2 = 9,4 × 10⁻¹⁰ s² y R1 
 
 Ese cálculo supone que nada carga la salida del filtro. En el circuito real, la entrada del amplificador, de unos 18 kΩ (sec. 13.12.5), queda en paralelo con C2. Esa carga tiene dos efectos. En la banda de la voz forma un divisor con R1 y R2 que baja el nivel en unos 6,5 dB, 20 · log(18 / (18 + 20)), que es la misma reducción de ganancia que se calcula en la sec. 13.12.5. Y, medido respecto de ese nivel, el corte de −3 dB sube a unos 3,5 kHz, porque la carga amortigua la segunda etapa. A frecuencias altas la carga casi no influye, y la atenuación desde la entrada del filtro sigue siendo de unos 51,5 dB a 100 kHz.
 
-La Tabla 54 resume la atenuación del filtro en las frecuencias de interés, sin carga y con la entrada del amplificador, y la Figura 54 muestra la respuesta completa en los dos casos. Las dos son cálculos: la respuesta del circuito no se midió.
+La Tabla 55 resume la atenuación del filtro en las frecuencias de interés, sin carga y con la entrada del amplificador, y la Figura 54 muestra la respuesta completa en los dos casos. Las dos son cálculos: la respuesta del circuito no se midió.
 
-Tabla 54: Atenuación calculada del filtro de entrada del amplificador en las frecuencias de interés.
+Tabla 55: Atenuación calculada del filtro de entrada del amplificador en las frecuencias de interés.
 
 | **Frecuencia** | **Sin carga** | **Con la entrada del amplificador (18 kΩ)** | **Qué representa** |
 |---|---|---|---|
@@ -694,9 +694,9 @@ La política de credenciales que rige el paquete, con la regla transitoria del A
 
 ### 13.13.2 Vías de acceso y la regla que las ordena
 
-Existen cuatro formas de alcanzar el dispositivo, y no son equivalentes (Tabla 55).
+Existen cuatro formas de alcanzar el dispositivo, y no son equivalentes (Tabla 56).
 
-Tabla 55: Vías de acceso al dispositivo.
+Tabla 56: Vías de acceso al dispositivo.
 
 | **Vía** | **Cuándo sirve** | **Limitación** |
 |---|---|---|
