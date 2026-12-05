@@ -230,7 +230,7 @@ Estos tiempos fueron calibrados por personas videntes y con un pulsador distinto
 
 La carcasa debe alojar el conjunto real de componentes sobre la patilla de unos lentes, cerrarse sin tornillos para poder abrirla durante el desarrollo, proteger el cable plano de la cámara, dejar accesibles el encendido y la carga, y ofrecer un único botón que pueda encontrarse al tacto. Para quien la usa, que no puede ver dónde está el botón ni de qué lado está el encendido, la forma de la carcasa es parte de la accesibilidad del sistema.
 
-El diseño de la carcasa es propio del equipo. La idea y la primera versión (v0.8), que el repositorio conserva como punto de partida, se generaron con el asistente de programación (sec. 5.3) a partir de las medidas de los componentes; desde ahí el equipo la rediseñó como modelo paramétrico en OpenSCAD, en hardware/case-via-clara/ (“VIA Clara” es el nombre interno del modelo, que sólo se conserva en esa carpeta; el informe lo llama simplemente la carcasa) y la fue ajustando versión a versión, imprimiendo y probando cada una. En ese proceso colaboraron Fernando y Eduardo, del laboratorio de la facultad, y Gian, estudiante de otra carrera de ingeniería con experiencia en modelado 3D. Las dos mitades del cuerpo definitivo (v0.29), que la versión vigente (v0.33) conserva, miden 89,2 × 28,5 × 39,8 mm, sin contar el brazo que sostiene el transductor. Todo el conjunto, con la batería, las placas, la cámara y el transductor, va en una sola patilla, por lo que su peso condiciona la comodidad en un uso prolongado. El prototipo armado pesa 96,6 g, medido con balanza. Cada medida exterior se deriva de las del conjunto interior, de modo que corregir una medida real actualiza toda la carcasa. El conjunto, de la cara que apoya en la cabeza hacia afuera, está formado por las cabezas de los tornillos bajo el módulo de alimentación, el módulo, la batería de 40 × 30 × 8 mm, la Raspberry Pi Zero 2 W y, sobre ella, el conector de pines soldado y los separadores hexagonales. El cuerpo son dos mitades unidas por trabas a presión. Cada traba es una viga que corre a lo largo de la junta, dentro de la pared, y flexiona en el plano de la cama de impresión y no a través de las capas, que es la dirección en la que una pieza impresa se rompe. Completan el diseño un brazo que sostiene el transductor de 14 mm contra la cabeza, con una tapa que se fija a presión, dos puentes para un elástico plano de 6 mm y el botón, rodeado por un anillo en bajorrelieve.
+El diseño de la carcasa es propio del equipo. La idea y la primera versión (v0.8), que el repositorio conserva como punto de partida, se generaron con el asistente de programación (sec. 5.3) a partir de las medidas de los componentes; desde ahí el equipo la rediseñó como modelo paramétrico en OpenSCAD, en hardware/case/ y la fue ajustando versión a versión, imprimiendo y probando cada una. En ese proceso colaboraron Fernando y Eduardo, del laboratorio de la facultad, y Gian, estudiante de otra carrera de ingeniería con experiencia en modelado 3D. Las dos mitades del cuerpo definitivo (v0.29), que la versión vigente (v0.33) conserva, miden 89,2 × 28,5 × 39,8 mm, sin contar el brazo que sostiene el transductor. Todo el conjunto, con la batería, las placas, la cámara y el transductor, va en una sola patilla, por lo que su peso condiciona la comodidad en un uso prolongado. El prototipo armado pesa 96,6 g, medido con balanza. Cada medida exterior se deriva de las del conjunto interior, de modo que corregir una medida real actualiza toda la carcasa. El conjunto, de la cara que apoya en la cabeza hacia afuera, está formado por las cabezas de los tornillos bajo el módulo de alimentación, el módulo, la batería de 40 × 30 × 8 mm, la Raspberry Pi Zero 2 W y, sobre ella, el conector de pines soldado y los separadores hexagonales. El cuerpo son dos mitades unidas por trabas a presión. Cada traba es una viga que corre a lo largo de la junta, dentro de la pared, y flexiona en el plano de la cama de impresión y no a través de las capas, que es la dirección en la que una pieza impresa se rompe. Completan el diseño un brazo que sostiene el transductor de 14 mm contra la cabeza, con una tapa que se fija a presión, dos puentes para un elástico plano de 6 mm y el botón, rodeado por un anillo en bajorrelieve.
 
 Las Figuras 15, 16, 17 y 18 muestran el cuerpo definitivo (v0.29) desde sus dos caras, el interior de la mitad externa y el despiece con los componentes.
 
@@ -238,25 +238,25 @@ Las Figuras 15, 16, 17 y 18 muestran el cuerpo definitivo (v0.29) desde sus dos 
 
 Figura 15: Carcasa v0.29, cara externa: el botón de modos con su anillo, la nariz que aloja la cámara y, en el extremo trasero, la ranura de la tarjeta de memoria, la carga y la ranura para abrir.
 
-Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case-via-clara/).
+Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case/).
 
 <!-- imagen del Doc: figuras/carcasa-cara-cabeza.png -->
 
 Figura 16: Carcasa v0.29, cara que apoya en la patilla: el lente de la cámara, la ventana del interruptor de encendido con su punto en relieve, los puentes para el elástico y el brazo con el transductor de conducción ósea.
 
-Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case-via-clara/).
+Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case/).
 
 <!-- imagen del Doc: figuras/carcasa-interior.png -->
 
 Figura 17: Interior de la mitad externa: las vigas y los ganchos de las trabas a presión, los alojamientos hexagonales de los separadores, los nervios de la cámara, el recorrido del cable plano y el bolsillo del pulsador.
 
-Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case-via-clara/).
+Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case/).
 
 <!-- imagen del Doc: figuras/carcasa-despiece.png -->
 
 Figura 18: Despiece de la carcasa con los componentes: las dos mitades, la cámara, el módulo de alimentación con la batería, la Raspberry Pi Zero 2 W, el pulsador con su tecla y el brazo del transductor.
 
-Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case-via-clara/).
+Fuente: elaboración propia, a partir del modelo en OpenSCAD (hardware/case/).
 
 El principal problema fue que las verificaciones del modelo se hacen contra maquetas de los componentes, y cada impresión mostró algo que las maquetas no tenían. La carcasa avanzó, por lo tanto, en ciclos de impresión, armado y corrección. La Tabla 19 resume la secuencia (bitácora del proyecto, 14 de octubre a 2 de diciembre de 2026).
 
@@ -288,7 +288,7 @@ La comparación de tres versiones de la misma mitad, vistas desde el mismo ángu
 
 Figura 19: Evolución de la carcasa: las dos mitades de las versiones v0.9, v0.20 y v0.29, desde el mismo ángulo. Cada imagen está ajustada a su cuadro, por lo que los tamaños no son comparables entre sí.
 
-Fuente: elaboración propia, a partir de los archivos de impresión de cada versión (hardware/case-via-clara/versions/).
+Fuente: elaboración propia, a partir de los archivos de impresión de cada versión (hardware/case/versions/).
 
 Varios hallazgos de esa secuencia significaron cambios en el diseño y no sólo un cambio de medida.
 
@@ -308,7 +308,7 @@ Las primeras versiones se imprimieron en una Creality Ender 3 V3 y las siguiente
 
 El equipo sometió el modelo a un flujo de revisión multimodelo, en el que revisores basados en distintos modelos (Opus, Sonnet, Haiku y Codex) examinan el mismo cambio por separado. En la v0.9 la revisión llevó las trabas al plano de la cama de la impresora 3D, reservó el volumen del cable plano de la cámara, que no tenía por dónde pasar, y agregó las verificaciones de los caminos de armado; en la v0.11 encontró que los apoyos que debían sujetar el conjunto no lo tocaban y que el lente no pasaba por el plano de la junta.
 
-Los archivos de impresión de las versiones v0.9 a v0.33 están en el repositorio (hardware/case-via-clara/versions/).
+Los archivos de impresión de las versiones v0.9 a v0.33 están en el repositorio (hardware/case/versions/).
 
 ### 7.2.9 Desglose de costos
 
