@@ -153,6 +153,21 @@ La actualización mezcla fuentes (las líneas nuevas quedan en Arial 11 y el res
 3. Mandar `batch.json` con `update_doc`, con su `writeControl`. Si el script informa `ops=0`, el
    índice ya está uniforme.
 
+### El resumen y la sección apaisada
+
+Desde el 2026-12-05 el Doc tiene, entre la carátula y el índice y en este orden, el descargo de responsabilidad y los agradecimientos de la plantilla de la universidad (texto en `preliminares.md`) y un resumen de una página. Como la carátula, vive sólo en el
+Doc y el script no lo toca; su texto está en `resumen.md`, y un cambio ahí se lleva al Doc a mano. La sección 6.7 (título,
+párrafo y Tabla 9) está en una página apaisada, entre dos saltos de sección: el script reescribe su texto en el lugar sin
+tocarlos, pero si alguna vez reemplazara la sección entera habría que volver a poner los saltos, la orientación
+(`flipPageOrientation`), `useFirstPageHeaderFooter` en falso (si no, esas páginas pierden el número) y los anchos de columna.
+
+### Interlineado
+
+Desde el 2026-12-05 el texto del Doc va con interlineado 1,5, el que pide la universidad: las páginas preliminares, el
+resumen y los capítulos 1 a 13, títulos incluidos. Quedan en 1,15 la carátula, el índice, las listas de tablas y de figuras y
+el interior de las tablas. Docs no deja cambiar el estilo con nombre por la API, así que se aplicó párrafo por párrafo: un
+párrafo nuevo que inserte `sync_doc.py` toma el estilo del lugar donde se inserta, pero conviene revisarlo.
+
 ### La lista de tablas y la de figuras
 
 Desde el 2026-11-29 el Doc tiene, después del índice y antes de «1. Introducción», una lista de tablas y una de

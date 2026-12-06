@@ -127,9 +127,9 @@ audio: el usuario no tiene otro indicador de estado. El diagrama canónico vive 
 Dos mitades con cierre a presión, sin tornillos, sobre la patilla, alrededor del conjunto real:
 Zero 2 W con el header soldado, UPS HAT (C) unida a su batería 803040 (la batería va entre la HAT y la
 Pi, del lado de los pogo pins), AI Camera y transductor óseo de 14 mm. Parte del modelo **v0.8**, que
-llegó por mail y se versionó sin tocar (`hardware/case-via-clara/via_clara_v0_8.scad`).
+llegó por mail y se versionó sin tocar (`hardware/case/via_clara_v0_8.scad`).
 
-**Dónde está cada versión (2026-11-12):** todo en `staging`. `hardware/case-via-clara/` trae el modelo
+**Dónde está cada versión (2026-11-12):** todo en `staging`. `hardware/case/` trae el modelo
 vigente (`via_clara_v0_33.scad` y su guía), `export.sh`, el README de la v0.33 y `versions/` con los STL
 de **todas** las versiones, de la v0.9 a la v0.33 (la v0.8 se conserva como referencia). Hitos:
 **#120** (v0.9), **#124** (v0.20, impresa y armada el 2026-10-30), **#129** (v0.26, cámara girada) y
@@ -167,7 +167,7 @@ alto); las de la v0.29 son las del README de la carcasa y no cuentan el brazo de
 panel), 02 mitad derecha (cara externa), 03 brazo del auricular, 04 tecla del botón, 07 tapa a click
 del auricular, **08 copa del auricular** y `00_assembly_check` (no se imprime, sirve para revisar en el
 laminador). Ya no existen la corredera (05) ni la tapita del pulsador (06). Detalle de orientaciones y
-soportes en el README de `hardware/case-via-clara/`.
+soportes en el README de `hardware/case/`.
 
 **Medidas sin confirmar con calibre**: quedan 11 valores marcados `MEASURE` en el `.scad` (cabezas de
 los tornillos bajo la HAT, lo que asoma la microSD, el disipador, la palanca del switch, el pulsador).

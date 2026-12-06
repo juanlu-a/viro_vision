@@ -38,7 +38,7 @@ app/          aplicación React Native (Expo)
 hardware/     Raspberry Pi Zero 2 W + AI Camera (IMX500) + Waveshare UPS HAT (C)
   raspi/        daemon Python: periférico BLE, cámara, modos, ómnibus, AP, batería (ADR 0003)
   raspi/boot/   scripts de arranque de la microSD
-  case-via-clara/  carcasa en OpenSCAD (v0.33 vigente: la v0.29 final con la tapa del auricular en panal, el botón más fino y la perilla del foco; STL de la v0.9 a la v0.33)
+  case/  carcasa en OpenSCAD (v0.33 vigente: la v0.29 final con la tapa del auricular en panal, el botón más fino y la perilla del foco; STL de la v0.9 a la v0.33)
 ml/           sólo un README: el pipeline de ómnibus vive en bus-banner-recognizer
 supabase/     funciones vision (proxy de claves), telemetry y evidence
 docs/         tesis, arquitectura, ADRs, mediciones, guías de QA y operación
@@ -146,7 +146,7 @@ Dependencias clave: `react-native-ble-plx`, `expo-speech`, `expo-audio`, `@supab
 - **Supermercado**: funciona de punta a punta contra el proxy desde el 2026-09-02. El respaldo local
   sigue abierto.
 
-### Carcasa (`hardware/case-via-clara/`)
+### Carcasa (`hardware/case/`)
 
 - **Modelo**: VIA Clara, paramétrica en OpenSCAD.
   - Dos mitades a presión con ocho trabas, un switch deslizante de panel pegado en la cara cabeza y
@@ -172,7 +172,7 @@ Dependencias clave: `react-native-ble-plx`, `expo-speech`, `expo-audio`, `@supab
   profundidad), la copa del auricular y los pernos del switch (Ø 2,3 a 14,8).
 - **Verificación**: `export.sh` corre 18 verificaciones de interferencia contra maquetas.
 - **Archivos**: los STL de todas las versiones, de la v0.9 a la v0.33, están en
-  `hardware/case-via-clara/versions/`.
+  `hardware/case/versions/`.
 
 ### Nube (`supabase/`)
 
