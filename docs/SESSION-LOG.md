@@ -5513,3 +5513,43 @@ tanda, 0 operaciones pendientes después).
 - Pendientes: reemplazar el logo de la UM (PNG de 800 px de um.edu.uy) por el vectorial de la facultad; sumar una
   foto real del dispositivo puesto si la hay; las tres pruebas de la guía antes de imprimir (alguien ajeno, 2 m y
   copia en A4).
+
+## 2026-12-05 — Últimos comentarios del director, antes del tribunal
+
+- **Seis comentarios nuevos** del director en el Doc (4 y 5 de diciembre), registrados en `docs/tesis/revision-director.md`.
+- **Resumen** de una página (problema, solución, resultados y limitaciones) entre la carátula y el índice, sólo en el Doc;
+  el texto vive en `docs/tesis/resumen.md` (fuera del patrón de capítulos, para que `build.py` y `sync_doc.py` no lo tomen).
+- **Tabla 9 (riesgos)**: las columnas de ancho igual cortaban las palabras a la mitad. La sección 6.7 pasó a una página
+  apaisada, con anchos de columna fijos según el contenido, la letra igual al resto de las tablas y la fila de títulos repetida.
+- **VIA Clara**: es el nombre interno del modelo 3D; se aclara una vez en 7.2.8 y se quitó de la Tabla 13 y de las Figuras 15 y 16.
+- **Modo supermercado**: el equipo aportó la verificación de la prueba con usuarios del 1 de diciembre. De 14 lecturas con
+  el modelo por defecto, 2 tomaron por error la cara de un integrante (las del “null”) y no cuentan; las 12 restantes
+  identificaron correctamente un producto presente en la imagen, 9 el que sostenía Luciano y 3 uno de la góndola de atrás.
+  Con el producto aislado, el modelo acertó prácticamente siempre en las pruebas del equipo (no registradas). Se reflejó en
+  7.4.5, 9.5, 9.8.3, 9.8.4, la Tabla 44 (RF-04 pasa a “cumplido de forma exploratoria”), 9.9, 9.10, el cap. 10 y el resumen.
+  También se corrigió el “cumple ese objetivo” del cap. 10, que el director ya había objetado en 9.10.
+- **No se hacen** las dos mediciones que sugirió el director (20 a 30 fotos etiquetadas del modo supermercado y el conjunto
+  de evaluación con el detector cuantizado): no entran antes de la entrega. Quedan declaradas como limitación.
+- Publicado en el Doc (`ops=0`), con el índice actualizado desde Chrome y uniformado.
+- Pendiente: marcar como resueltos los comentarios en el Doc si el equipo lo pide.
+- **Medición del modo supermercado (misma noche)**: a pedido del director, el equipo leyó con el dispositivo 17 productos
+  de supermercado y 5 objetos que no son alimentos, una vez cada uno. Resultado: 15 de 17 correctos (88,2%, IC 95% de
+  65,7% a 96,7%) y los 5 objetos rechazados. Los errores: un pimentón anunciado como mermelada, y una mermelada de Los
+  Nietitos anunciada como postre lácteo (marca bien, tipo mal). Datos en
+  `docs/mediciones/2026-12-05-supermercado-17-productos.md`. Nueva Tabla 42 en 9.5, con lo que las tablas 42 a 55 pasan
+  a ser 43 a 56. Se actualizaron 2.5, 7.4.5, 9.2, 9.3, 9.8.3, la Tabla 45 (RF-04), 9.9, 9.10.1, el cap. 10 y el resumen.
+- **Páginas preliminares**: descargo de responsabilidad (texto de la plantilla de la universidad, en plural) y
+  agradecimientos (en tercera persona, de parte del equipo: el director, Fernando Angeloro y Eduardo Gloria del laboratorio,
+  Luciano Di Salvatore, Gabriela Barreiro, Arnaldo Castro S.A. y la Facultad de Ingeniería), antes del resumen. Texto en
+  `docs/tesis/preliminares.md`. El resumen del Doc se llevó al 15 de 17 y quedó sin «Palabras clave», que el equipo
+  borró en el Doc. Se movió a antes del capítulo 2 un salto de página que había quedado entre 1.1 y 1.2 y dejaba una
+  página en blanco. Índice actualizado y uniformado.
+- **Interlineado 1,5** en el texto del Doc (preliminares, resumen y capítulos), como pide la universidad; carátula,
+  índice, listas y tablas quedan en 1,15. El documento pasó de 239 a 283 páginas. El resumen se acortó (de 516 a unas 440 palabras, sin quitar datos) para que siga entrando en una página.
+- **VIA Clara** fuera del texto: se quitó la aclaración de 7.2.8 y las rutas de las fuentes pasan a `hardware/case/`.
+  Pendiente: renombrar la carpeta `hardware/case-via-clara/` a `hardware/case/` en el repo.
+- **Carpeta de la carcasa renombrada** de `hardware/case-via-clara/` a `hardware/case/` (con `git mv`, se conserva la
+  historia), para que coincida con la tesis, que ya no usa el nombre interno «VIA Clara». Se actualizaron las rutas en la
+  skill, `PROJECT-STATUS`, el ADR 0003, el README del póster, el de `hardware/` y `.gitignore`. Los archivos `.scad`
+  conservan su nombre (`via_clara_v0_33.scad`, …) y las entradas anteriores de esta bitácora, la ruta vieja.
+- **Comentarios del director** del 4 y 5 de diciembre respondidos y marcados como resueltos en el Doc (6 de 6).

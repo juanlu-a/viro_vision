@@ -76,7 +76,7 @@ La etapa final comprendió las tareas siguientes; para cada una se indica su est
 
 ## 6.7 Riesgos identificados y su tratamiento
 
-La Tabla 9 reúne los riesgos del proyecto. Sólo dos se identificaron al inicio, ambos técnicos y ambos tratados de la misma forma, midiendo antes de depender del supuesto; el resto apareció durante el desarrollo, a medida que se incorporaban componentes, se probaba el prototipo o se revisaban el código y este informe, y se registró en ese momento. El estado distingue los riesgos que se materializaron, los que siguen vigentes al cierre y los que el equipo aceptó para el prototipo de forma explícita. La probabilidad y el impacto se clasifican en alta, media o baja. Esas valoraciones no se registraron durante el proyecto: el equipo las asignó al cierre, por lo que, en los riesgos materializados, reflejan también lo que se sabe después de que ocurrieron.
+La Tabla 9 reúne los riesgos del proyecto. Sólo dos se identificaron al inicio, ambos técnicos y ambos tratados de la misma forma, midiendo antes de depender del supuesto; el resto apareció durante el desarrollo, a medida que se incorporaban componentes, se probaba el prototipo o se revisaban el código y este informe, registrándose en ese momento. El estado distingue los riesgos que se materializaron, los que siguen vigentes al cierre y los que el equipo aceptó para el prototipo de forma explícita. La probabilidad y el impacto se clasifican en *alta*, *media* o *baja*. Esas valoraciones no se registraron durante el proyecto: el equipo las asignó al cierre, por lo que, en los riesgos materializados, reflejan también lo que se sabe después de que ocurrieron.
 
 Tabla 9: Riesgos del proyecto, momento en que se identificaron, probabilidad, impacto, estado y mitigación.
 
