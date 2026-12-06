@@ -9,7 +9,7 @@ Montevideo), armado según la «Guía para hacer póster de tu proyecto fin de c
 | `virovision-poster-a1.pdf` | El póster para imprimir, A1 vertical (594 × 841 mm), fuentes embebidas |
 | `virovision-poster-preview.png` | Vista previa a 96 ppp para revisar en pantalla |
 | `index.html` | La fuente: se edita acá y se regenera con `./build.sh` (Chrome sin interfaz) |
-| `assets/device.png` | Render de la carcasa v0.33, a partir de `hardware/case-via-clara` (OpenSCAD) |
+| `assets/device.png` | Render de la carcasa v0.33, a partir de `hardware/case` (OpenSCAD) |
 | `assets/qr-repo.svg` | QR a `https://github.com/juanlu-a/viro_vision` |
 | `assets/um-logo.png` | Logo de la universidad, tomado de um.edu.uy (800 px de ancho) |
 

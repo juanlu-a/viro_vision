@@ -42,4 +42,4 @@ ml/**/*.weights
 supabase/.temp/
 
 # Modelos 3D exportados: se regeneran con export.sh y se guardan en el Drive (modelo_3d)
-hardware/case-via-clara/stl/
+hardware/case/stl/

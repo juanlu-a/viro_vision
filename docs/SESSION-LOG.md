@@ -5548,3 +5548,8 @@ tanda, 0 operaciones pendientes después).
   índice, listas y tablas quedan en 1,15. El documento pasó de 239 a 283 páginas. El resumen se acortó (de 516 a unas 440 palabras, sin quitar datos) para que siga entrando en una página.
 - **VIA Clara** fuera del texto: se quitó la aclaración de 7.2.8 y las rutas de las fuentes pasan a `hardware/case/`.
   Pendiente: renombrar la carpeta `hardware/case-via-clara/` a `hardware/case/` en el repo.
+- **Carpeta de la carcasa renombrada** de `hardware/case-via-clara/` a `hardware/case/` (con `git mv`, se conserva la
+  historia), para que coincida con la tesis, que ya no usa el nombre interno «VIA Clara». Se actualizaron las rutas en la
+  skill, `PROJECT-STATUS`, el ADR 0003, el README del póster, el de `hardware/` y `.gitignore`. Los archivos `.scad`
+  conservan su nombre (`via_clara_v0_33.scad`, …) y las entradas anteriores de esta bitácora, la ruta vieja.
+- **Comentarios del director** del 4 y 5 de diciembre respondidos y marcados como resueltos en el Doc (6 de 6).

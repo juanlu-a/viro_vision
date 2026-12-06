@@ -815,7 +815,7 @@ con voz real en un auricular el 2026-09-11 (`hardware/raspi/README.md`, *Por dó
 físicamente*). Es provisional por una razón eléctrica: un GPIO entrega 16 mA y un auricular de 16 a
 32 Ω pide del orden de 100 mA, así que necesita una resistencia en serie de 100 a 330 Ω o el DAC.
 
-La carcasa (VIA Clara, `hardware/case-via-clara/`) aloja un **transductor de conducción ósea de
+La carcasa (VIA Clara, `hardware/case/`) aloja un **transductor de conducción ósea de
 14 mm** sobre la patilla, que es el destino físico del audio; la etapa que lo maneje está pendiente.
 El DAC I2S (MAX98357A, GPIO 18/19/21) sigue siendo el camino previsto; esos pines están libres hoy
 (el botón de modos está en el GPIO 5). La frase «USB está ocupado por el Coral» de §6 ya no vale; el descarte de A2DP

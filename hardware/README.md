@@ -8,7 +8,7 @@ tiene **el código de la placa**, **el modelo 3D de la carcasa** y la documentac
 hardware/
   raspi/            firmware: daemon Python (BLE GATT + HTTP + cámara + modos + modo ómnibus).
                     Ver raspi/README.md. Incluye un emulador para publicar el mismo GATT desde una Mac
-  case-via-clara/   carcasa VIA Clara en OpenSCAD (.scad + export.sh). Ver la sección Carcasa
+  case/   carcasa VIA Clara en OpenSCAD (.scad + export.sh). Ver la sección Carcasa
 ```
 
 ## Componentes
@@ -93,7 +93,7 @@ Python asyncio. No hay opción bare-metal: cámara (libcamera) y BLE (BlueZ) exi
 
 ## Carcasa
 
-Modelo paramétrico en **OpenSCAD**, en `case-via-clara/`. Dos mitades con cierre a presión, sin
+Modelo paramétrico en **OpenSCAD**, en `case/`. Dos mitades con cierre a presión, sin
 tornillos, montadas sobre la patilla de los lentes, alrededor del conjunto real: Zero 2 W con el header
 soldado, UPS HAT (C) unida a su batería 803040, AI Camera y transductor óseo de 14 mm.
 
@@ -109,7 +109,7 @@ y `versions/` con los STL de cada versión, de la v0.9 a la v0.29.
 | **v0.29 (final)** | #131 | la copa del auricular como pieza aparte (08), con un enchufe de 6,0 mm que calza perfecto (la v0.28 lo había achicado por error) |
 
 La historia completa, las medidas y lo que falta medir están en la sección de la carcasa de
-`.claude/skills/virovision/references/hardware.md`, en `case-via-clara/README.md` y en
+`.claude/skills/virovision/references/hardware.md`, en `case/README.md` y en
 `docs/tesis/07-desarrollo.md` (§7.3.5). En corto:
 
 - **Medidas de la v0.29**: 89,2 mm de largo y 39,8 de alto, sin contar el brazo del auricular.
@@ -123,7 +123,7 @@ La historia completa, las medidas y lo que falta medir están en la sección de 
   sólido apoyado en la cama y corre **18 verificaciones** de interferencia contra maquetas de las placas;
   sale con error si algo falla. Valen tanto como las medidas de las maquetas: lo marcado `MEASURE` en el
   `.scad` (11 valores) no se midió con calibre.
-- **Los STL** viven en `case-via-clara/versions/`, una carpeta por versión con su `LEEME`.
+- **Los STL** viven en `case/versions/`, una carpeta por versión con su `LEEME`.
 
 ## Estado (2026-11-12)
 
