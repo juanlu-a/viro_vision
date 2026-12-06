@@ -5545,7 +5545,6 @@ tanda, 0 operaciones pendientes después).
   borró en el Doc. Se movió a antes del capítulo 2 un salto de página que había quedado entre 1.1 y 1.2 y dejaba una
   página en blanco. Índice actualizado y uniformado.
 - **Interlineado 1,5** en el texto del Doc (preliminares, resumen y capítulos), como pide la universidad; carátula,
-  índice, listas y tablas quedan en 1,15. El documento pasó de 239 a 283 páginas. El resumen se acortó (de 516 a 435
-  palabras, sin quitar datos) para que siga entrando en una página.
+  índice, listas y tablas quedan en 1,15. El documento pasó de 239 a 283 páginas. El resumen se acortó (de 516 a unas 440 palabras, sin quitar datos) para que siga entrando en una página.
 - **VIA Clara** fuera del texto: se quitó la aclaración de 7.2.8 y las rutas de las fuentes pasan a `hardware/case/`.
   Pendiente: renombrar la carpeta `hardware/case-via-clara/` a `hardware/case/` en el repo.
