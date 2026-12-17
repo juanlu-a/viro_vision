@@ -1,0 +1,10 @@
+{
+  "name": "virovision-poster-pptx",
+  "private": true,
+  "description": "Exports the A1 poster (docs/poster/index.html) to an editable .pptx",
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.34.0"
+  }
+}

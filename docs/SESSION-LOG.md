@@ -5553,3 +5553,31 @@ tanda, 0 operaciones pendientes después).
   skill, `PROJECT-STATUS`, el ADR 0003, el README del póster, el de `hardware/` y `.gitignore`. Los archivos `.scad`
   conservan su nombre (`via_clara_v0_33.scad`, …) y las entradas anteriores de esta bitácora, la ruta vieja.
 - **Comentarios del director** del 4 y 5 de diciembre respondidos y marcados como resueltos en el Doc (6 de 6).
+
+## 2026-12-17: rediseño del póster con un póster premiado como referencia
+
+- El usuario pasó como referencia un póster ganador de un concurso (Facultad de Medicina, Udelar). Se tomó su
+  estructura y no su densidad de texto: bandas de sección a todo el ancho (problema, cómo funciona, resultados,
+  conclusiones y trabajo futuro), un diagrama del método con íconos y flechas en lugar de cajas de texto, los
+  resultados agrupados bajo dos preguntas («¿Anuncia bien la línea en una parada real?» y «¿Es rápido, barato y
+  fácil de usar?») y figuras numeradas con epígrafe (Fig. 1 a 7), a las que remiten las conclusiones.
+- Dos gráficas nuevas con datos reales: los 20 anuncios de la prueba por línea (Fig. 4) y el tiempo de una lectura
+  del supermercado por etapa, con la franja del objetivo de 3 a 4 s (Fig. 6, Tabla 43 de la tesis). Título a 70 pt
+  y nada por debajo de 20 pt.
+- Después el usuario pidió más texto y que las cifras coincidieran con las láminas de la defensa. Quedaron unas
+  1.100 palabras (texto a 22 pt, epígrafes a 20 pt): la cita de Luciano, la encuesta en porcentajes (64, 72, 60 y
+  69 %), el detector con precision, recall y F1 de las dos corridas (Fig. 5), el costo de 211 USD frente a 4.250 del
+  OrCam, Bluetooth frente a WiFi (4,5 s y 0,05 s) y lo que funcionó y lo que hay que mejorar según la prueba (Fig. 7).
+  Diferencias entre las láminas y la tesis que conviene resolver en las láminas: el supermercado figura con ≈1,5 s
+  (la tesis da 2,4 s de mediana en la prueba con usuarios); la nota de la lámina 38 dice que no se registró la línea
+  real, pero la tesis verificó los 20 avisos; la lámina 42 dice 2,4 s por aviso de ómnibus (la 31 dice 1,6 s); el
+  89 % del destino es del pipeline de dos etapas (la configuración del dispositivo da 85,7 %); y el resultado de
+  supermercado del 5 de diciembre (15 de 17) todavía no está en las láminas.
+- Versión editable: `build-pptx.sh` exporta el póster a un PPTX de una lámina A1, midiendo cada elemento en Chrome
+  (`pptx/extract.js`) y armándolo con pptxgenjs (`pptx/build.js`), para retocarlo en PowerPoint, Keynote o Canva.
+- El título del póster pasó a ser el de la tesis, «ViroVision: asistencia auditiva para personas con discapacidad
+  visual», con el subtítulo de la carátula debajo; el título quedó a 66 pt para que todo entre en la página.
+- El botón del render pasó de verde a naranja, como el del dispositivo impreso. El mismo render, con los íconos de
+  los gestos, reemplazó a la imagen de las dos caras en la lámina 10 de la presentación de la defensa.
+- Pendientes: los mismos del 4 de diciembre (logo vectorial de la UM, una foto real del dispositivo puesto y las
+  pruebas de la guía antes de imprimir).
