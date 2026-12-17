@@ -5579,5 +5579,7 @@ tanda, 0 operaciones pendientes después).
   visual», con el subtítulo de la carátula debajo; el título quedó a 66 pt para que todo entre en la página.
 - El botón del render pasó de verde a naranja, como el del dispositivo impreso. El mismo render, con los íconos de
   los gestos, reemplazó a la imagen de las dos caras en la lámina 10 de la presentación de la defensa.
+- A pedido del equipo, el logo de Arnaldo C. Castro S.A. (sponsor: el servidor con la V100) va en el encabezado,
+  debajo del de la UM y en la misma tarjeta blanca, con «Con el apoyo de».
 - Pendientes: los mismos del 4 de diciembre (logo vectorial de la UM, una foto real del dispositivo puesto y las
   pruebas de la guía antes de imprimir).

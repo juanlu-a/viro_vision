@@ -14,6 +14,7 @@ Montevideo), armado según la «Guía para hacer póster de tu proyecto fin de c
 | `assets/device.png` | Render de la carcasa v0.33, a partir de `hardware/case` (OpenSCAD), con el botón naranja como el del dispositivo |
 | `assets/qr-repo.svg` | QR a `https://github.com/juanlu-a/viro_vision` |
 | `assets/um-logo.png` | Logo de la universidad, tomado de um.edu.uy (800 px de ancho) |
+| `assets/sponsor-arnaldo-castro.png` | Logo de Arnaldo C. Castro S.A., que prestó el servidor con la V100 para reentrenar el detector; va debajo del de la UM, con «Con el apoyo de» |
 
 ## Cómo sigue la guía
 
